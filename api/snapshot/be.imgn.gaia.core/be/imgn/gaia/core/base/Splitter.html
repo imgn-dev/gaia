@@ -58,10 +58,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#on(char)" tabindex="0">on(char)</a></li>
+<li><a href="#on(java.util.function.IntPredicate)" tabindex="0">on(IntPredicate)</a></li>
 <li><a href="#on(java.lang.String)" tabindex="0">on(String)</a></li>
 <li><a href="#on(java.util.regex.Pattern)" tabindex="0">on(Pattern)</a></li>
 <li><a href="#onPattern(java.lang.String)" tabindex="0">onPattern(String)</a></li>
 <li><a href="#trimResults()" tabindex="0">trimResults()</a></li>
+<li><a href="#trimResults(java.util.function.IntPredicate)" tabindex="0">trimResults(IntPredicate)</a></li>
 <li><a href="#omitEmptyStrings()" tabindex="0">omitEmptyStrings()</a></li>
 <li><a href="#limit(int)" tabindex="0">limit(int)</a></li>
 <li><a href="#split(java.lang.CharSequence)" tabindex="0">split(CharSequence)</a></li>
@@ -83,9 +85,11 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">Splitter</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Splits text into parts around a separator: a character, a literal string or a regular expression.
+<div class="block">Splits text into parts around a separator: a character, a kind of code point, a literal string or a regular
+expression.
 
 <pre><code>Splitter.on(',').trimResults().omitEmptyStrings().split(" a, ,b ,, c ")  // [a, b, c]
+Splitter.on(CodePointMatcher.anyOf(",;")).split("a,b;c")                   // [a, b, c]
 Splitter.on("::").split("a::b")                                            // [a, b]
 Splitter.onPattern("\\s+").split("a  b\tc")                                // [a, b, c]
 </code></pre>
@@ -137,30 +141,41 @@ separators included.</div>
 <div class="block">Returns a splitter on a literal string.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#on(java.util.regex.Pattern)" class="member-name-link">on</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a>&nbsp;separator)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#on(java.util.function.IntPredicate)" class="member-name-link">on</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntPredicate.html" title="class or interface in java.util.function" class="external-link">IntPredicate</a>&nbsp;separator)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns a splitter on the matches of a regular expression.</div>
+<div class="block">Returns a splitter on each code point that passes a test, such as a <a href="CodePointMatcher.html" title="class in be.imgn.gaia.core.base"><code>CodePointMatcher</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onPattern(java.lang.String)" class="member-name-link">onPattern</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;separator)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#on(java.util.regex.Pattern)" class="member-name-link">on</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a>&nbsp;separator)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns a splitter on the matches of a regular expression.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onPattern(java.lang.String)" class="member-name-link">onPattern</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;separator)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a splitter on the matches of a regular expression, given as a string.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#split(java.lang.CharSequence)" class="member-name-link">split</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;text)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#split(java.lang.CharSequence)" class="member-name-link">split</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;text)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Splits <code>text</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#splitToStream(java.lang.CharSequence)" class="member-name-link">splitToStream</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;text)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#splitToStream(java.lang.CharSequence)" class="member-name-link">splitToStream</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;text)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Splits <code>text</code> lazily: each part is found when the stream reaches it.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trimResults()" class="member-name-link">trimResults</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trimResults()" class="member-name-link">trimResults</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a splitter like this one that removes leading and trailing whitespace from each part, as
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#strip()" title="class or interface in java.lang" class="external-link"><code>String.strip()</code></a> does.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trimResults(java.util.function.IntPredicate)" class="member-name-link">trimResults</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntPredicate.html" title="class or interface in java.util.function" class="external-link">IntPredicate</a>&nbsp;trimmed)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a splitter like this one that removes, from the start and the end of each part, the code points that pass
+a test, such as a <a href="CodePointMatcher.html" title="class in be.imgn.gaia.core.base"><code>CodePointMatcher</code></a>.</div>
 </div>
 </div>
 </div>
@@ -190,6 +205,21 @@ separators included.</div>
 <dd><code>separator</code> - the separator</dd>
 <dt>Returns:</dt>
 <dd>a splitter on <code>separator</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="on(java.util.function.IntPredicate)">
+<h3>on</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></span>&nbsp;<span class="element-name">on</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntPredicate.html" title="class or interface in java.util.function" class="external-link">IntPredicate</a>&nbsp;separator)</span></div>
+<div class="block">Returns a splitter on each code point that passes a test, such as a <a href="CodePointMatcher.html" title="class in be.imgn.gaia.core.base"><code>CodePointMatcher</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>separator</code> - the test of a separator, which is given code points</dd>
+<dt>Returns:</dt>
+<dd>a splitter on the code points that pass <code>separator</code></dd>
 </dl>
 </div>
 </section>
@@ -254,6 +284,22 @@ separators included.</div>
 <div class="block">Returns a splitter like this one that removes leading and trailing whitespace from each part, as
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#strip()" title="class or interface in java.lang" class="external-link"><code>String.strip()</code></a> does.</div>
 <dl class="notes">
+<dt>Returns:</dt>
+<dd>a trimming splitter</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="trimResults(java.util.function.IntPredicate)">
+<h3>trimResults</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></span>&nbsp;<span class="element-name">trimResults</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntPredicate.html" title="class or interface in java.util.function" class="external-link">IntPredicate</a>&nbsp;trimmed)</span></div>
+<div class="block">Returns a splitter like this one that removes, from the start and the end of each part, the code points that pass
+a test, such as a <a href="CodePointMatcher.html" title="class in be.imgn.gaia.core.base"><code>CodePointMatcher</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>trimmed</code> - the test of a code point to remove, which is given code points</dd>
 <dt>Returns:</dt>
 <dd>a trimming splitter</dd>
 </dl>
