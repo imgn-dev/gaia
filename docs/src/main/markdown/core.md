@@ -257,8 +257,8 @@ subdirectories named after it, or use its [application directories](#application
 
 ## Text
 
-[`Splitter`](api:be.imgn.gaia.core.base.Splitter) splits text on a character, a literal string or a regular
-expression, with optional trimming, omission of empty parts and a limit:
+[`Splitter`](api:be.imgn.gaia.core.base.Splitter) splits text on a character, a kind of code point, a literal string
+or a regular expression, with optional trimming, omission of empty parts and a limit:
 
 ```java
 Splitter.on(',').trimResults().omitEmptyStrings().split(" a, ,b ,, c ");  // [a, b, c]
@@ -267,21 +267,67 @@ Splitter.on("::").split("a::b");                                           // [a
 
 Unlike `String.split`, a string separator is literal, and nothing is dropped unless asked.
 
-[`Text`](api:be.imgn.gaia.core.base.Text) finds one occurrence in a text, to extract, remove or replace it. A pattern
-selects the first or last occurrence of a character, a literal string or a regular expression, or a prefix or suffix,
-and conditions narrow it down to an occurrence that is, or is not, preceded or followed by a literal string:
+[`CodePointMatcher`](api:be.imgn.gaia.core.base.CodePointMatcher) is a set of code points, and what to do with them
+in a text: find them, count them, remove them, keep only them, replace them, trim them from the ends, or collapse runs
+of them:
 
 ```java
-Text.prefix("www.").removeFrom("www.example.com");                 // example.com
-Text.last('.').removeFrom("archive.tar.gz");                       // archive.targz
-Text.first('@').followedBy("gmail.com").replaceFrom(s, " at ");    // the first @ before gmail.com
-Text.first(Pattern.compile("\\d+")).extractFrom("v12.3");          // Optional[12]
-Text.suffix('/').addToIfAbsent("/api");                            // /api/
+CodePointMatcher.anyOf("aeiou").countIn("education");                    // 5
+CodePointMatcher.inRange('0', '9').retainFrom("+32 (0)2 555-12-12");     // 32025551212
+CodePointMatcher.whitespace().trimAndCollapseFrom("  a \t b\n", ' ');    // a b
+CodePointMatcher.of(Character::isLetter).negate().removeFrom("naïve!");  // naïve
+CodePointMatcher.is('/').trimTrailingFrom("/api//");                     // /api
 ```
 
-Conditions are checked against the whole text and aren't part of the occurrence. A prefix or suffix is an
-[`Affix`](api:be.imgn.gaia.core.base.Text.Affix): a `CharSequence` of its literal that can also be added to a text that
-lacks it.
+A matcher is an `IntPredicate` on code points, and `CodePointMatcher.of` makes one of any such predicate, such as
+`Character::isLetter` or `Ascii::isDigit`. Matchers combine with `and`, `or` and `negate`. Text is read as code points,
+so a surrogate pair is matched, removed or replaced as a whole. `Splitter.on` and `Splitter.trimResults` accept such a
+predicate too:
+
+```java
+Splitter.on(CodePointMatcher.anyOf(",;")).trimResults(CodePointMatcher.is('"')).split("\"a\";b,c");  // [a, b, c]
+```
+
+[`Substring`](api:be.imgn.gaia.core.base.Substring) finds a substring in a text, to extract, remove or replace it. A
+pattern selects the first or last occurrence of a character, a literal string, a regular expression or a kind of code
+point, or a prefix or suffix, or the code points that lead or trail the text, or the text before, after or between
+other occurrences:
+
+```java
+Substring.prefix("www.").removeFrom("www.example.com");                 // example.com
+Substring.last('.').removeFrom("archive.tar.gz");                       // archive.targz
+Substring.first(Pattern.compile("\\d+")).extractFrom("v12.3");          // Optional[12]
+Substring.leading(Character::isWhitespace).removeFrom("  a b");         // a b
+Substring.after(Substring.last('.')).extractFrom("archive.tar.gz");     // Optional[gz]
+Substring.between(Substring.first('('), Substring.last(')')).extractFrom("f(g(x))");  // Optional[g(x)]
+```
+
+Conditions narrow a pattern down to an occurrence that is, or is not, preceded or followed by a literal string or a
+kind of code point. They are checked against the whole text and aren't part of the occurrence:
+
+```java
+Substring.first('@').followedBy("gmail.com").replaceFrom(s, " at ");    // the first @ before gmail.com
+Substring.first("cat").notPrecededBy(Character::isLetter).notFollowedBy(Character::isLetter);  // the word cat
+```
+
+`in` gives the occurrence as a [`Match`](api:be.imgn.gaia.core.base.Substring.Match), with its position and the text
+before and after it, and `repeatedly()` selects every occurrence in turn:
+
+```java
+Substring.first('=').in("key=value").map(Substring.Match::after);        // Optional[value]
+Substring.first(',').repeatedly().replaceAllFrom("a,b,c", ", ");         // a, b, c
+Substring.prefix("../").repeatedly().removeAllFrom("../../a");           // a
+Substring.between(Substring.first('['), Substring.first(']')).repeatedly().extractAllFrom("[a][b]");  // [a, b]
+```
+
+A prefix or suffix is an [`Affix`](api:be.imgn.gaia.core.base.Substring.Affix): a `CharSequence` of its literal that
+can also be added to a text, always or only if the text lacks it. A prefix is prepended, a suffix appended:
+
+```java
+Substring.suffix('/').addToIfAbsent("/api");    // /api/
+Substring.suffix('/').addToIfAbsent("/api/");   // /api/
+Substring.prefix("../").addTo("../a");          // ../../a
+```
 
 [`NamingConvention`](api:be.imgn.gaia.core.base.NamingConvention) converts names between naming conventions:
 `LOWER_CAMEL`, `UPPER_CAMEL`, `LOWER_HYPHEN`, `LOWER_UNDERSCORE`, `UPPER_UNDERSCORE` and `LOWER_DOT`:

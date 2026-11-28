@@ -42,6 +42,25 @@ class SplitterTest {
     }
 
     @Test
+    void splitsOnTheCodePointsThatPassATest() {
+        assertThat(Splitter.on(CodePointMatcher.anyOf(",;")).split("a,b;c;,d")).containsExactly("a", "b", "c", "", "d");
+        assertThat(Splitter.on(Character::isWhitespace).omitEmptyStrings().split("a  b\tc"))
+                .containsExactly("a", "b", "c");
+        assertThat(Splitter.on(c -> c == 0x1F600).split("a😀b")).containsExactly("a", "b");
+    }
+
+    @Test
+    void trimsTheCodePointsThatPassATest() {
+        assertThat(Splitter.on(',').trimResults(CodePointMatcher.anyOf("_ ")).split("_a_, _b c_ ,__"))
+                .containsExactly("a", "b c", "");
+        assertThat(Splitter.on(',')
+                        .trimResults(c -> c == '"')
+                        .omitEmptyStrings()
+                        .split("\"a\",\"\",b"))
+                .containsExactly("a", "b");
+    }
+
+    @Test
     void ignoresZeroLengthMatches() {
         assertThat(Splitter.onPattern("(?=b)|,").split("ab,c")).containsExactly("ab", "c");
     }

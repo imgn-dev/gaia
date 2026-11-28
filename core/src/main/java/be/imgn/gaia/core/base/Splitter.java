@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Spliterator;
 import java.util.Spliterators;
+import java.util.function.IntPredicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -14,10 +15,12 @@ import java.util.stream.StreamSupport;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Splits text into parts around a separator: a character, a literal string or a regular expression.
+ * Splits text into parts around a separator: a character, a kind of code point, a literal string or a regular
+ * expression.
  *
  * <pre>{@code
  * Splitter.on(',').trimResults().omitEmptyStrings().split(" a, ,b ,, c ")  // [a, b, c]
+ * Splitter.on(CodePointMatcher.anyOf(",;")).split("a,b;c")                   // [a, b, c]
  * Splitter.on("::").split("a::b")                                            // [a, b]
  * Splitter.onPattern("\\s+").split("a  b\tc")                                // [a, b, c]
  * }</pre>
@@ -38,13 +41,13 @@ public final class Splitter {
     private static final int NO_LIMIT = Integer.MAX_VALUE;
 
     private final Strategy strategy;
-    private final boolean trimResults;
+    private final @Nullable CodePointMatcher trimmer;
     private final boolean omitEmptyStrings;
     private final int limit;
 
-    private Splitter(Strategy strategy, boolean trimResults, boolean omitEmptyStrings, int limit) {
+    private Splitter(Strategy strategy, @Nullable CodePointMatcher trimmer, boolean omitEmptyStrings, int limit) {
         this.strategy = strategy;
-        this.trimResults = trimResults;
+        this.trimmer = trimmer;
         this.omitEmptyStrings = omitEmptyStrings;
         this.limit = limit;
     }
@@ -56,7 +59,32 @@ public final class Splitter {
      * @return a splitter on {@code separator}
      */
     public static Splitter on(char separator) {
-        return new Splitter((text, from) -> separatorAt(text.indexOf(separator, from), 1), false, false, NO_LIMIT);
+        return new Splitter((text, from) -> separatorAt(text.indexOf(separator, from), 1), null, false, NO_LIMIT);
+    }
+
+    /**
+     * Returns a splitter on each code point that passes a test, such as a {@link CodePointMatcher}.
+     *
+     * @param separator the test of a separator, which is given code points
+     * @return a splitter on the code points that pass {@code separator}
+     */
+    public static Splitter on(IntPredicate separator) {
+        requireNonNull(separator, "separator");
+        return new Splitter(
+                (text, from) -> {
+                    for (var i = from; i < text.length(); ) {
+                        var codePoint = text.codePointAt(i);
+                        var end = i + Character.charCount(codePoint);
+                        if (separator.test(codePoint)) {
+                            return new Separator(i, end);
+                        }
+                        i = end;
+                    }
+                    return null;
+                },
+                null,
+                false,
+                NO_LIMIT);
     }
 
     /**
@@ -72,7 +100,7 @@ public final class Splitter {
             throw new IllegalArgumentException("The separator must not be empty");
         }
         return new Splitter(
-                (text, from) -> separatorAt(text.indexOf(separator, from), separator.length()), false, false, NO_LIMIT);
+                (text, from) -> separatorAt(text.indexOf(separator, from), separator.length()), null, false, NO_LIMIT);
     }
 
     /**
@@ -87,7 +115,7 @@ public final class Splitter {
         if (separator.matcher("").matches()) {
             throw new IllegalArgumentException("The separator must not match the empty string: " + separator);
         }
-        return new Splitter((text, from) -> nextMatch(separator.matcher(text), from), false, false, NO_LIMIT);
+        return new Splitter((text, from) -> nextMatch(separator.matcher(text), from), null, false, NO_LIMIT);
     }
 
     /**
@@ -125,7 +153,19 @@ public final class Splitter {
      * @return a trimming splitter
      */
     public Splitter trimResults() {
-        return new Splitter(strategy, true, omitEmptyStrings, limit);
+        return trimResults(CodePointMatcher.whitespace());
+    }
+
+    /**
+     * Returns a splitter like this one that removes, from the start and the end of each part, the code points that pass
+     * a test, such as a {@link CodePointMatcher}.
+     *
+     * @param trimmed the test of a code point to remove, which is given code points
+     * @return a trimming splitter
+     */
+    public Splitter trimResults(IntPredicate trimmed) {
+        requireNonNull(trimmed, "trimmed");
+        return new Splitter(strategy, CodePointMatcher.of(trimmed), omitEmptyStrings, limit);
     }
 
     /**
@@ -135,7 +175,7 @@ public final class Splitter {
      * @return a splitter that omits empty parts
      */
     public Splitter omitEmptyStrings() {
-        return new Splitter(strategy, trimResults, true, limit);
+        return new Splitter(strategy, trimmer, true, limit);
     }
 
     /**
@@ -153,7 +193,7 @@ public final class Splitter {
         if (limit <= 0) {
             throw new IllegalArgumentException("The limit must be positive: " + limit);
         }
-        return new Splitter(strategy, trimResults, omitEmptyStrings, limit);
+        return new Splitter(strategy, trimmer, omitEmptyStrings, limit);
     }
 
     /**
@@ -249,7 +289,7 @@ public final class Splitter {
         }
 
         private String clean(String part) {
-            return trimResults ? part.strip() : part;
+            return trimmer == null ? part : trimmer.trimFrom(part);
         }
     }
 }
