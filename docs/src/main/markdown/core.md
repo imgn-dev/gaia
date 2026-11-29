@@ -400,6 +400,35 @@ All but `tryMap` also read a `Readable`, such as a `Reader`, and then keep only 
 scanner matches in one pass, without going back, and reads integers as it matches them: on text that is in memory, it
 is faster than a regular expression with groups, and about three times faster than `String.split`.
 
+[`CharGrid`](api:be.imgn.gaia.core.base.CharGrid) is a rectangle of characters, such as a map drawn in text: the
+lines of a text are its rows, completed with spaces to the length of the longest one. A cell is designated by its row,
+from 0 at the top, then by its column, from 0 on the left:
+
+```java
+CharGrid grid = CharGrid.of("""
+        #.S
+        ..#
+        """);
+
+grid.charAt(0, 2);               // S
+grid.charAt(-1, 0, '#');         // #, the character given for what is outside the grid
+grid.find('S');                  // Optional[Cell[row=0, column=2, value=S]]
+grid.adjacent(0, 2);             // the cells that share a side with it; surrounding(0, 2) adds the corners
+grid.column(0);                  // #.
+grid.rotateClockwise().rows();   // [.#, .., #S]
+```
+
+A grid is immutable: `transpose`, the rotations, the flips and `subgrid` return a new grid, and `toArray` gives a copy
+of its characters to work on in place. `splitRows` and `splitColumns` cut it on the rows or the columns that pass a
+test, such as the blank columns between the problems of a worksheet:
+
+```java
+for (CharGrid problem : CharGrid.of(worksheet).splitColumns(String::isBlank)) {
+    String operator = problem.row(problem.height() - 1).strip();
+    CharGrid numbers = problem.subgrid(0, 0, problem.height() - 1, problem.width());
+}
+```
+
 [`NamingConvention`](api:be.imgn.gaia.core.base.NamingConvention) converts names between naming conventions:
 `LOWER_CAMEL`, `UPPER_CAMEL`, `LOWER_HYPHEN`, `LOWER_UNDERSCORE`, `UPPER_UNDERSCORE` and `LOWER_DOT`:
 
