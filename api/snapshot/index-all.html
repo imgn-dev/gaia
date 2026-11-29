@@ -502,6 +502,11 @@ types it brings.</div>
 <dd>
 <div class="block">Declares type variables.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#adjacent(int,int)" class="member-name-link">adjacent(int, int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the cells that share a side with a cell: those above it, on its left, on its right and below it, in that
+order, without those that are not in this grid.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeTicker.html#advance(java.time.Duration)" class="member-name-link">advance(Duration)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeTicker.html" title="class in be.imgn.gaia.core.testing">FakeTicker</a></dt>
 <dd>
 <div class="block">Moves this ticker forward.</div>
@@ -1423,6 +1428,14 @@ ordered by their bytes.</div>
 <dd>
 <div class="block">Returns the smallest power of two that isn't less than a value.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#%3Cinit%3E(int,int,char)" class="member-name-link">Cell(int, int, char)</a> - Constructor for record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Creates an instance of a <code>Cell</code> record class.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#cells()" class="member-name-link">cells()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the cells, row by row.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceExpression.html#chances()" class="member-name-link">chances()</a> - Method in class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceExpression.html" title="class in be.imgn.gaia.core.random.dice">DiceExpression</a></dt>
 <dd>
 <div class="block">Computes the exact chances of each outcome of this expression, without rolling.</div>
@@ -1454,6 +1467,22 @@ each multiset that a <a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomT
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html#charAt(int)" class="member-name-link">charAt(int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html" title="class in be.imgn.gaia.core.base">Substring.Affix</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#charAt(int,int)" class="member-name-link">charAt(int, int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the character of a cell.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#charAt(int,int,char)" class="member-name-link">charAt(int, int, char)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the character of a cell, or another character if the cell is not in this grid.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" class="type-name-link" title="class in be.imgn.gaia.core.base">CharGrid</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/package-summary.html">be.imgn.gaia.core.base</a></dt>
+<dd>
+<div class="block">A rectangle of characters, such as a map drawn in text: the lines of a text are its rows.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" class="type-name-link" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a> - Record Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/package-summary.html">be.imgn.gaia.core.base</a></dt>
+<dd>
+<div class="block">A cell of a grid.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharReader.html" class="type-name-link" title="class in be.imgn.gaia.core.io">CharReader</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/io/package-summary.html">be.imgn.gaia.core.io</a></dt>
 <dd>
 <div class="block">Reads a stream of characters: lines, runs of characters, lookahead and search, for reading text formats.</div>
@@ -1660,6 +1689,18 @@ them, trim them from the ends, or collapse runs of them.</div>
 <dd>
 <div class="block">Replaces each run of code points that this matcher matches in a text by a single code point.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#column()" class="member-name-link">column()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#param-column"><code>column</code></a> record component.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#column(int)" class="member-name-link">column(int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns a column.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#columns()" class="member-name-link">columns()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the columns.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SortedMultiset.html#comparator()" class="member-name-link">comparator()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SortedMultiset.html" title="interface in be.imgn.gaia.core.collect">SortedMultiset</a></dt>
 <dd>
 <div class="block">Returns the comparator that orders the elements of this multiset.</div>
@@ -1714,6 +1755,10 @@ them, trim them from the ends, or collapse runs of them.</div>
 <dt><a href="be.imgn.gaia.processing.testing/be/imgn/gaia/processing/testing/CompilationExtension.html#%3Cinit%3E()" class="member-name-link">CompilationExtension()</a> - Constructor for class be.imgn.gaia.processing.testing.<a href="be.imgn.gaia.processing.testing/be/imgn/gaia/processing/testing/CompilationExtension.html" title="class in be.imgn.gaia.processing.testing">CompilationExtension</a></dt>
 <dd>
 <div class="block">Creates the extension; JUnit does, through <code>@ExtendWith</code>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#compile(java.lang.String)" class="member-name-link">compile(String)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Compiles a template.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing.testing/be/imgn/gaia/processing/testing/TestCompiler.html#compile(java.util.List)" class="member-name-link">compile(List)</a> - Method in class be.imgn.gaia.processing.testing.<a href="be.imgn.gaia.processing.testing/be/imgn/gaia/processing/testing/TestCompiler.html" title="class in be.imgn.gaia.processing.testing">TestCompiler</a></dt>
 <dd>
@@ -1804,6 +1849,10 @@ default attributes, clock and features.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Constant.html#%3Cinit%3E(int)" class="member-name-link">Constant(int)</a> - Constructor for record class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Constant.html" title="class in be.imgn.gaia.core.random.dice">RolledNode.Constant</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>Constant</code> record class.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#contains(int,int)" class="member-name-link">contains(int, int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns whether this grid has a cell at the given row and column.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html#contains(C)" class="member-name-link">contains(C)</a> - Method in record class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html" title="class in be.imgn.gaia.core.collect">Range</a></dt>
 <dd>
@@ -1917,6 +1966,10 @@ not known to this one.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Repeat.html#count()" class="member-name-link">count()</a> - Method in record class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Repeat.html" title="class in be.imgn.gaia.core.random.dice">RolledNode.Repeat</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Repeat.html#param-count"><code>count</code></a> record component.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#count(char)" class="member-name-link">count(char)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns how many cells have a character.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html#count(java.lang.Object)" class="member-name-link">count(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a></dt>
 <dd>&nbsp;</dd>
@@ -2613,6 +2666,8 @@ of <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Multiset.html#elementSet
 <dd>
 <div class="block">Equal: <code>=</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html" title="class in be.imgn.gaia.core.base">Substring.Affix</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashListMultimap.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashListMultimap.html" title="class in be.imgn.gaia.core.collect">HashListMultimap</a></dt>
@@ -2673,6 +2728,10 @@ of <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Multiset.html#elementSet
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/TypeKey.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/TypeKey.html" title="class in be.imgn.gaia.processing">TypeKey</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Indicates whether some other object is "equal to" this one.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
 <dd>
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
@@ -3091,6 +3150,25 @@ randomness are exact.</div>
 <div class="block">Returns a gatherer that keeps the elements that satisfy a predicate of the element and its index in the stream,
 counted from 0.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#find(char)" class="member-name-link">find(char)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the first cell that has a character.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#findAll(java.lang.CharSequence,java.util.function.Function)" class="member-name-link">findAll(CharSequence, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of every match of the template in a text, wherever the matches are: what is between them is
+ignored.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#findAll(java.lang.Readable,java.util.function.Function)" class="member-name-link">findAll(Readable, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of every match of the template in a stream of characters, wherever the matches are: what is
+between them is ignored.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#findAll(java.nio.CharBuffer,java.util.function.Function)" class="member-name-link">findAll(CharBuffer, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of every match of the template in a buffer, as <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#findAll(java.lang.CharSequence,java.util.function.Function)"><code>Scanner.findAll(CharSequence, Function)</code></a> does:
+the buffer is read as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link"><code>CharSequence</code></a>, without being consumed.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.html#first(char)" class="member-name-link">first(char)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.html" title="class in be.imgn.gaia.core.base">Substring</a></dt>
 <dd>
 <div class="block">Returns a pattern that selects the first occurrence of a character.</div>
@@ -3121,6 +3199,14 @@ processor has not generated it yet.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomSelector.html#flatten(be.imgn.gaia.core.random.RandomSelector)" class="member-name-link">flatten(RandomSelector)</a> - Static method in interface be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomSelector.html" title="interface in be.imgn.gaia.core.random">RandomSelector</a></dt>
 <dd>
 <div class="block">Returns a selector that selects a selector, then an element from it.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#flipHorizontally()" class="member-name-link">flipHorizontally()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns this grid with each row reversed: its first column becomes the last one.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#flipVertically()" class="member-name-link">flipVertically()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns this grid with each column reversed: its first row becomes the last one.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/PrimitiveTypeName.html#FLOAT" class="member-name-link">FLOAT</a> - Static variable in record class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/PrimitiveTypeName.html" title="class in be.imgn.gaia.processing.source">PrimitiveTypeName</a></dt>
 <dd>
@@ -3437,6 +3523,12 @@ to the processors that support <code>*</code> when none is annotated.</div>
 <dd>
 <div class="block">Returns whether any error was reported through these diagnostics.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html" title="class in be.imgn.gaia.core.base">Substring.Affix</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
@@ -3697,6 +3789,10 @@ in a <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/ListMultimap.html" tit
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#headMultiset(E,boolean)" class="member-name-link">headMultiset(E, boolean)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#height()" class="member-name-link">height()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the number of rows.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomStrings.html#HEXADECIMAL" class="member-name-link">HEXADECIMAL</a> - Static variable in class be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomStrings.html" title="class in be.imgn.gaia.core.random">RandomStrings</a></dt>
 <dd>
 <div class="block">The sixteen hexadecimal digits, in lower case.</div>
@@ -3862,6 +3958,8 @@ annotation type is <code>@Inherited</code>, the nearest superclass that declares
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Group.html#param-inner"><code>inner</code></a> record component.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#inputs-heading" class="search-tag-link">Inputs</a> - Section in class be.imgn.gaia.core.base.Scanner</dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#inRange(int,int)" class="member-name-link">inRange(int, int)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Returns a matcher of a range of code points.</div>
@@ -4703,6 +4801,19 @@ name the same file.</div>
 <dd>
 <div class="block">Returns an unmodifiable map containing zero mappings.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.lang.CharSequence,java.util.function.Function)" class="member-name-link">map(CharSequence, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of a text that the template matches entirely.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.lang.Readable,java.util.function.Function)" class="member-name-link">map(Readable, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of a stream of characters that the template matches entirely.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.nio.CharBuffer,java.util.function.Function)" class="member-name-link">map(CharBuffer, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of a buffer that the template matches entirely, as <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.lang.CharSequence,java.util.function.Function)"><code>Scanner.map(CharSequence, Function)</code></a> does:
+the buffer is read as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link"><code>CharSequence</code></a>, without being consumed.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in class be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html" title="class in be.imgn.gaia.core.random">Chances</a></dt>
 <dd>
 <div class="block">Returns the chances of what a function returns for the outcomes.</div>
@@ -4804,6 +4915,21 @@ name the same file.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Maps.html#map(K,V,K,V,K,V,K,V,K,V,K,V,K,V,K,V,K,V,K,V)" class="member-name-link">map(K, V, K, V, K, V, K, V, K, V, K, V, K, V, K, V, K, V, K, V)</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Maps.html" title="class in be.imgn.gaia.core.collect">Maps</a></dt>
 <dd>
 <div class="block">Returns an unmodifiable map containing ten mappings, iterating in the order given.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#mapAll(java.lang.CharSequence,java.util.function.Function)" class="member-name-link">mapAll(CharSequence, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of each match in a text that is made of matches of the template, one after the other on lines of
+their own.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#mapAll(java.lang.Readable,java.util.function.Function)" class="member-name-link">mapAll(Readable, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of each match in a stream of characters that is made of matches of the template, one after the
+other on lines of their own.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#mapAll(java.nio.CharBuffer,java.util.function.Function)" class="member-name-link">mapAll(CharBuffer, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of each match in a buffer, as <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#mapAll(java.lang.CharSequence,java.util.function.Function)"><code>Scanner.mapAll(CharSequence, Function)</code></a> does: the buffer is read
+as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link"><code>CharSequence</code></a>, without being consumed.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Maps.html#mapCopy(java.util.Map)" class="member-name-link">mapCopy(Map)</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Maps.html" title="class in be.imgn.gaia.core.collect">Maps</a></dt>
 <dd>
@@ -5396,6 +5522,14 @@ before the components are assigned.</div>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html#nextBoolean()" class="member-name-link">nextBoolean()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html" title="class in be.imgn.gaia.core.testing">RecordingRandom</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextChar()" class="member-name-link">nextChar()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as a <code>char</code>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextCodePoint()" class="member-name-link">nextCodePoint()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as a code point.</div>
+</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/CodeBlock.Builder.html#nextControlFlow(be.imgn.gaia.processing.source.CodeBlock)" class="member-name-link">nextControlFlow(CodeBlock)</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/CodeBlock.Builder.html" title="class in be.imgn.gaia.processing.source">CodeBlock.Builder</a></dt>
 <dd>
 <div class="block">Closes a block and opens the next one, such as <code>else if (other)</code> or <code>catch (IOException e)</code>.</div>
@@ -5412,10 +5546,23 @@ before the components are assigned.</div>
 <dd>
 <div class="block">Closes a block in the body and opens the next one; see <a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/CodeBlock.Builder.html#nextControlFlow(java.lang.String,java.lang.Object...)"><code>CodeBlock.Builder.nextControlFlow(String, Object...)</code></a>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextDouble()" class="member-name-link">nextDouble()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as a <code>double</code>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html#nextDouble()" class="member-name-link">nextDouble()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html" title="class in be.imgn.gaia.core.testing">FakeRandom</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html#nextDouble()" class="member-name-link">nextDouble()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html" title="class in be.imgn.gaia.core.testing">RecordingRandom</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextEnum(java.lang.Class)" class="member-name-link">nextEnum(Class)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as a constant of an enum: the one with that name, whatever the case, or else, for a
+value of one character, the only one whose name starts with it, whatever the case.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextInt()" class="member-name-link">nextInt()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as an <code>int</code>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html#nextInt()" class="member-name-link">nextInt()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html" title="class in be.imgn.gaia.core.testing">FakeRandom</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html#nextInt()" class="member-name-link">nextInt()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html" title="class in be.imgn.gaia.core.testing">RecordingRandom</a></dt>
@@ -5428,6 +5575,18 @@ before the components are assigned.</div>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html#nextInt(int,int)" class="member-name-link">nextInt(int, int)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html" title="class in be.imgn.gaia.core.testing">RecordingRandom</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextInts()" class="member-name-link">nextInts()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value, a list whose elements have a single hole, as an array of <code>int</code>s.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextList(java.util.function.Function)" class="member-name-link">nextList(Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value, a list, by turning the values of each of its elements into an object.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextLong()" class="member-name-link">nextLong()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as a <code>long</code>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html#nextLong()" class="member-name-link">nextLong()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html" title="class in be.imgn.gaia.core.testing">FakeRandom</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html#nextLong()" class="member-name-link">nextLong()</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html" title="class in be.imgn.gaia.core.testing">RecordingRandom</a></dt>
@@ -5440,6 +5599,18 @@ before the components are assigned.</div>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html#nextLong(long,long)" class="member-name-link">nextLong(long, long)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html" title="class in be.imgn.gaia.core.testing">RecordingRandom</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextLongs()" class="member-name-link">nextLongs()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value, a list whose elements have a single hole, as an array of <code>long</code>s.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextString()" class="member-name-link">nextString()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value as text: what the hole matched, whatever its kind.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html#nextStrings()" class="member-name-link">nextStrings()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></dt>
+<dd>
+<div class="block">Reads the next value, a list whose elements have a single hole, as a list of strings.</div>
+</dd>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.Builder.html#noCurrentUser()" class="member-name-link">noCurrentUser()</a> - Method in class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.Builder.html" title="class in be.imgn.gaia.memfs">Configuration.Builder</a></dt>
 <dd>
 <div class="block">Stops enforcing permissions.</div>
@@ -5639,6 +5810,10 @@ of two.</div>
 <div class="block">Returns a writer that writes to an <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Appendable.html" title="class or interface in java.lang" class="external-link"><code>Appendable</code></a>, such as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link"><code>StringBuilder</code></a>, which it then owns: it
 flushes it if it is <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Flushable.html" title="class or interface in java.io" class="external-link"><code>Flushable</code></a>, and closes it if it is <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Closeable.html" title="class or interface in java.io" class="external-link"><code>Closeable</code></a>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#of(java.lang.CharSequence)" class="member-name-link">of(CharSequence)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the grid whose rows are the lines of a text.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharReader.html#of(java.lang.CharSequence)" class="member-name-link">of(CharSequence)</a> - Static method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharReader.html" title="class in be.imgn.gaia.core.io">CharReader</a></dt>
 <dd>
 <div class="block">Returns a reader that reads characters, without copying them.</div>
@@ -5773,6 +5948,10 @@ charset</a>.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#of(java.util.function.IntPredicate)" class="member-name-link">of(IntPredicate)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Returns a matcher of the code points that pass a test.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#of(java.util.List)" class="member-name-link">of(List)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the grid of the given rows.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Environment.html#of(java.util.Map)" class="member-name-link">of(Map)</a> - Static method in interface be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Environment.html" title="interface in be.imgn.gaia.core.base">Environment</a></dt>
 <dd>
@@ -6965,9 +7144,30 @@ it evaluated to.</div>
 <dd>
 <div class="block">Sets the root directories.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#rotateClockwise()" class="member-name-link">rotateClockwise()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns this grid turned a quarter turn clockwise: its first row becomes the last column.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#rotateCounterclockwise()" class="member-name-link">rotateCounterclockwise()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns this grid turned a quarter turn counterclockwise: its first row becomes the first column, from bottom to
+top.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/hash/Feistel.html#rounds()" class="member-name-link">rounds()</a> - Method in class be.imgn.gaia.core.hash.<a href="be.imgn.gaia.core/be/imgn/gaia/core/hash/Feistel.html" title="class in be.imgn.gaia.core.hash">Feistel</a></dt>
 <dd>
 <div class="block">Returns the number of rounds of this network.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#row()" class="member-name-link">row()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#param-row"><code>row</code></a> record component.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#row(int)" class="member-name-link">row(int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns a row.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#rows()" class="member-name-link">rows()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the rows.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/platform/ApplicationDirectories.html#runtime()" class="member-name-link">runtime()</a> - Method in class be.imgn.gaia.core.platform.<a href="be.imgn.gaia.core/be/imgn/gaia/core/platform/ApplicationDirectories.html" title="class in be.imgn.gaia.core.platform">ApplicationDirectories</a></dt>
 <dd>
@@ -7022,6 +7222,15 @@ has a runtime directory.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/LongMath.html#saturatedSubtract(long,long)" class="member-name-link">saturatedSubtract(long, long)</a> - Static method in class be.imgn.gaia.core.math.<a href="be.imgn.gaia.core/be/imgn/gaia/core/math/LongMath.html" title="class in be.imgn.gaia.core.math">LongMath</a></dt>
 <dd>
 <div class="block">Returns the difference of two values, or the <code>long</code> closest to it if it doesn't fit.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" class="type-name-link" title="class in be.imgn.gaia.core.base">Scanner</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/package-summary.html">be.imgn.gaia.core.base</a></dt>
+<dd>
+<div class="block">Reads values out of text that follows a template, such as <code>"Sensor at x=%d, y=%d"</code>: literal text with holes
+where the values are.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.Values.html" class="type-name-link" title="class in be.imgn.gaia.core.base">Scanner.Values</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/package-summary.html">be.imgn.gaia.core.base</a></dt>
+<dd>
+<div class="block">The values of one match of a template, in the order of its holes.</div>
 </dd>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Feature.html#SECURE_DIRECTORY_STREAM" class="member-name-link">SECURE_DIRECTORY_STREAM</a> - Enum constant in enum class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Feature.html" title="enum class in be.imgn.gaia.memfs">Feature</a></dt>
 <dd>
@@ -7298,10 +7507,18 @@ connected.</div>
 <dd>
 <div class="block">Splits <code>text</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#splitColumns(java.util.function.Predicate)" class="member-name-link">splitColumns(Predicate)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Splits this grid into the grids that are between separator columns.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html#spliterator()" class="member-name-link">spliterator()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#spliterator()" class="member-name-link">spliterator()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#splitRows(java.util.function.Predicate)" class="member-name-link">splitRows(Predicate)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Splits this grid into the grids that are between separator rows.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Splitter.html" class="type-name-link" title="class in be.imgn.gaia.core.base">Splitter</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/package-summary.html">be.imgn.gaia.core.base</a></dt>
 <dd>
 <div class="block">Splits text into parts around a separator: a character, a kind of code point, a literal string or a regular
@@ -7459,6 +7676,10 @@ for it.</div>
 <dd>
 <div class="block">Returns the path style.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#subgrid(int,int,int,int)" class="member-name-link">subgrid(int, int, int, int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns a part of this grid.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SortedMultiset.html#subMultiset(E,boolean,E,boolean)" class="member-name-link">subMultiset(E, boolean, E, boolean)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SortedMultiset.html" title="interface in be.imgn.gaia.core.collect">SortedMultiset</a></dt>
 <dd>
 <div class="block">Returns a view of the elements between two elements.</div>
@@ -7604,6 +7825,10 @@ superclass: <code>AbstractList&lt;String&gt;</code> for <code>ArrayList&lt;Strin
 <dd>
 <div class="block">Returns whether a parameter asks for the <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/lang/model/util/Elements.html" title="class or interface in javax.lang.model.util" class="external-link"><code>Elements</code></a> or the <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/lang/model/util/Types.html" title="class or interface in javax.lang.model.util" class="external-link"><code>Types</code></a> of the compilation.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#surrounding(int,int)" class="member-name-link">surrounding(int, int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the cells that share a side or a corner with a cell, row by row, without those that are not in this grid.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceNode.Extreme.html#symbol()" class="member-name-link">symbol()</a> - Method in enum class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceNode.Extreme.html" title="enum class in be.imgn.gaia.core.random.dice">DiceNode.Extreme</a></dt>
 <dd>
 <div class="block">Returns how this choice is written.</div>
@@ -7720,6 +7945,8 @@ stops.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceNode.Reroll.html#param-target"><code>target</code></a> record component.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#template-syntax-heading" class="search-tag-link">Template syntax</a> - Section in class be.imgn.gaia.core.base.Scanner</dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#test(int)" class="member-name-link">test(int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Returns whether this matcher matches a code point.</div>
@@ -7780,6 +8007,10 @@ stops.</div>
 <dd>
 <div class="block">Returns the annotation as a model of source code, to copy it onto generated code: with the values written in the
 source, not the defaults.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#toArray()" class="member-name-link">toArray()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the characters of this grid, to work on them in place.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/MultisetAssert.html#toAssert(E,java.lang.String)" class="member-name-link">toAssert(E, String)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/MultisetAssert.html" title="class in be.imgn.gaia.core.testing">MultisetAssert</a></dt>
 <dd>&nbsp;</dd>
@@ -7963,9 +8194,21 @@ how many elements the stream has and while keeping only the sample in memory.</d
 <div class="block">Returns a collector into an unmodifiable set multimap that iterates in encounter order: over its keys in the
 order they are first encountered, and over the values of a key in the order they are first encountered.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#toString()" class="member-name-link">toString()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Returns a string representation of this record class.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the rows of this grid, separated by line feeds.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Returns how this matcher was made, such as <code>anyOf("aeiou").negate()</code>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Returns the template of this scanner.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Stopwatch.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Stopwatch.html" title="class in be.imgn.gaia.core.base">Stopwatch</a></dt>
 <dd>
@@ -8282,6 +8525,10 @@ doesn't.</div>
 <div class="block">Writes the characters up to the end of the stream to an <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Appendable.html" title="class or interface in java.lang" class="external-link"><code>Appendable</code></a>, such as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link"><code>Writer</code></a> or a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link"><code>StringBuilder</code></a>, which stays open.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#transpose()" class="member-name-link">transpose()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns this grid with its rows as columns: the cell at a row and a column goes to that column and that row.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" class="type-name-link" title="class in be.imgn.gaia.core.collect">TreeMultiset&lt;E&gt;</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
 <dd>
 <div class="block">A modifiable sorted multiset backed by a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link"><code>TreeMap</code></a>, the multiset counterpart of <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeSet.html" title="class or interface in java.util" class="external-link"><code>TreeSet</code></a>.</div>
@@ -8312,6 +8559,10 @@ a test, such as a <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMat
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#trimTrailingFrom(java.lang.CharSequence)" class="member-name-link">trimTrailingFrom(CharSequence)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Removes the code points that this matcher matches from the end of a text.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#tryMap(java.lang.CharSequence,java.util.function.Function)" class="member-name-link">tryMap(CharSequence, Function)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html" title="class in be.imgn.gaia.core.base">Scanner</a></dt>
+<dd>
+<div class="block">Reads the values of a text if the template matches it entirely.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#tryParse(java.lang.String)" class="member-name-link">tryParse(String)</a> - Static method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
 <dd>
@@ -8524,6 +8775,10 @@ names matched exactly, and the <code>basic</code>, <code>owner</code>, <code>pos
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#value()" class="member-name-link">value()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a></dt>
+<dd>
+<div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.Cell.html#param-value"><code>value</code></a> record component.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceChances.Outcome.html#value()" class="member-name-link">value()</a> - Method in record class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceChances.Outcome.html" title="class in be.imgn.gaia.core.random.dice">DiceChances.Outcome</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceChances.Outcome.html#param-value"><code>value</code></a> record component.</div>
@@ -8746,6 +9001,8 @@ the order they are declared.</div>
 <dd>
 <div class="block">Returns the values of an array attribute of a primitive type or <code>String</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#values-heading" class="search-tag-link">Values</a> - Section in class be.imgn.gaia.core.base.Scanner</dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Method.Builder.html#varargs()" class="member-name-link">varargs()</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Method.Builder.html" title="class in be.imgn.gaia.processing.source">Method.Builder</a></dt>
 <dd>
 <div class="block">Makes the last parameter variable arity.</div>
@@ -8858,6 +9115,10 @@ elements that are left.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#whitespace()" class="member-name-link">whitespace()</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Returns a matcher of whitespace, as <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Character.html#isWhitespace(int)" title="class or interface in java.lang" class="external-link"><code>Character.isWhitespace(int)</code></a> defines it.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html#width()" class="member-name-link">width()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></dt>
+<dd>
+<div class="block">Returns the number of columns.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/WildcardTypeName.html" class="type-name-link" title="class in be.imgn.gaia.processing.source">WildcardTypeName</a> - Record Class in <a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/package-summary.html">be.imgn.gaia.processing.source</a></dt>
 <dd>
