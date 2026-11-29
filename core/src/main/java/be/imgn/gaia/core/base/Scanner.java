@@ -39,32 +39,50 @@ import org.jspecify.annotations.Nullable;
  * regular expression: text that comes in several shapes takes one scanner per shape, tried in turn with
  * {@link #tryMap}.
  *
- * <h2>Holes</h2>
+ * <h2>Template syntax</h2>
+ *
+ * <p>A template is literal text and holes. A hole is a percent sign, then an optional star, then an optional width,
+ * then one of the letters below or an opening bracket. Anything else after a percent sign is rejected by
+ * {@link #compile}, apart from the escapes.
  *
  * <ul>
- *   <li>{@code %d}, or {@code %i}: a decimal integer with an optional sign. It is read as an {@code int} or as a
- *       {@code long}, whichever is asked for.
- *   <li>{@code %f}: a decimal number, with an optional sign, fraction and exponent, such as {@code -1.5e3} or
- *       {@code .5}. A dot that no digit follows is not part of it.
+ *   <li>{@code %d}, or {@code %i}: a decimal integer. It is an optional {@code +} or {@code -}, then one or more of the
+ *       digits {@code 0} to {@code 9}, as many as there are. It is read as an {@code int} or as a {@code long},
+ *       whichever the mapper asks for.
+ *   <li>{@code %f}: a decimal number. It is an optional {@code +} or {@code -}, then digits, a dot and digits, where
+ *       either the digits before the dot or the dot and those after it may be missing; then, optionally, {@code e} or
+ *       {@code E}, an optional sign and digits. So {@code 12}, {@code -1.5e3} and {@code .5} are numbers, and the dot
+ *       of {@code 3.} is not part of the number.
  *   <li>{@code %c}: one code point, other than a line break.
- *   <li>{@code %w}: a word, which is one or more letters, digits and underscores.
- *   <li>{@code %s}: the shortest text, which may be empty, up to the literal text that follows the hole in the
- *       template, or else up to the end of the line. It never contains a line break, and no other hole may follow it
- *       directly.
- *   <li>{@code %3s}: exactly 3 characters, none of which is a line break.
- *   <li>{@code %[element|separator]}: a list, which may be empty. {@code element} is a template of its own, matched
- *       again and again with the literal text {@code separator} in between; {@code %[element]} has no separator. Lists
- *       nest: {@code %[(%[%d|,])| ]} reads {@code (3) (1,3) (2)}. A list ends before the first separator that no
- *       element follows, so {@code "%[%d| ] | %[%d| ]"} reads {@code 41 48 | 83 86}.
- *   <li>{@code %*d}, {@code %*w} and so on: the same hole, matched but not given to the mapper.
- *   <li>{@code %%}: a percent sign. Inside a list, {@code %|} and {@code %]} are a bar and a closing bracket.
+ *   <li>{@code %w}: a word. It is one or more letters and digits, of any script, and underscores, as many as there are.
+ *   <li>{@code %s}: text, which may be empty and never contains a line break. It is the shortest text up to the literal
+ *       text that follows the hole in the template, all of that literal text up to the next hole, or else up to the end
+ *       of the line. A longer text is never tried, even if the rest of the template then doesn't match. So literal text
+ *       or the end of the template must follow the hole: {@code %s%d} is rejected. At the end of the element of a list,
+ *       the text ends at the separator, or at the literal text that follows the list.
+ *   <li>{@code %3s}: text of exactly that many characters, none of which is a line break. The width is a positive
+ *       number, and only {@code %s} takes one.
+ *   <li>{@code %[element|separator]}: a list. {@code element} is a template of its own, with at least one hole or
+ *       character, and {@code separator} is literal text, without holes; {@code %[element]} has no separator. The list
+ *       is the element, matched as many times as it can be, with the separator in between. It may be empty. It ends
+ *       before the first separator that no element follows, so {@code "%[%d| ] | %[%d| ]"} reads {@code 41 48 | 83 86};
+ *       it also ends after an element that matches no character. Lists nest: {@code %[(%[%d|,])| ]} reads {@code (3)
+ *       (1,3) (2)}.
+ *   <li>{@code %*d}, {@code %*w}, {@code %*[...]} and so on: the same hole with a star, which is matched but not given
+ *       to the mapper.
+ *   <li>{@code %%}: a percent sign. {@code %|} and {@code %]} are a bar and a closing bracket: they must be written so
+ *       inside a list, where a bare bar starts the separator and a bare bracket ends the list, and may be anywhere.
  * </ul>
  *
- * <h2>Whitespace and lines</h2>
+ * <p>Literal text is everything else:
  *
- * <p>A run of spaces and tabs in the template matches one or more spaces and tabs, so {@code "%d %d"} reads {@code "3
- * 4"}. A line break in the template matches a line break, {@code \n} or {@code \r\n}; those at the end of the template
- * are ignored. Any other literal text matches itself exactly.
+ * <ul>
+ *   <li>A run of spaces and tabs matches one or more spaces and tabs, so a single space in {@code "%d %d"} reads any
+ *       number of them between two numbers. It never matches a line break.
+ *   <li>A line break, {@code \n} or {@code \r\n}, matches either of the two. Line breaks at the end of the template are
+ *       ignored.
+ *   <li>Any other character matches itself, exactly: letters match in their own case only.
+ * </ul>
  *
  * <h2>Values</h2>
  *
