@@ -88,7 +88,8 @@ javadoc -d "$output" -quiet -notimestamp -Werror -Xdoclint:all,-missing \
 
 # A Markdown link that javadoc cannot parse, such as one whose signature has
 # unescaped array brackets, is printed as its raw text, without a warning.
-# Code is left out, as `a[i][j]` is valid there.
+# Code is left out, as `a[i][j]` is valid there, and so is `[][]`, which is the
+# type of an array of arrays in a signature.
 broken=$(find "$output" -name "*.html" -exec perl -0777 -ne \
-    's#<(code|pre)\b.*?</\1>##gs; print "$ARGV\n" if /\]\[|\[#/' {} +)
+    's#<(code|pre)\b.*?</\1>##gs; print "$ARGV\n" if /[^\[]\]\[|\[#/' {} +)
 [[ -z $broken ]] || die "Raw Markdown links in the documentation, in:"$'\n'"$broken"
