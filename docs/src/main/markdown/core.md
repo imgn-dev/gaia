@@ -329,6 +329,77 @@ Substring.suffix('/').addToIfAbsent("/api/");   // /api/
 Substring.prefix("../").addTo("../a");          // ../../a
 ```
 
+[`Scanner`](api:be.imgn.gaia.core.base.Scanner) reads values out of text that follows a template: literal text with
+holes where the values are. A template is compiled once, and a mapper turns the values of each match into an object:
+
+```java
+record Sensor(int x, int y, int beaconX, int beaconY) {}
+
+Scanner sensor = Scanner.compile("Sensor at x=%d, y=%d: closest beacon is at x=%d, y=%d");
+List<Sensor> sensors = sensor
+        .mapAll(input, v -> new Sensor(v.nextInt(), v.nextInt(), v.nextInt(), v.nextInt()))
+        .toList();
+```
+
+The mapper reads the values in the order of the holes, which makes them the arguments of a constructor. It must read
+all of them: a hole whose value is not wanted is written with a star, as in `%*d`.
+
+| Hole | Matches |
+|---|---|
+| `%d` | a decimal integer with an optional sign, read with `nextInt()` or `nextLong()` |
+| `%f` | a decimal number, read with `nextDouble()` |
+| `%c` | one code point, read with `nextChar()`, `nextCodePoint()` or `nextEnum(type)` |
+| `%w` | a word: letters, digits and underscores |
+| `%s` | the shortest text up to the literal text that follows the hole, or else up to the end of the line |
+| `%3s` | exactly 3 characters |
+| `%[element\|separator]` | a list: the element, a template of its own, repeated with the separator in between |
+| `%*d`, `%*w`, ... | the same hole, matched but not given to the mapper |
+| `%%` | a percent sign; inside a list, `%\|` and `%]` are a bar and a closing bracket |
+
+A run of spaces and tabs in the template matches one or more of them, so `"%d %d"` reads `3   4`. A line break matches
+`\n` or `\r\n`. A template has no alternatives and is not a regular expression: text that comes in several shapes
+takes one scanner per shape, tried in turn with `tryMap`.
+
+A list is read as an array or a list of its values, or by a function that is given the values of one element:
+
+```java
+// 190: 10 19
+Scanner.compile("%d: %[%d| ]").mapAll(input, v -> new Equation(v.nextLong(), v.nextLongs()));
+
+// Game 1: 3 blue, 4 red; 1 red, 2 green
+Scanner.compile("Game %d: %[%[%d %w|, ]|; ]").mapAll(input, v -> new Game(
+        v.nextInt(),
+        v.nextList(round -> round.nextList(cubes -> new Cubes(cubes.nextInt(), cubes.nextString())))));
+
+// [.##.] (3) (1,3) (2) {3,5,4,7}
+Scanner.compile("[%s] %[(%[%d|,])| ] {%[%d|,]}")
+        .mapAll(input, v -> new Machine(v.nextString(), v.nextList(Scanner.Values::nextInts), v.nextLongs()));
+```
+
+A template may span several lines, and `mapAll` skips the empty lines between two matches:
+
+```java
+Scanner machine = Scanner.compile("""
+        Button A: X%d, Y%d
+        Button B: X%d, Y%d
+        Prize: X=%d, Y=%d""");
+```
+
+| Method | Reads |
+|---|---|
+| `map` | one match, which is the whole text; a mismatch throws with the line and the column |
+| `tryMap` | the same, as an `Optional` that is empty on a mismatch |
+| `mapAll` | matches one after the other, on lines of their own, as a lazy `Stream` |
+| `findAll` | every match wherever it is, ignoring what is between them, as a lazy `Stream` |
+
+```java
+Scanner.compile("mul(%d,%d)").findAll("xmul(2,4)&mul[3,7]mul(5,5)", v -> v.nextInt() * v.nextInt());  // 8, 25
+```
+
+All but `tryMap` also read a `Readable`, such as a `Reader`, and then keep only the match in progress in memory. A
+scanner matches in one pass, without going back, and reads integers as it matches them: on text that is in memory, it
+is faster than a regular expression with groups, and about three times faster than `String.split`.
+
 [`NamingConvention`](api:be.imgn.gaia.core.base.NamingConvention) converts names between naming conventions:
 `LOWER_CAMEL`, `UPPER_CAMEL`, `LOWER_HYPHEN`, `LOWER_UNDERSCORE`, `UPPER_UNDERSCORE` and `LOWER_DOT`:
 
