@@ -8,9 +8,9 @@ The libraries require Java 25 or later and are released together under one versi
 
 ## Documentation
 
-- [Guide](https://imgn-dev.github.io/gaia/): what each library does and how to set it up and use it, with examples.
-- [API documentation](https://imgn-dev.github.io/gaia/api/latest/): the Javadoc of the latest release, or of
-  [every released version](https://imgn-dev.github.io/gaia/api/).
+- [Guide](https://imgn.dev/gaia/): what each library does and how to set it up and use it, with examples.
+- [API documentation](https://imgn.dev/gaia/api/latest/): the Javadoc of the latest release, or of
+  [every released version](https://imgn.dev/gaia/api/).
 
 ## Maven coordinates
 

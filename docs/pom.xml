@@ -14,7 +14,7 @@
   <artifactId>gaia-docs</artifactId>
 
   <name>Gaia Documentation</name>
-  <description>The guide published at https://imgn-dev.github.io/gaia/, and the generator that turns its Markdown into HTML. Not published.</description>
+  <description>The guide published at https://imgn.dev/gaia/, and the generator that turns its Markdown into HTML. Not published.</description>
 
   <properties>
     <!-- Never installed or deployed: the guide goes to GitHub Pages. -->

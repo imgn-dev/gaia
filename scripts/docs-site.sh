@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Maintains the documentation in a checkout of the gh-pages branch, served at
-# https://imgn-dev.github.io/gaia/:
+# https://imgn.dev/gaia/:
 #
 #   api/<version>/   the API documentation of each released version, never
 #                    changed once published, unless explicitly replaced

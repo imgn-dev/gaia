@@ -5,7 +5,7 @@ file system, and helpers for writing annotation processors. `gaia-core` and `gai
 testing library, for testing the code that uses them.
 
 The libraries require Java 25 or later, and are released together under one version. Every class is documented in
-the [API documentation](https://imgn-dev.github.io/gaia/api/latest/).
+the [API documentation](https://imgn.dev/gaia/api/latest/).
 
 ## Libraries
 
