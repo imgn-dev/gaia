@@ -17,7 +17,8 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>A message is only built if the check fails. A message format follows the syntax of {@link String#format(Locale,
  * String, Object...)} and is formatted in {@link Locale#ROOT}, so that messages do not depend on the default locale.
- * Use {@link java.util.Objects#requireNonNull(Object, String)} to check that a value is not null.
+ * Don't use them to check that a value is not null: use {@link java.util.Objects#requireNonNull(Object, String)}, after
+ * which NullAway knows that the value is not null.
  *
  * @since 0.1.1
  */
@@ -26,7 +27,9 @@ public final class Preconditions {
     private Preconditions() {}
 
     /**
-     * Checks an expression about the arguments of the calling method.
+     * Checks an expression about the arguments of the calling method. Don't use it to check that a value is not null:
+     * use {@link java.util.Objects#requireNonNull(Object, String)}, after which NullAway knows that the value is not
+     * null.
      *
      * @param expression the expression to check
      * @throws IllegalArgumentException if {@code expression} is false
@@ -38,7 +41,9 @@ public final class Preconditions {
     }
 
     /**
-     * Checks an expression about the arguments of the calling method.
+     * Checks an expression about the arguments of the calling method. Don't use it to check that a value is not null:
+     * use {@link java.util.Objects#requireNonNull(Object, String)}, after which NullAway knows that the value is not
+     * null.
      *
      * @param expression the expression to check
      * @param message the message of the exception, converted with {@link String#valueOf(Object)}
@@ -51,7 +56,9 @@ public final class Preconditions {
     }
 
     /**
-     * Checks an expression about the arguments of the calling method.
+     * Checks an expression about the arguments of the calling method. Don't use it to check that a value is not null:
+     * use {@link java.util.Objects#requireNonNull(Object, String)}, after which NullAway knows that the value is not
+     * null.
      *
      * @param expression the expression to check
      * @param messageFormat the format of the message of the exception
@@ -71,7 +78,9 @@ public final class Preconditions {
     }
 
     /**
-     * Checks an expression about the state of the object the calling method is called on.
+     * Checks an expression about the state of the object the calling method is called on. Don't use it to check that a
+     * value is not null: use {@link java.util.Objects#requireNonNull(Object, String)}, after which NullAway knows that
+     * the value is not null.
      *
      * @param expression the expression to check
      * @throws IllegalStateException if {@code expression} is false
@@ -83,7 +92,9 @@ public final class Preconditions {
     }
 
     /**
-     * Checks an expression about the state of the object the calling method is called on.
+     * Checks an expression about the state of the object the calling method is called on. Don't use it to check that a
+     * value is not null: use {@link java.util.Objects#requireNonNull(Object, String)}, after which NullAway knows that
+     * the value is not null.
      *
      * @param expression the expression to check
      * @param message the message of the exception, converted with {@link String#valueOf(Object)}
@@ -96,7 +107,9 @@ public final class Preconditions {
     }
 
     /**
-     * Checks an expression about the state of the object the calling method is called on.
+     * Checks an expression about the state of the object the calling method is called on. Don't use it to check that a
+     * value is not null: use {@link java.util.Objects#requireNonNull(Object, String)}, after which NullAway knows that
+     * the value is not null.
      *
      * @param expression the expression to check
      * @param messageFormat the format of the message of the exception
