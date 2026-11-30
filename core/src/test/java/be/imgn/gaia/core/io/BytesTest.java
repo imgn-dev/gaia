@@ -8,12 +8,14 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
+import be.imgn.gaia.core.crypto.Digests;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.ReadOnlyBufferException;
+import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.HexFormat;
@@ -199,6 +201,8 @@ class BytesTest {
                 .isEqualTo("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
         assertThat(Bytes.encode("xabcx").slice(1, 4).digest("SHA-256"))
                 .isEqualTo(Bytes.encode("abc").digest("SHA-256"));
+        assertThat(Bytes.encode("abc").digest(Digests.sha256()))
+                .isEqualTo(Bytes.encode("abc").digest("SHA-256"));
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> Bytes.empty().digest("NOPE"))
                 .withMessage("No such digest algorithm: NOPE");
@@ -272,7 +276,12 @@ class BytesTest {
         assertThatNullPointerException().isThrownBy(() -> bytes.indexOf(null)).withMessage("target");
         assertThatNullPointerException().isThrownBy(() -> bytes.writeTo(null)).withMessage("out");
         assertThatNullPointerException().isThrownBy(() -> bytes.decode(null)).withMessage("charset");
-        assertThatNullPointerException().isThrownBy(() -> bytes.digest(null)).withMessage("algorithm");
+        assertThatNullPointerException()
+                .isThrownBy(() -> bytes.digest((String) null))
+                .withMessage("algorithm");
+        assertThatNullPointerException()
+                .isThrownBy(() -> bytes.digest((MessageDigest) null))
+                .withMessage("digest");
         assertThatNullPointerException().isThrownBy(() -> bytes.compareTo(null)).withMessage("other");
     }
 

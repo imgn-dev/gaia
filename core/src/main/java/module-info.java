@@ -14,6 +14,7 @@ module be.imgn.gaia.core {
 
     exports be.imgn.gaia.core.base;
     exports be.imgn.gaia.core.collect;
+    exports be.imgn.gaia.core.crypto;
     exports be.imgn.gaia.core.event;
     exports be.imgn.gaia.core.event.spi;
     exports be.imgn.gaia.core.hash;

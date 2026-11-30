@@ -6,6 +6,7 @@ import static java.util.Objects.checkIndex;
 import static java.util.Objects.requireNonNull;
 
 import be.imgn.gaia.core.base.Charsets;
+import be.imgn.gaia.core.crypto.Digests;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -415,6 +416,20 @@ public final class Bytes implements Comparable<Bytes> {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalArgumentException("No such digest algorithm: " + algorithm, e);
         }
+        digest.update(array, offset, size);
+        return wrap(digest.digest());
+    }
+
+    /**
+     * Returns the digest of the bytes computed by a message digest, such as {@link Digests#sha256()}. The digest is
+     * updated with the bytes and then completed, which resets it.
+     *
+     * @param digest the message digest
+     * @return the digest of the bytes
+     * @since 0.2.0
+     */
+    public Bytes digest(MessageDigest digest) {
+        requireNonNull(digest, "digest");
         digest.update(array, offset, size);
         return wrap(digest.digest());
     }

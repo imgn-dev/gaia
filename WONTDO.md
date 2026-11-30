@@ -63,3 +63,16 @@ and others. `ByteReader.asInputStream()` and `ByteWriter.asOutputStream()` plug 
 An interface over files and directories, with an in-memory implementation for tests.
 
 `java.nio.file` is one already, and `gaia-memfs` provides an in-memory `FileSystem` for it.
+
+## Ciphers, signatures and key pairs
+
+Methods such as `Digests` and `Macs` for `Cipher`, `Signature`, `KeyPairGenerator` and the other cryptographic
+engines of the JDK.
+
+Their names are not where the danger lies. The transformations every Java runtime must support include AES/ECB,
+DESede and RSA with PKCS #1 v1.5 padding, which a method would make as easy to pick as AES/GCM, and using a cipher
+safely is about its parameters: nonces that are never reused, the length of the tag, the size of the key. A safe API
+for them is a design of its own, such as Google's Tink, not a list of names. It hides the nonce and the algorithm
+in what it outputs, so it owns a format for ciphertexts and keys, and gaia doesn't own formats.
+
+Instead, use the JDK directly, or a library built for it, such as Tink.

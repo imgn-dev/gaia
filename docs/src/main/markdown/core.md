@@ -509,6 +509,25 @@ network.invert(scrambled);                      // 42
 Six rounds or more are advised, one per key. With very few bits, eight or so, the result doesn't look random whatever
 the number of rounds. Neither is cryptographic: what was mixed is easily found back.
 
+## Digests and MACs
+
+[`Digests`](api:be.imgn.gaia.core.crypto.Digests) and [`Macs`](api:be.imgn.gaia.core.crypto.Macs) make the
+`MessageDigest`s and `Mac`s of the JDK by a method rather than by a name, so that a mistyped name doesn't compile, and
+without the checked exceptions: a MAC comes initialized with its key.
+
+```java
+byte[] hash = Digests.sha256().digest(data);
+byte[] signature = Macs.hmacSha256(secret).doFinal(payload);
+Bytes.encode("abc").digest(Digests.sha256()).toHex();   // ba7816bf...
+```
+
+Every Java runtime supports SHA-1, SHA-256, SHA-384, HmacSHA1 and HmacSHA256. The others are in the JDK too, but a
+runtime restricted to some algorithms, such as one in FIPS mode, may lack them: their method then throws
+`IllegalStateException`. Each call returns a new instance, since neither is thread-safe.
+
+`Digests.md5()` and `Digests.sha1()` are deprecated: the JDK counts MD5 and SHA-1 among its legacy algorithms, broken
+for security. They remain for the checksums that a format or a protocol requires.
+
 ## Random selection
 
 [`RandomSelector`](api:be.imgn.gaia.core.random.RandomSelector) selects an element at random, uniformly or by weight,
