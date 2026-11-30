@@ -401,6 +401,30 @@ public final class Bytes implements Comparable<Bytes> {
     }
 
     /**
+     * Returns the bytes as Base64 text in the basic alphabet of RFC 4648, without padding.
+     * {@link #fromBase64(CharSequence)} reads it back.
+     *
+     * @return the Base64 text
+     * @see Base64.Encoder#withoutPadding()
+     * @since 0.2.0
+     */
+    public String toBase64WithoutPadding() {
+        return Base64.getEncoder().withoutPadding().encodeToString(wholeArray());
+    }
+
+    /**
+     * Returns the bytes as Base64 text in the URL and file name safe alphabet of RFC 4648, without padding, as in JSON
+     * Web Tokens. {@link #fromBase64Url(CharSequence)} reads it back.
+     *
+     * @return the Base64 text
+     * @see Base64.Encoder#withoutPadding()
+     * @since 0.2.0
+     */
+    public String toBase64UrlWithoutPadding() {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(wholeArray());
+    }
+
+    /**
      * Returns the digest of the bytes, such as their SHA-256 hash.
      *
      * @param algorithm the name of the digest algorithm, such as {@code "SHA-256"}

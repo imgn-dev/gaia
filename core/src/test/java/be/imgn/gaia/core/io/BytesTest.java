@@ -116,6 +116,23 @@ class BytesTest {
     }
 
     @Test
+    void convertsToBase64WithoutPadding() {
+        var random = randomBytes(3, 1_000);
+        var bytes = Bytes.of(random);
+
+        assertThat(bytes.toBase64WithoutPadding())
+                .isEqualTo(Base64.getEncoder().withoutPadding().encodeToString(random));
+        assertThat(bytes.toBase64UrlWithoutPadding())
+                .isEqualTo(Base64.getUrlEncoder().withoutPadding().encodeToString(random));
+        assertThat(Bytes.fromBase64(bytes.toBase64WithoutPadding())).isEqualTo(bytes);
+        assertThat(Bytes.fromBase64Url(bytes.toBase64UrlWithoutPadding())).isEqualTo(bytes);
+        assertThat(bytes(0xFB, 0xFF).toBase64WithoutPadding()).isEqualTo("+/8");
+        assertThat(bytes(0xFB, 0xFF).toBase64UrlWithoutPadding()).isEqualTo("-_8");
+        assertThat(Bytes.of(new byte[32]).toBase64UrlWithoutPadding()).hasSize(43);
+        assertThat(bytes(1, 2, 3).slice(1, 3).toBase64UrlWithoutPadding()).isEqualTo("AgM");
+    }
+
+    @Test
     void concatenates() {
         assertThat(Bytes.concat(bytes(1, 2), Bytes.empty(), bytes(1, 2, 3).slice(2, 3)))
                 .isEqualTo(bytes(1, 2, 3));
