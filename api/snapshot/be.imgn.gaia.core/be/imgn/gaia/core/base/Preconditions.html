@@ -88,7 +88,8 @@ Preconditions.checkState(!closed, "Already closed");
 </code></pre>
 
 <p>A message is only built if the check fails. A message format follows the syntax of <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.util.Locale,java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format(Locale, String, Object...)</code></a> and is formatted in <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html#ROOT" title="class or interface in java.util" class="external-link"><code>Locale.ROOT</code></a>, so that messages do not depend on the default locale.
-Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a> to check that a value is not null.</div>
+Don't use them to check that a value is not null: use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after
+which NullAway knows that the value is not null.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>0.1.1</dd>
@@ -166,7 +167,9 @@ Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/u
 <h3>checkArgument</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkArgument</span><wbr><span class="parameters">(boolean&nbsp;expression)</span></div>
-<div class="block">Checks an expression about the arguments of the calling method.</div>
+<div class="block">Checks an expression about the arguments of the calling method. Don't use it to check that a value is not null:
+use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after which NullAway knows that the value is not
+null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - the expression to check</dd>
@@ -182,7 +185,9 @@ Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/u
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkArgument</span><wbr><span class="parameters">(boolean&nbsp;expression,
  @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;message)</span></div>
-<div class="block">Checks an expression about the arguments of the calling method.</div>
+<div class="block">Checks an expression about the arguments of the calling method. Don't use it to check that a value is not null:
+use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after which NullAway knows that the value is not
+null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - the expression to check</dd>
@@ -202,7 +207,9 @@ Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/u
  @FormatString
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;messageFormat,
  @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;params)</span></div>
-<div class="block">Checks an expression about the arguments of the calling method.</div>
+<div class="block">Checks an expression about the arguments of the calling method. Don't use it to check that a value is not null:
+use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after which NullAway knows that the value is not
+null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - the expression to check</dd>
@@ -221,7 +228,9 @@ Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/u
 <h3>checkState</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkState</span><wbr><span class="parameters">(boolean&nbsp;expression)</span></div>
-<div class="block">Checks an expression about the state of the object the calling method is called on.</div>
+<div class="block">Checks an expression about the state of the object the calling method is called on. Don't use it to check that a
+value is not null: use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after which NullAway knows that
+the value is not null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - the expression to check</dd>
@@ -237,7 +246,9 @@ Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/u
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkState</span><wbr><span class="parameters">(boolean&nbsp;expression,
  @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;message)</span></div>
-<div class="block">Checks an expression about the state of the object the calling method is called on.</div>
+<div class="block">Checks an expression about the state of the object the calling method is called on. Don't use it to check that a
+value is not null: use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after which NullAway knows that
+the value is not null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - the expression to check</dd>
@@ -257,7 +268,9 @@ Use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/u
  @FormatString
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;messageFormat,
  @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;params)</span></div>
-<div class="block">Checks an expression about the state of the object the calling method is called on.</div>
+<div class="block">Checks an expression about the state of the object the calling method is called on. Don't use it to check that a
+value is not null: use <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(T,java.lang.String)" title="class or interface in java.util" class="external-link"><code>Objects.requireNonNull(Object, String)</code></a>, after which NullAway knows that
+the value is not null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - the expression to check</dd>

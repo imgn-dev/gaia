@@ -86,6 +86,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#toHex()" tabindex="0">toHex()</a></li>
 <li><a href="#toBase64()" tabindex="0">toBase64()</a></li>
 <li><a href="#toBase64Url()" tabindex="0">toBase64Url()</a></li>
+<li><a href="#toBase64WithoutPadding()" tabindex="0">toBase64WithoutPadding()</a></li>
+<li><a href="#toBase64UrlWithoutPadding()" tabindex="0">toBase64UrlWithoutPadding()</a></li>
 <li><a href="#digest(java.lang.String)" tabindex="0">digest(String)</a></li>
 <li><a href="#digest(java.security.MessageDigest)" tabindex="0">digest(MessageDigest)</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
@@ -308,6 +310,17 @@ charset</a>.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toBase64Url()" class="member-name-link">toBase64Url</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the bytes as Base64 text in the URL and file name safe alphabet of RFC 4648, with padding.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toBase64UrlWithoutPadding()" class="member-name-link">toBase64UrlWithoutPadding</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the bytes as Base64 text in the URL and file name safe alphabet of RFC 4648, without padding, as in JSON
+Web Tokens.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toBase64WithoutPadding()" class="member-name-link">toBase64WithoutPadding</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the bytes as Base64 text in the basic alphabet of RFC 4648, without padding.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>byte[]</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toByteArray()" class="member-name-link">toByteArray</a>()</code></div>
@@ -785,6 +798,50 @@ charset</a>.</div>
 <dd>
 <ul class="tag-list">
 <li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Base64.html#getUrlEncoder()" title="class or interface in java.util" class="external-link"><code>Base64.getUrlEncoder()</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toBase64WithoutPadding()">
+<h3>toBase64WithoutPadding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toBase64WithoutPadding</span>()</div>
+<div class="block">Returns the bytes as Base64 text in the basic alphabet of RFC 4648, without padding.
+<a href="#fromBase64(java.lang.CharSequence)"><code>fromBase64(CharSequence)</code></a> reads it back.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the Base64 text</dd>
+<dt>Since:</dt>
+<dd>0.2.0</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Base64.Encoder.html#withoutPadding()" title="class or interface in java.util" class="external-link"><code>Base64.Encoder.withoutPadding()</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toBase64UrlWithoutPadding()">
+<h3>toBase64UrlWithoutPadding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toBase64UrlWithoutPadding</span>()</div>
+<div class="block">Returns the bytes as Base64 text in the URL and file name safe alphabet of RFC 4648, without padding, as in JSON
+Web Tokens. <a href="#fromBase64Url(java.lang.CharSequence)"><code>fromBase64Url(CharSequence)</code></a> reads it back.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the Base64 text</dd>
+<dt>Since:</dt>
+<dd>0.2.0</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Base64.Encoder.html#withoutPadding()" title="class or interface in java.util" class="external-link"><code>Base64.Encoder.withoutPadding()</code></a></li>
 </ul>
 </dd>
 </dl>
