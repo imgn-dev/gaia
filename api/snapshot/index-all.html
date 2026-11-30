@@ -29,6 +29,7 @@ loadScripts(document, 'script');</script>
 <ul id="navbar-top-firstrow" class="nav-list" title="Navigation">
 <li><a href="index.html">Overview</a></li>
 <li><a href="overview-tree.html">Tree</a></li>
+<li><a href="deprecated-list.html">Deprecated</a></li>
 <li class="nav-bar-cell1-rev">Index</li>
 <li><a href="search.html">Search</a></li>
 <li><a href="help-doc.html#index">Help</a></li>
@@ -1104,6 +1105,12 @@ and system properties and environment variables.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a> - package be.imgn.gaia.core.collect</dt>
 <dd>
 <div class="block">Collections and collection utilities the JDK does not provide.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/package-summary.html">be.imgn.gaia.core.crypto</a> - package be.imgn.gaia.core.crypto</dt>
+<dd>
+<div class="block">The message digests and MACs of the JDK, made by a method: <a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto"><code>Digests</code></a> and
+<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto"><code>Macs</code></a> give a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/MessageDigest.html" title="class or interface in java.security" class="external-link"><code>MessageDigest</code></a> or a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/javax/crypto/Mac.html" title="class or interface in javax.crypto" class="external-link"><code>Mac</code></a>
+without a name that could be mistyped, and without the checked exceptions of the JDK.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/event/package-summary.html">be.imgn.gaia.core.event</a> - package be.imgn.gaia.core.event</dt>
 <dd>
@@ -2352,6 +2359,15 @@ satisfies a condition.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html#digest(java.lang.String)" class="member-name-link">digest(String)</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html" title="class in be.imgn.gaia.core.io">Bytes</a></dt>
 <dd>
 <div class="block">Returns the digest of the bytes, such as their SHA-256 hash.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html#digest(java.security.MessageDigest)" class="member-name-link">digest(MessageDigest)</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html" title="class in be.imgn.gaia.core.io">Bytes</a></dt>
+<dd>
+<div class="block">Returns the digest of the bytes computed by a message digest, such as <a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha256()"><code>Digests.sha256()</code></a>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" class="type-name-link" title="class in be.imgn.gaia.core.crypto">Digests</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/package-summary.html">be.imgn.gaia.core.crypto</a></dt>
+<dd>
+<div class="block">Message digests of the JDK, made by a method instead of a name that could be mistyped, and without the checked
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/NoSuchAlgorithmException.html" title="class or interface in java.security" class="external-link"><code>NoSuchAlgorithmException</code></a>.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomStrings.html#DIGITS" class="member-name-link">DIGITS</a> - Static variable in class be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomStrings.html" title="class in be.imgn.gaia.core.random">RandomStrings</a></dt>
 <dd>
@@ -3815,6 +3831,54 @@ in a <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/ListMultimap.html" tit
 <dd>
 <div class="block">A die explodes when it shows its highest face: <code>x</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacMd5(byte%5B%5D)" class="member-name-link">hmacMd5(byte[])</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with MD5, initialized with a key given as raw bytes.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacMd5(java.security.Key)" class="member-name-link">hmacMd5(Key)</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with MD5, initialized with a key.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha1(byte%5B%5D)" class="member-name-link">hmacSha1(byte[])</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-1, initialized with a key given as raw bytes.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha1(java.security.Key)" class="member-name-link">hmacSha1(Key)</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-1, initialized with a key.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha224(byte%5B%5D)" class="member-name-link">hmacSha224(byte[])</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-224, initialized with a key given as raw bytes.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha224(java.security.Key)" class="member-name-link">hmacSha224(Key)</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-224, initialized with a key.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha256(byte%5B%5D)" class="member-name-link">hmacSha256(byte[])</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-256, initialized with a key given as raw bytes.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha256(java.security.Key)" class="member-name-link">hmacSha256(Key)</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-256, initialized with a key.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha384(byte%5B%5D)" class="member-name-link">hmacSha384(byte[])</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-384, initialized with a key given as raw bytes.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha384(java.security.Key)" class="member-name-link">hmacSha384(Key)</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-384, initialized with a key.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha512(byte%5B%5D)" class="member-name-link">hmacSha512(byte[])</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-512, initialized with a key given as raw bytes.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html#hmacSha512(java.security.Key)" class="member-name-link">hmacSha512(Key)</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" title="class in be.imgn.gaia.core.crypto">Macs</a></dt>
+<dd>
+<div class="block">Returns a new HMAC with SHA-512, initialized with a key.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Comparison.html#holds()" class="member-name-link">holds()</a> - Method in record class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Comparison.html" title="class in be.imgn.gaia.core.random.dice">RolledNode.Comparison</a></dt>
 <dd>
 <div class="block">Returns whether the comparison holds.</div>
@@ -4793,6 +4857,12 @@ divisions with a rounding mode, saturated arithmetic, combinatorics and primalit
 Unicode normalization, so that <code>Café</code> written with a composed or a decomposed <code>é</code> and <code>CAFÉ</code>
 name the same file.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html" class="type-name-link" title="class in be.imgn.gaia.core.crypto">Macs</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/package-summary.html">be.imgn.gaia.core.crypto</a></dt>
+<dd>
+<div class="block">Message authentication codes (MACs) of the JDK, made by a method instead of a name that could be mistyped, and
+already initialized with their key, without the checked <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/NoSuchAlgorithmException.html" title="class or interface in java.security" class="external-link"><code>NoSuchAlgorithmException</code></a> and
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/InvalidKeyException.html" title="class or interface in java.security" class="external-link"><code>InvalidKeyException</code></a>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#major()" class="member-name-link">major()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#param-major"><code>major</code></a> record component.</div>
@@ -5015,6 +5085,14 @@ are fewer.</div>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.Builder.html#maxSize(long)" class="member-name-link">maxSize(long)</a> - Method in class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.Builder.html" title="class in be.imgn.gaia.memfs">Configuration.Builder</a></dt>
 <dd>
 <div class="block">Sets the capacity of the file system.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#md5()" class="member-name-link">md5()</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto">Digests</a></dt>
+<dd>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">The JDK lists MD5 among its legacy algorithms, in the <code>jdk.security.legacyAlgorithms</code> security
+    property: it is broken for security. Use <a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha256()"><code>Digests.sha256()</code></a>, or keep MD5 only for checksums that a format or a
+    protocol requires.</div>
+</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceChances.html#mean()" class="member-name-link">mean()</a> - Method in class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceChances.html" title="class in be.imgn.gaia.core.random.dice">DiceChances</a></dt>
 <dd>
@@ -7366,6 +7444,30 @@ it unchanged.</div>
 <dt><a href="be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntMap.Cursor.html#setValue(int)" class="member-name-link">setValue(int)</a> - Method in class be.imgn.gaia.fast.collect.<a href="be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntMap.Cursor.html" title="class in be.imgn.gaia.fast.collect">IntIntMap.Cursor</a></dt>
 <dd>
 <div class="block">Sets the value of the current entry.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha1()" class="member-name-link">sha1()</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto">Digests</a></dt>
+<dd>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">The JDK lists SHA-1 among its legacy algorithms, in the <code>jdk.security.legacyAlgorithms</code>
+    security property: it is broken for security. Use <a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha256()"><code>Digests.sha256()</code></a>, or keep SHA-1 only for checksums that a
+    format or a protocol requires.</div>
+</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha224()" class="member-name-link">sha224()</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto">Digests</a></dt>
+<dd>
+<div class="block">Returns a new SHA-224 digest.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha256()" class="member-name-link">sha256()</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto">Digests</a></dt>
+<dd>
+<div class="block">Returns a new SHA-256 digest.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha384()" class="member-name-link">sha384()</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto">Digests</a></dt>
+<dd>
+<div class="block">Returns a new SHA-384 digest.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html#sha512()" class="member-name-link">sha512()</a> - Static method in class be.imgn.gaia.core.crypto.<a href="be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html" title="class in be.imgn.gaia.core.crypto">Digests</a></dt>
+<dd>
+<div class="block">Returns a new SHA-512 digest.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing.testing/be/imgn/gaia/processing/testing/SharedCompilation.html" class="type-name-link" title="annotation interface in be.imgn.gaia.processing.testing">SharedCompilation</a> - Annotation Interface in <a href="be.imgn.gaia.processing.testing/be/imgn/gaia/processing/testing/package-summary.html">be.imgn.gaia.processing.testing</a></dt>
 <dd>

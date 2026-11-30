@@ -1,6 +1,7 @@
 module:be.imgn.gaia.core
 be.imgn.gaia.core.base
 be.imgn.gaia.core.collect
+be.imgn.gaia.core.crypto
 be.imgn.gaia.core.event
 be.imgn.gaia.core.event.spi
 be.imgn.gaia.core.hash
