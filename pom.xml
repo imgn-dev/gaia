@@ -12,7 +12,7 @@
   <parent>
     <groupId>be.imgn.parent</groupId>
     <artifactId>parent</artifactId>
-    <version>2026-11-01</version>
+    <version>2026-12-01</version>
     <relativePath/>
   </parent>
 
@@ -62,7 +62,7 @@
          scripts/release.sh); this value only serves other builds. -->
     <project.build.outputTimestamp>2026-10-17T19:51:24Z</project.build.outputTimestamp>
 
-    <build-helper-maven-plugin.version>3.6.2</build-helper-maven-plugin.version>
+    <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
   </properties>
 
   <build>
@@ -83,6 +83,17 @@
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>build-helper-maven-plugin</artifactId>
           <version>${build-helper-maven-plugin.version}</version>
+        </plugin>
+        <!-- A release is published as soon as Central validates it, and the build
+             waits until it is published, so that the release is tagged only then. -->
+        <plugin>
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <configuration>
+            <autoPublish>true</autoPublish>
+            <waitUntil>published</waitUntil>
+            <waitMaxTime>3600</waitMaxTime>
+          </configuration>
         </plugin>
       </plugins>
     </pluginManagement>
