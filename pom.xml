@@ -18,7 +18,7 @@
 
   <groupId>be.imgn.gaia</groupId>
   <artifactId>gaia-parent</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.2.0</version>
   <packaging>pom</packaging>
 
   <name>Gaia Parent</name>
@@ -60,7 +60,7 @@
     <!-- Reproducible builds. A release sets it to the time of the commit it
          releases (-Dproject.build.outputTimestamp, in release.yml and
          scripts/release.sh); this value only serves other builds. -->
-    <project.build.outputTimestamp>2026-10-17T19:51:24Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-01T16:43:43Z</project.build.outputTimestamp>
 
     <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
   </properties>
