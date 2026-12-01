@@ -18,6 +18,7 @@
 <li><a href="index.html">Gaia</a></li>
 <li><a href="core.html">Core</a></li>
 <li><a href="event-bus.html">Event bus</a></li>
+<li><a href="fast.html">Fast collections</a></li>
 <li><a href="memfs.html">Memory file system</a></li>
 <li><a href="processing.html">Annotation processing</a></li>
 <li><a href="testing.html" aria-current="page">Testing</a></li>
@@ -45,6 +46,40 @@ Stopwatch stopwatch = Stopwatch.started(ticker);
 ticker.advance(Duration.ofSeconds(2));
 assertThat(stopwatch.elapsed()).isEqualTo(Duration.ofSeconds(2));
 </code></pre>
+<h3 id="randomness">Randomness</h3>
+<p><a href="api/latest/be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeRandom.html"><code>FakeRandom</code></a> is a <code>RandomGenerator</code> that gives the numbers a test
+scripted, in order, so that tests of code that uses <a href="core.html#dice">dice</a> or <a href="core.html#random-selection">random selection</a>
+are exact:</p>
+<pre><code class="language-java">var random = new FakeRandom().addFaces(6, 1, 4, 4);
+var rolled = DiceExpression.parse(&quot;4d6dl1&quot;).roll(random);
+assertThat(rolled.value()).isEqualTo(14);
+assertThat(random.isExhausted()).isTrue();
+</code></pre>
+<p><code>add</code> scripts exact values, each for the calls that return its type: <code>int</code> values for <code>nextInt</code>, <code>long</code> values for
+<code>nextLong</code>, <code>double</code> values for <code>nextDouble()</code> and <code>boolean</code> values for <code>nextBoolean()</code>. <code>addFaces</code> scripts the faces
+that dice show. <code>addFractions</code> scripts numbers that fit any call, as the value at that fraction of what the call may
+return, which is how to drive a weighted <code>RandomSelector</code>:</p>
+<pre><code class="language-java">var rarity = RandomSelector.weighted(Maps.map(&quot;rare&quot;, 1, &quot;common&quot;, 3));
+assertThat(rarity.next(new FakeRandom().addFractions(0.1))).isEqualTo(&quot;rare&quot;);
+</code></pre>
+<p>A call fails with <code>IllegalStateException</code> when no number is left, when the next one is of another type, or when it's
+out of the bounds of the call: the code under test doesn't use randomness as the test expects.</p>
+<p><a href="api/latest/be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RecordingRandom.html"><code>RecordingRandom</code></a> wraps a real generator and remembers the numbers
+it gives, to turn something that came up once into a test that always has it. <code>replay()</code> returns a <code>FakeRandom</code> with
+those numbers, and <code>toString()</code> the expression of one, to paste in a test:</p>
+<pre><code class="language-java">var recording = new RecordingRandom(new SplittableRandom());
+var rolled = expression.roll(recording);        // something odd happens
+System.out.println(recording);                  // new FakeRandom().add(5, 0, 3, 3)
+assertThat(expression.roll(recording.replay())).isEqualTo(rolled);
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RandomSelectorAssert.html"><code>RandomSelectorAssert</code></a> checks how often a selector selects each
+element, with a chi-squared test over many selections:</p>
+<pre><code class="language-java">assertThat(rarity).selectsInProportion(Map.of(&quot;common&quot;, 70, &quot;rare&quot;, 25, &quot;legendary&quot;, 5));
+assertThat(rarity).selectsWithItsChances();
+assertThat(loot).usingRandom(new SplittableRandom(42)).inSelections(1_000_000).selectsWith(expected);
+</code></pre>
+<p>An assertion fails when the counts are further from the expected chances than chance alone explains about once in a
+million tests. The selections use a fixed seed by default, so a test passes or fails the same way each time.</p>
 <h3 id="platforms">Platforms</h3>
 <p>Code that receives a <a href="core.html#platform"><code>Platform</code></a> can be tested on any operating system, whatever the one the tests run
 on, in two ways.</p>

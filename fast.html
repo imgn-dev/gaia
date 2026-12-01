@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast collections · Gaia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="index.html">Gaia</a>
+<a href="api/latest/">API</a>
+<a href="https://github.com/imgn-dev/gaia">GitHub</a>
+</header>
+<div class="layout">
+<nav aria-label="Guide">
+<ul>
+<li><a href="index.html">Gaia</a></li>
+<li><a href="core.html">Core</a></li>
+<li><a href="event-bus.html">Event bus</a></li>
+<li><a href="fast.html" aria-current="page">Fast collections</a></li>
+<li><a href="memfs.html">Memory file system</a></li>
+<li><a href="processing.html">Annotation processing</a></li>
+<li><a href="testing.html">Testing</a></li>
+<li><a href="maven-plugin.html">Maven plugin</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="fast-collections">Fast collections</h1>
+<p><code>gaia-fast</code> holds collections of primitives that store them as they are, without boxing: no <code>Integer</code> is created to
+put, get or walk their entries.</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;be.imgn.gaia&lt;/groupId&gt;
+  &lt;artifactId&gt;gaia-fast&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<h2 id="intintmap"><code>IntIntMap</code></h2>
+<p><a href="api/latest/be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntMap.html"><code>IntIntMap</code></a> maps <code>int</code> keys to <code>int</code> values. Every key is allowed, <code>0</code>
+included.</p>
+<pre><code class="language-java">var counts = new IntIntMap();
+counts.put(7, 1);
+counts.put(7, counts.get(7) + 1);
+int count = counts.get(7);   // 2
+int none = counts.get(8);    // 0, the missing value
+</code></pre>
+<p>Where a <code>Map</code> returns <code>null</code>, an <code>IntIntMap</code> returns its <em>missing value</em>: <code>get</code> for an absent key, and <code>put</code> and
+<code>remove</code> when the key had no value before. It is <code>0</code> unless the map is created with another one, such as <code>-1</code> when
+<code>0</code> is a meaningful value. <code>containsKey</code> tells a stored value apart from the missing one.</p>
+<pre><code class="language-java">var positions = new IntIntMap(1_000, -1);   // room for 1,000 entries, -1 for absent keys
+</code></pre>
+<h3 id="walking-the-entries">Walking the entries</h3>
+<p>An iterator would box each entry, so the map has a <a href="api/latest/be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntMap.Cursor.html"><code>Cursor</code></a>
+instead. It starts before the first entry, and <code>next()</code> moves it to the next one until it returns <code>false</code>. The cursor
+can change the value of its entry, and remove it without skipping any other:</p>
+<pre><code class="language-java">for (var cursor = map.cursor(); cursor.next(); ) {
+    if (cursor.value() == 0) {
+        cursor.remove();
+    } else {
+        cursor.setValue(cursor.value() * 2);
+    }
+}
+</code></pre>
+<p><code>forEach</code> and <code>removeIf</code> do the same with an
+<a href="api/latest/be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntConsumer.html"><code>IntIntConsumer</code></a> and an
+<a href="api/latest/be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntPredicate.html"><code>IntIntPredicate</code></a>. The order of the entries is unspecified. Changing
+the map while walking it, other than through the cursor, has unspecified results: there is no check for it.</p>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<p>Each entry is kept in one <code>long</code> of an array, its key and its value together, so a lookup reads both at once. A
+multiplicative hash of the key picks its slot, and a key that finds it taken goes to the next free one. Removing an
+entry moves back the entries after it rather than leaving a marker, so lookups don't slow down as entries come and go.</p>
+<p>The map doubles its capacity when its entries would fill more than its load factor of the slots: <code>0.5</code> by default,
+which keeps lookups short at the cost of memory. A higher load factor, up to just below <code>1</code>, saves memory and makes
+lookups longer:</p>
+<pre><code class="language-java">var compact = new IntIntMap(1_000, 0, 0.75f);
+</code></pre>
+<p>The map never shrinks; <code>clear()</code> keeps its capacity. It is not thread-safe.</p>
+
+</main>
+</div>
+</body>
+</html>

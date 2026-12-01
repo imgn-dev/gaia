@@ -18,6 +18,7 @@
 <li><a href="index.html">Gaia</a></li>
 <li><a href="core.html" aria-current="page">Core</a></li>
 <li><a href="event-bus.html">Event bus</a></li>
+<li><a href="fast.html">Fast collections</a></li>
 <li><a href="memfs.html">Memory file system</a></li>
 <li><a href="processing.html">Annotation processing</a></li>
 <li><a href="testing.html">Testing</a></li>
@@ -27,7 +28,8 @@
 <main>
 <h1 id="core">Core</h1>
 <p><code>gaia-core</code> extends the JDK with what many projects end up writing themselves: preconditions, collections, file I/O,
-system properties, the <a href="#platform">platform</a> the JVM runs on, text, <a href="#versions">versions</a> and time. It also has an
+system properties, the <a href="#platform">platform</a> the JVM runs on, text, math, <a href="#mixing">mixing</a>,
+<a href="#random-selection">random selection</a>, <a href="#dice">dice</a>, <a href="#versions">versions</a> and time. It also has an
 <a href="event-bus.html">event bus</a>.</p>
 <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;be.imgn.gaia&lt;/groupId&gt;
@@ -91,7 +93,7 @@ digits.span(Range.closed(20, 30));        // [0, 30]
 <code>Open</code> or <code>Unbounded</code>, which a <code>switch</code> can match.</p>
 <p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/collect/MoreCollectors.html"><code>MoreCollectors</code></a> has <code>onlyElement()</code>, which collects the only element
 of a stream, and <code>toOptional()</code>, which collects zero or one element.</p>
-<p>On Java 24 and later, <code>MoreGatherers</code> has the gatherers the JDK lacks:</p>
+<p><code>MoreGatherers</code> has the gatherers the JDK lacks:</p>
 <pre><code class="language-java">Stream&lt;Circle&gt; circles = shapes.stream().gather(MoreGatherers.instanceOf(Circle.class));
 lines.stream().gather(MoreGatherers.takeWhileInclusive(line -&gt; !line.equals(&quot;END&quot;)));  // up to and including END
 scores.stream().gather(MoreGatherers.max(3, Comparator.naturalOrder()));               // the top three, greatest first
@@ -144,9 +146,6 @@ scores.stream().gather(MoreGatherers.max(3, Comparator.naturalOrder()));        
 </table>
 <p>They accept <code>null</code> elements, as streams do. In a parallel stream, <code>instanceOf</code>, <code>takeWhileInclusive</code>, <code>takeLast</code>,
 <code>max</code> and <code>min</code> run in parallel; the others depend on the elements before each one, so they run sequentially.</p>
-<p><code>gaia-core</code> is a multi-release jar that adds <code>MoreGatherers</code> on Java 24. Tools that validate multi-release jars
-strictly, such as <code>jar --validate</code>, report it as a public class missing from the Java 21 version. That doesn't affect
-compiling or running.</p>
 <h2 id="files-and-streams">Files and streams</h2>
 <p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/AtomicFiles.html"><code>AtomicFiles</code></a> writes a file so that readers, or the next run after a crash,
 see either its old content or its new one, never a part of it. The file keeps its permissions:</p>
@@ -156,15 +155,43 @@ AtomicFiles.write(file, out -&gt; ImageIO.write(image, &quot;png&quot;, out));
 <p>The callback form commits the file only if the callback returns normally.</p>
 <p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/ByteSource.html"><code>ByteSource</code></a>, <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/CharSource.html"><code>CharSource</code></a>,
 <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/ByteSink.html"><code>ByteSink</code></a> and <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/CharSink.html"><code>CharSink</code></a> are files, URLs,
-arrays or strings to read or write as a whole, each read or write opening and closing its own stream:</p>
+arrays or strings to read or write as a whole, each read or write opening and closing its own reader or writer:</p>
 <pre><code class="language-java">List&lt;String&gt; lines = CharSource.of(file, UTF_8).readLines();
-byte[] magic = ByteSource.of(uri).slice(0, 4).read();
+Bytes magic = ByteSource.of(uri).slice(0, 4).read();
 CharSink.of(file, UTF_8).writeLines(lines);
 </code></pre>
-<p>Each is a functional interface, so a lambda that opens a stream makes one.</p>
+<p>Each is a functional interface, so a lambda that opens a reader or a writer makes one.</p>
+<p>A sink writes a file in one of the usual ways, <code>replacing</code>, <code>appending</code> or <code>creatingNew</code>, or opens it with the
+options given to <code>of</code>:</p>
+<pre><code class="language-java">CharSink.appending(log, UTF_8).write(entry);
+ByteSink.creatingNew(file).write(bytes);
+ByteSink.of(file, CREATE, APPEND, SYNC).write(bytes);
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html"><code>ByteReader</code></a> and <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/ByteWriter.html"><code>ByteWriter</code></a> read and
+write binary formats on a stream: numbers in big-endian order, as <code>DataInputStream</code> does, or in little-endian order
+with the methods that end in <code>Le</code>, runs of bytes, text and lines. <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/CharReader.html"><code>CharReader</code></a>
+and <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/CharWriter.html"><code>CharWriter</code></a> read and write text, with the lookahead and scanning that
+parsers need. A reader asks its stream only for what a call needs, so it works on sockets and pipes too:</p>
+<pre><code class="language-java">try (var in = ByteSource.of(classFile).openReader()) {
+    var magic = in.readInt();
+    var minor = in.readUnsignedShort();
+    var major = in.readUnsignedShort();
+}
+try (var out = ByteSink.of(file).openWriter()) {
+    out.writeIntLe(entries.size()).writeString(name);
+}
+</code></pre>
+<p>The methods that read until they find something, such as the end of a line, take a maximum, so that untrusted input
+cannot fill the memory:</p>
+<pre><code class="language-java">Optional&lt;String&gt; line = in.readLine(8_192);
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html"><code>Bytes</code></a> is an immutable sequence of bytes to use as a value, with hex, Base64, text
+and digests:</p>
+<pre><code class="language-java">String checksum = Bytes.encode(text).digest(&quot;SHA-256&quot;).toHex();
+</code></pre>
 <h2 id="system-properties-and-environment-variables">System properties and environment variables</h2>
-<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/system/SystemProperties.html"><code>SystemProperties</code></a> and
-<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/system/Environment.html"><code>Environment</code></a> read system properties and environment variables from the
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/SystemProperties.html"><code>SystemProperties</code></a> and
+<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Environment.html"><code>Environment</code></a> read system properties and environment variables from the
 running JVM, or from fixed values in tests. <code>SystemProperties</code> has a typed method for each standard Java property,
 such as <code>userHome()</code> or <code>javaVersion()</code>. Paths come back as <code>Path</code>s of the default file system. For the directories
 of an application, or paths in a file system a test provides, the <a href="#platform">platform</a> is often the better fit.</p>
@@ -310,13 +337,195 @@ default that follows it. On Windows, the directories come from the variables Win
 as defaults. On Windows and macOS several of them are the same directory, so put an application's files in
 subdirectories named after it, or use its <a href="#application-directories">application directories</a>.</p>
 <h2 id="text">Text</h2>
-<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/text/Splitter.html"><code>Splitter</code></a> splits text on a character, a literal string or a regular
-expression, with optional trimming, omission of empty parts and a limit:</p>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Splitter.html"><code>Splitter</code></a> splits text on a character, a kind of code point, a literal string
+or a regular expression, with optional trimming, omission of empty parts and a limit:</p>
 <pre><code class="language-java">Splitter.on(',').trimResults().omitEmptyStrings().split(&quot; a, ,b ,, c &quot;);  // [a, b, c]
 Splitter.on(&quot;::&quot;).split(&quot;a::b&quot;);                                           // [a, b]
 </code></pre>
 <p>Unlike <code>String.split</code>, a string separator is literal, and nothing is dropped unless asked.</p>
-<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/text/NamingConvention.html"><code>NamingConvention</code></a> converts names between naming conventions:
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html"><code>CodePointMatcher</code></a> is a set of code points, and what to do with them
+in a text: find them, count them, remove them, keep only them, replace them, trim them from the ends, or collapse runs
+of them:</p>
+<pre><code class="language-java">CodePointMatcher.anyOf(&quot;aeiou&quot;).countIn(&quot;education&quot;);                    // 5
+CodePointMatcher.inRange('0', '9').retainFrom(&quot;+32 (0)2 555-12-12&quot;);     // 32025551212
+CodePointMatcher.whitespace().trimAndCollapseFrom(&quot;  a \t b\n&quot;, ' ');    // a b
+CodePointMatcher.of(Character::isLetter).negate().removeFrom(&quot;naïve!&quot;);  // naïve
+CodePointMatcher.is('/').trimTrailingFrom(&quot;/api//&quot;);                     // /api
+</code></pre>
+<p>A matcher is an <code>IntPredicate</code> on code points, and <code>CodePointMatcher.of</code> makes one of any such predicate, such as
+<code>Character::isLetter</code> or <code>Ascii::isDigit</code>. Matchers combine with <code>and</code>, <code>or</code> and <code>negate</code>. Text is read as code points,
+so a surrogate pair is matched, removed or replaced as a whole. <code>Splitter.on</code> and <code>Splitter.trimResults</code> accept such a
+predicate too:</p>
+<pre><code class="language-java">Splitter.on(CodePointMatcher.anyOf(&quot;,;&quot;)).trimResults(CodePointMatcher.is('&quot;')).split(&quot;\&quot;a\&quot;;b,c&quot;);  // [a, b, c]
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.html"><code>Substring</code></a> finds a substring in a text, to extract, remove or replace it. A
+pattern selects the first or last occurrence of a character, a literal string, a regular expression or a kind of code
+point, or a prefix or suffix, or the code points that lead or trail the text, or the text before, after or between
+other occurrences:</p>
+<pre><code class="language-java">Substring.prefix(&quot;www.&quot;).removeFrom(&quot;www.example.com&quot;);                 // example.com
+Substring.last('.').removeFrom(&quot;archive.tar.gz&quot;);                       // archive.targz
+Substring.first(Pattern.compile(&quot;\\d+&quot;)).extractFrom(&quot;v12.3&quot;);          // Optional[12]
+Substring.leading(Character::isWhitespace).removeFrom(&quot;  a b&quot;);         // a b
+Substring.after(Substring.last('.')).extractFrom(&quot;archive.tar.gz&quot;);     // Optional[gz]
+Substring.between(Substring.first('('), Substring.last(')')).extractFrom(&quot;f(g(x))&quot;);  // Optional[g(x)]
+</code></pre>
+<p>Conditions narrow a pattern down to an occurrence that is, or is not, preceded or followed by a literal string or a
+kind of code point. They are checked against the whole text and aren't part of the occurrence:</p>
+<pre><code class="language-java">Substring.first('@').followedBy(&quot;gmail.com&quot;).replaceFrom(s, &quot; at &quot;);    // the first @ before gmail.com
+Substring.first(&quot;cat&quot;).notPrecededBy(Character::isLetter).notFollowedBy(Character::isLetter);  // the word cat
+</code></pre>
+<p><code>in</code> gives the occurrence as a <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Match.html"><code>Match</code></a>, with its position and the text
+before and after it, and <code>repeatedly()</code> selects every occurrence in turn:</p>
+<pre><code class="language-java">Substring.first('=').in(&quot;key=value&quot;).map(Substring.Match::after);        // Optional[value]
+Substring.first(',').repeatedly().replaceAllFrom(&quot;a,b,c&quot;, &quot;, &quot;);         // a, b, c
+Substring.prefix(&quot;../&quot;).repeatedly().removeAllFrom(&quot;../../a&quot;);           // a
+Substring.between(Substring.first('['), Substring.first(']')).repeatedly().extractAllFrom(&quot;[a][b]&quot;);  // [a, b]
+</code></pre>
+<p>A prefix or suffix is an <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Affix.html"><code>Affix</code></a>: a <code>CharSequence</code> of its literal that
+can also be added to a text, always or only if the text lacks it. A prefix is prepended, a suffix appended:</p>
+<pre><code class="language-java">Substring.suffix('/').addToIfAbsent(&quot;/api&quot;);    // /api/
+Substring.suffix('/').addToIfAbsent(&quot;/api/&quot;);   // /api/
+Substring.prefix(&quot;../&quot;).addTo(&quot;../a&quot;);          // ../../a
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html"><code>Scanner</code></a> reads values out of text that follows a template: literal text with
+holes where the values are. A template is compiled once, and a mapper turns the values of each match into an object:</p>
+<pre><code class="language-java">record Sensor(int x, int y, int beaconX, int beaconY) {}
+
+Scanner sensor = Scanner.compile(&quot;Sensor at x=%d, y=%d: closest beacon is at x=%d, y=%d&quot;);
+List&lt;Sensor&gt; sensors = sensor
+        .mapAll(input, v -&gt; new Sensor(v.nextInt(), v.nextInt(), v.nextInt(), v.nextInt()))
+        .toList();
+</code></pre>
+<p>The mapper reads the values in the order of the holes, which makes them the arguments of a constructor. It must read
+all of them: a hole whose value is not wanted is written with a star, as in <code>%*d</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Hole</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code></td>
+<td>a decimal integer with an optional sign, read with <code>nextInt()</code> or <code>nextLong()</code></td>
+</tr>
+<tr>
+<td><code>%f</code></td>
+<td>a decimal number, read with <code>nextDouble()</code></td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>one code point, read with <code>nextChar()</code>, <code>nextCodePoint()</code> or <code>nextEnum(type)</code></td>
+</tr>
+<tr>
+<td><code>%w</code></td>
+<td>a word: letters, digits and underscores</td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>the shortest text up to the literal text that follows the hole, or else up to the end of the line</td>
+</tr>
+<tr>
+<td><code>%3s</code></td>
+<td>exactly 3 characters</td>
+</tr>
+<tr>
+<td><code>%[element|separator]</code></td>
+<td>a list: the element, a template of its own, repeated with the separator in between</td>
+</tr>
+<tr>
+<td><code>%*d</code>, <code>%*w</code>, ...</td>
+<td>the same hole, matched but not given to the mapper</td>
+</tr>
+<tr>
+<td><code>%%</code></td>
+<td>a percent sign; inside a list, <code>%|</code> and <code>%]</code> are a bar and a closing bracket</td>
+</tr>
+</tbody>
+</table>
+<p>A run of spaces and tabs in the template matches one or more of them, so <code>&quot;%d %d&quot;</code> reads <code>3   4</code>. A line break matches
+<code>\n</code> or <code>\r\n</code>. A template has no alternatives and is not a regular expression: text that comes in several shapes
+takes one scanner per shape, tried in turn with <code>tryMap</code>.</p>
+<p>A list is read as an array or a list of its values, or by a function that is given the values of one element:</p>
+<pre><code class="language-java">// 190: 10 19
+Scanner.compile(&quot;%d: %[%d| ]&quot;).mapAll(input, v -&gt; new Equation(v.nextLong(), v.nextLongs()));
+
+// Game 1: 3 blue, 4 red; 1 red, 2 green
+Scanner.compile(&quot;Game %d: %[%[%d %w|, ]|; ]&quot;).mapAll(input, v -&gt; new Game(
+        v.nextInt(),
+        v.nextList(round -&gt; round.nextList(cubes -&gt; new Cubes(cubes.nextInt(), cubes.nextString())))));
+
+// [.##.] (3) (1,3) (2) {3,5,4,7}
+Scanner.compile(&quot;[%s] %[(%[%d|,])| ] {%[%d|,]}&quot;)
+        .mapAll(input, v -&gt; new Machine(v.nextString(), v.nextList(Scanner.Values::nextInts), v.nextLongs()));
+</code></pre>
+<p>A template may span several lines, and <code>mapAll</code> skips the empty lines between two matches:</p>
+<pre><code class="language-java">Scanner machine = Scanner.compile(&quot;&quot;&quot;
+        Button A: X%d, Y%d
+        Button B: X%d, Y%d
+        Prize: X=%d, Y=%d&quot;&quot;&quot;);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code></td>
+<td>one match, which is the whole text; a mismatch throws with the line and the column</td>
+</tr>
+<tr>
+<td><code>tryMap</code></td>
+<td>the same, as an <code>Optional</code> that is empty on a mismatch</td>
+</tr>
+<tr>
+<td><code>mapAll</code></td>
+<td>matches one after the other, on lines of their own, as a lazy <code>Stream</code></td>
+</tr>
+<tr>
+<td><code>findAll</code></td>
+<td>every match wherever it is, ignoring what is between them, as a lazy <code>Stream</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">Scanner.compile(&quot;mul(%d,%d)&quot;).findAll(&quot;xmul(2,4)&amp;mul[3,7]mul(5,5)&quot;, v -&gt; v.nextInt() * v.nextInt());  // 8, 25
+</code></pre>
+<p>All but <code>tryMap</code> also read a <code>Readable</code>, such as a <code>Reader</code>, and then keep only the match in progress in memory. A
+scanner matches in one pass, without going back, and reads integers as it matches them: on text that is in memory, it
+is faster than a regular expression with groups, and about three times faster than <code>String.split</code>.</p>
+<p>A <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/io/CharSource.html"><code>CharSource</code></a> reads its text through a scanner and closes its reader before it
+returns: <code>read(scanner, mapper)</code> reads one match, and <code>readAll(scanner, mapper)</code> reads the matches into a list, keeping
+only the match in progress of the text in memory:</p>
+<pre><code class="language-java">List&lt;Move&gt; moves = CharSource.of(file, UTF_8).readAll(move, v -&gt; new Move(v.nextInt(), v.nextInt(), v.nextInt()));
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/CharGrid.html"><code>CharGrid</code></a> is a rectangle of characters, such as a map drawn in text: the
+lines of a text are its rows, completed with spaces to the length of the longest one. A cell is designated by its row,
+from 0 at the top, then by its column, from 0 on the left:</p>
+<pre><code class="language-java">CharGrid grid = CharGrid.of(&quot;&quot;&quot;
+        #.S
+        ..#
+        &quot;&quot;&quot;);
+
+grid.charAt(0, 2);               // S
+grid.charAt(-1, 0, '#');         // #, the character given for what is outside the grid
+grid.find('S');                  // Optional[Cell[row=0, column=2, value=S]]
+grid.adjacent(0, 2);             // the cells that share a side with it; surrounding(0, 2) adds the corners
+grid.column(0);                  // #.
+grid.rotateClockwise().rows();   // [.#, .., #S]
+</code></pre>
+<p>A grid is immutable: <code>transpose</code>, the rotations, the flips and <code>subgrid</code> return a new grid, and <code>toArray</code> gives a copy
+of its characters to work on in place. <code>splitRows</code> and <code>splitColumns</code> cut it on the rows or the columns that pass a
+test, such as the blank columns between the problems of a worksheet:</p>
+<pre><code class="language-java">for (CharGrid problem : CharGrid.of(worksheet).splitColumns(String::isBlank)) {
+    String operator = problem.row(problem.height() - 1).strip();
+    CharGrid numbers = problem.subgrid(0, 0, problem.height() - 1, problem.width());
+}
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/NamingConvention.html"><code>NamingConvention</code></a> converts names between naming conventions:
 <code>LOWER_CAMEL</code>, <code>UPPER_CAMEL</code>, <code>LOWER_HYPHEN</code>, <code>LOWER_UNDERSCORE</code>, <code>UPPER_UNDERSCORE</code> and <code>LOWER_DOT</code>:</p>
 <pre><code class="language-java">NamingConvention.LOWER_CAMEL.toLowerHyphen(&quot;timeoutSeconds&quot;);       // timeout-seconds
 NamingConvention.UPPER_UNDERSCORE.toLowerHyphen(&quot;TIMEOUT_SECONDS&quot;);  // timeout-seconds
@@ -332,6 +541,267 @@ of a run followed by a lowercase letter: <code>httpURLPath</code> gives <code>ht
 <code>utf8</code> stays one word. Joined in camel case, a word keeps only its first letter in uppercase, so <code>http-url</code> gives
 <code>httpUrl</code>. Text that doesn't follow the convention it is converted from, or no convention at all for <code>from</code>, throws
 <code>IllegalArgumentException</code>.</p>
+<h2 id="math">Math</h2>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/math/IntMath.html"><code>IntMath</code></a> and <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/math/LongMath.html"><code>LongMath</code></a> add the
+integer arithmetic that <code>Math</code> lacks: greatest common divisors and least common multiples, powers of two, logarithms,
+square roots and divisions with a <code>RoundingMode</code>, powers, modular powers, saturated arithmetic, overflow-free means,
+factorials, binomial coefficients and an exact primality test:</p>
+<pre><code class="language-java">IntMath.gcd(-12, 18);                           // 6
+IntMath.sqrt(99, RoundingMode.HALF_EVEN);       // 10
+IntMath.divide(7, 2, RoundingMode.HALF_UP);     // 4
+LongMath.saturatedMultiply(Long.MAX_VALUE, 2);  // Long.MAX_VALUE
+LongMath.isPrime(Long.MAX_VALUE - 24);          // true
+</code></pre>
+<p>A result that doesn't fit throws <code>ArithmeticException</code>, except from <code>pow</code>, which wraps around, and the <code>saturated</code>
+methods, which return the closest value that fits.</p>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/math/IntFraction.html"><code>IntFraction</code></a> is an exact fraction of two <code>int</code> values, kept in lowest terms
+with a positive denominator, so that equal values are equal objects:</p>
+<pre><code class="language-java">var half = IntFraction.of(2, 4);            // 1/2
+half.plus(IntFraction.of(1, 3));            // 5/6
+half.times(IntFraction.of(-4));             // -2
+half.compareTo(IntFraction.of(3, 5)) &lt; 0;   // true
+half.doubleValue();                         // 0.5
+</code></pre>
+<p>Intermediate results are computed on <code>long</code> values; a result that doesn't fit once reduced throws
+<code>ArithmeticException</code>. <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/math/LongFraction.html"><code>LongFraction</code></a> is the same on <code>long</code> values, and
+<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html"><code>BigFraction</code></a> on <code>BigInteger</code> values, which never overflows. Each converts
+to the other ones, with <code>toBigFraction()</code> or <code>toIntFractionExact()</code> for instance, and <code>BigFraction.of(0.1)</code> is the
+fraction that a <code>double</code> is exactly.</p>
+<p>The three extend <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/math/Fraction.html"><code>Fraction</code></a>, a sealed <code>Number</code> with what they have in common
+whatever their size: fractions of any class compare by value and convert to one another. An operation on two
+<code>Fraction</code>s returns one of the larger of their two classes, while the operations of each class on its own fractions
+return that class, so <code>IntFraction.plus(IntFraction)</code> is an <code>IntFraction</code>. A result that doesn't fit throws
+<code>ArithmeticException</code> instead of getting a larger class. Fractions of different classes are never equal, as an
+<code>Integer</code> never equals a <code>Long</code>.</p>
+<h2 id="mixing">Mixing</h2>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/hash/Mixers.html"><code>Mixers.mix64</code></a> mixes the bits of a number, so that numbers that are close give
+numbers that look unrelated. Different numbers give different results, the same in every version.</p>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/hash/Feistel.html"><code>Feistel</code></a> scrambles the numbers of a given number of bits among themselves, in
+a way that can be undone: consecutive identifiers come out scattered, and are found back.</p>
+<pre><code class="language-java">var network = Feistel.of(32, key1, key2, key3, key4, key5, key6);
+long scrambled = network.apply(42);             // some number below 2^32, that no other number gives
+network.invert(scrambled);                      // 42
+</code></pre>
+<p>Six rounds or more are advised, one per key. With very few bits, eight or so, the result doesn't look random whatever
+the number of rounds. Neither is cryptographic: what was mixed is easily found back.</p>
+<h2 id="digests-and-macs">Digests and MACs</h2>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/crypto/Digests.html"><code>Digests</code></a> and <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/crypto/Macs.html"><code>Macs</code></a> make the
+<code>MessageDigest</code>s and <code>Mac</code>s of the JDK by a method rather than by a name, so that a mistyped name doesn't compile, and
+without the checked exceptions: a MAC comes initialized with its key.</p>
+<pre><code class="language-java">byte[] hash = Digests.sha256().digest(data);
+byte[] signature = Macs.hmacSha256(secret).doFinal(payload);
+Bytes.encode(&quot;abc&quot;).digest(Digests.sha256()).toHex();   // ba7816bf...
+</code></pre>
+<p>Every Java runtime supports SHA-1, SHA-256, SHA-384, HmacSHA1 and HmacSHA256. The others are in the JDK too, but a
+runtime restricted to some algorithms, such as one in FIPS mode, may lack them: their method then throws
+<code>IllegalStateException</code>. Each call returns a new instance, since neither is thread-safe.</p>
+<p><code>Digests.md5()</code> and <code>Digests.sha1()</code> are deprecated: the JDK counts MD5 and SHA-1 among its legacy algorithms, broken
+for security. They remain for the checksums that a format or a protocol requires.</p>
+<h2 id="random-selection">Random selection</h2>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/RandomSelector.html"><code>RandomSelector</code></a> selects an element at random, uniformly or by weight,
+with the <code>RandomGenerator</code> it's given:</p>
+<pre><code class="language-java">var rarity = RandomSelector.weighted(Maps.map(&quot;common&quot;, 70, &quot;rare&quot;, 25, &quot;legendary&quot;, 5));
+rarity.next(random);                            // &quot;common&quot;, 70% of the time
+rarity.stream(random).limit(10).toList();
+
+var monster = RandomSelector.weighted(bestiary, Monster::frequency);
+var card = RandomSelector.uniform(deck);
+</code></pre>
+<p>A weighted selection takes the same time whatever the number of elements, since the weights are turned into an alias
+table when the selector is created, and takes a single <code>nextLong()</code> from the generator. A weight of zero is allowed, and its element is never selected. With a seeded
+generator, the selections depend on the order of the elements, so give <code>weighted</code> a map with a defined order, such as
+one from <code>Maps.map</code>.</p>
+<p><code>RandomSelector</code> is a functional interface, so any function of a <code>RandomGenerator</code> is a selector, and selectors
+combine: <code>map</code> transforms the selected element, <code>constant</code> always selects the same one, and <code>flatten</code> selects a
+selector, then an element from it, which lets a table of elements refer to other tables:</p>
+<pre><code class="language-java">var gems = RandomSelector.weighted(Maps.map(ruby, 3, diamond, 1));
+var weapons = RandomSelector.uniform(List.of(sword, axe, bow));
+var chest = RandomSelector.flatten(
+        RandomSelector.weighted(Maps.map(gems, 30, weapons, 10, RandomSelector.constant(gold), 60)));
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/RandomTable.html"><code>RandomTable</code></a> draws several elements at once, as a
+<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/collect/Multiset.html"><code>Multiset</code></a>. A table has entries that every draw gives, and weighted entries
+of which a draw selects one, or as many as <code>draws</code> says. An entry is an element in some quantity, another table, or
+nothing:</p>
+<pre><code class="language-java">var gems = RandomTable.&lt;Item&gt;builder()
+        .add(3, ruby)
+        .add(1, diamond)
+        .build();
+var chest = RandomTable.&lt;Item&gt;builder()
+        .always(key)
+        .add(60, gold, random -&gt; random.nextInt(10, 101))
+        .addTable(30, gems)
+        .addNothing(10)
+        .draws(random -&gt; random.nextInt(1, 4))
+        .build();
+
+Multiset&lt;Item&gt; drawn = chest.draw(random);      // such as [key, gold x 57, ruby]
+</code></pre>
+<p>A quantity or a number of draws is fixed, or a <code>RandomSelector&lt;Integer&gt;</code>, such as a <a href="#dice">dice expression</a> with
+<code>DiceExpression.parse(&quot;2d6&quot;).selector()</code>. With <code>withoutRepeats()</code>, a draw selects each weighted entry at most once,
+as for the ten different commons of a booster of cards: <code>.draws(10).withoutRepeats()</code>. Tables are immutable and only refer to tables built before them, so they
+never refer to each other in a circle.</p>
+<h3 id="chances">Chances</h3>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html"><code>Chances</code></a> are the exact chances of each outcome, as <code>IntFraction</code>s. A
+selector made by <code>RandomSelector</code> knows the chances of its elements, and so do those made from it with <code>map</code> and
+<code>flatten</code>; a table knows the chances of each multiset it may draw:</p>
+<pre><code class="language-java">var rarity = RandomSelector.weighted(Maps.map(&quot;common&quot;, 70, &quot;rare&quot;, 25, &quot;legendary&quot;, 5));
+rarity.chances().of(&quot;rare&quot;);                                // 1/4
+rarity.chances().where(name -&gt; !name.equals(&quot;common&quot;));     // 3/10
+
+var table = RandomTable.&lt;String&gt;builder()
+        .add(60, &quot;gold&quot;, DiceExpression.parse(&quot;2d6&quot;).selector())
+        .add(30, &quot;gem&quot;)
+        .addNothing(10)
+        .build();
+table.chances().where(drawn -&gt; drawn.count(&quot;gold&quot;) &gt;= 10);  // 1/10
+</code></pre>
+<p>A selector that is only a function of a <code>RandomGenerator</code> doesn't know its chances, and <code>chances()</code> then throws
+<code>UnsupportedOperationException</code>. Weights that are whole numbers give simple fractions; a weight such as <code>0.1</code> is the
+<code>double</code> nearest to a tenth, whose exact fraction has very large terms, so <code>of</code> may throw <code>ArithmeticException</code> where
+<code>exactOutcomes()</code>, which returns <code>BigFraction</code>s, doesn't. <code>chances.selector()</code> goes the other way: it selects each
+outcome with its chance, in constant time.</p>
+<h3 id="changing-weights">Changing weights</h3>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/MutableRandomSelector.html"><code>MutableRandomSelector</code></a> is a weighted selector whose elements
+and weights change. Adding, removing, reweighting and selecting each take a time that grows with the logarithm of the
+number of elements; for weights that don't change, <code>RandomSelector.weighted</code> selects faster:</p>
+<pre><code class="language-java">var spawns = new MutableRandomSelector&lt;Monster&gt;();
+spawns.put(goblin, 10);
+spawns.put(dragon, 1);
+spawns.next(random);                            // a goblin, ten times out of eleven
+spawns.put(dragon, 5);
+spawns.remove(goblin);
+</code></pre>
+<h3 id="without-putting-back">Without putting back</h3>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/RandomBag.html"><code>RandomBag</code></a> draws elements without putting them back, like cards from a
+deck. <code>refill</code> puts the drawn elements back, and <code>refilling</code> is a selector that refills the bag when it's empty, so
+that every element comes up once before any comes up again:</p>
+<pre><code class="language-java">var deck = RandomBag.of(cards);
+var hand = deck.draw(5, random);                // five different cards
+deck.refill();
+
+var track = RandomBag.of(playlist).refilling();
+track.next(random);                             // every track once, then all of them again
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/RandomSamples.html"><code>RandomSamples</code></a> takes several different elements in one call: from a
+collection, uniformly or by weight, or from a stream of any length, of which it keeps only the sample in memory:</p>
+<pre><code class="language-java">RandomSamples.sample(players, 3, random);
+RandomSamples.weightedSample(prizes, Prize::tickets, 3, random);
+lines.collect(RandomSamples.toSample(100, random));
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/RandomPermutation.html"><code>RandomPermutation</code></a> is the numbers from zero to a size in a random
+order, each exactly once. Past a few thousand numbers the order is computed, not stored, so it visits a range of any
+size without shuffling it:</p>
+<pre><code class="language-java">var order = RandomPermutation.of(1_000_000_000_000L, random);
+order.get(0);                                   // the first number
+order.stream().limit(100);                      // a hundred different numbers
+order.indexOf(order.get(42));                   // 42
+</code></pre>
+<p>A computed order looks random, but not every order may come up: where each one must be as likely, shuffle a list.</p>
+<h3 id="seeds">Seeds</h3>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/Seed.html"><code>Seed</code></a> derives seeds from a seed, by name or by number, so that each part of a
+program has a random sequence of its own, which depends on the seed and on what the part is, not on what was generated
+before it:</p>
+<pre><code class="language-java">var world = Seed.of(&quot;my world&quot;);
+var chunk = world.derive(&quot;terrain&quot;).derive(x).derive(y).generator();    // the same chunk, whenever it's generated
+var loot = world.derive(&quot;loot&quot;).derive(chestId).generator();
+</code></pre>
+<p>Deriving is part of the contract of <code>Seed</code>: a seed derives the same seeds in every version and on every JVM.
+<code>generator()</code> returns a <code>SplittableRandom</code>, and <code>generator(&quot;L64X128MixRandom&quot;)</code> a generator of another algorithm.</p>
+<h3 id="random-strings">Random strings</h3>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/RandomStrings.html"><code>RandomStrings</code></a> makes identifiers, tokens and codes from the characters
+of an alphabet, each with the same chance:</p>
+<pre><code class="language-java">var secure = new SecureRandom();
+RandomStrings.token(128, secure);                               // 22 URL-safe characters, 128 bits
+RandomStrings.string(8, RandomStrings.UNAMBIGUOUS, secure);     // a code to read aloud, such as &quot;K7WQ4MZX&quot;
+RandomStrings.length(128, RandomStrings.HEXADECIMAL);           // 32
+</code></pre>
+<p>A string that must not be guessed needs a <code>SecureRandom</code>, not a seeded generator.</p>
+<p>In tests, a <a href="testing.html#randomness"><code>FakeRandom</code></a> gives the numbers that the test scripted, and
+<a href="testing.html#randomness"><code>RandomSelectorAssert</code></a> checks how often a selector selects each element.</p>
+<h2 id="dice">Dice</h2>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceExpression.html"><code>DiceExpression</code></a> parses dice expressions, rolls them, and computes
+the exact chances of their outcomes:</p>
+<pre><code class="language-java">var attack = DiceExpression.parse(&quot;(1d20:critical&gt;=20:miss=1)+STR+BONUS&gt;=AC&quot;);
+attack.variables();                             // [STR, BONUS, AC]
+
+var bound = attack.bind(Map.of(&quot;STR&quot;, 3, &quot;BONUS&quot;, 2, &quot;AC&quot;, 15));
+var rolled = bound.roll(random);
+rolled.value();                                 // 1 if the attack hits, 0 if it misses
+rolled.tags();                                  // [critical] if the die shows 20
+rolled.toString();                              // &quot;(1d20[20]:critical)+STR[3]+BONUS[2]&gt;=AC[15] = 1&quot;
+
+var chances = bound.chances();
+chances.of(1);                                  // 11/20
+chances.tagged(&quot;critical&quot;);                     // 1/20
+</code></pre>
+<p>An expression is made of whole numbers, variables in upper case, <code>+ - * /</code> with a division that rounds down, a
+unary <code>-</code>, one comparison among <code>= != &lt; &lt;= &gt; &gt;=</code>, which evaluates to 1 or 0, and parentheses. Dice are a count, <code>d</code>
+and a number of sides, <code>%</code> for 100, or a list of faces such as <code>4d[-1..1]</code> or <code>6d[0,0,0,0,1,1]</code>, optionally followed by the dice that count in the sum: <code>2d20kh1</code> keeps the
+highest die, <code>2d20kl1</code> the lowest, and <code>4d6dl1</code> and <code>4d6dh1</code> drop the lowest and the highest. Before that, <code>2d6r&lt;=2</code>
+rerolls once a die that shows 2 or less, <code>2d6rr&lt;=2</code> rerolls it until it shows more, <code>r</code> alone rerolls the lowest face, and <code>3d6x</code> or <code>3d6x&gt;=5</code> makes a
+die that shows its highest face, or 5 or more, add another die that may explode too. A comparison operator after
+<code>r</code>, <code>rr</code> or <code>x</code> is always the condition of that rule: comparing such dice takes parentheses, as in <code>(3d6x)&gt;=10</code>.
+Spaces are allowed between any two parts and never change the meaning. A group between
+parentheses may end with tags, such as <code>:fire</code>, which always applies, or <code>:critical&gt;=20</code> and <code>:tier2&gt;=12&lt;=16</code>, which
+apply when the value of the group satisfies all their conditions.</p>
+<p><code>roll</code> and <code>chances</code> throw
+<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/dice/UnresolvedVariableException.html"><code>UnresolvedVariableException</code></a> until every variable has a
+value. <code>bind</code> returns a new expression, in which the variable is still written as its name, and may give a variable
+another expression as its value.</p>
+<p>An expression is a tree of <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceNode.html"><code>DiceNode</code></a> records. <code>node()</code> returns its root,
+and <code>fold</code> reduces the tree from its leaves: the function is given each node with its children already replaced by
+what it returned for them, and tells the nodes apart with a <code>switch</code>:</p>
+<pre><code class="language-java">int dice = expression.&lt;Integer&gt;fold(node -&gt; switch (node) {
+    case DiceNode.Dice&lt;Integer&gt; d -&gt; 1;
+    default -&gt; node.children().stream().mapToInt(Integer::intValue).sum();
+});
+</code></pre>
+<p><code>toString</code>, <code>variables</code>, <code>bind</code> and <code>chances</code> are all folds, and so is <code>roll</code> but for a repeat, whose value is rolled
+several times.
+<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledExpression.html"><code>RolledExpression</code></a>, which <code>roll</code> returns, is inspected the same
+way, as a tree of <a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.html"><code>RolledNode</code></a> records that hold the value of each node,
+the face of each die and whether it was kept, and the tags that apply:</p>
+<pre><code class="language-java">List&lt;Integer&gt; faces = rolled.&lt;List&lt;Integer&gt;&gt;fold(node -&gt; switch (node) {
+    case RolledNode.Dice&lt;List&lt;Integer&gt;&gt; d -&gt; d.dice().stream().map(RolledNode.Die::face).toList();
+    default -&gt; node.children().stream().flatMap(List::stream).toList();
+});
+</code></pre>
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceChances.html"><code>DiceChances</code></a> counts the outcomes exactly, values and tags
+together, and returns <code>IntFraction</code>s:</p>
+<pre><code class="language-java">var chances = DiceExpression.parse(&quot;(2d20kh1:critical&gt;=20)+5&quot;).chances();
+chances.of(25);                                 // 39/400
+chances.atLeast(15);                            // 319/400
+chances.mean();                                 // 753/40
+chances.where(outcome -&gt; outcome.value() &gt;= 15 &amp;&amp; !outcome.tags().contains(&quot;critical&quot;));   // 7/10
+</code></pre>
+<p>Dice that are kept or dropped aren't enumerated roll by roll: their faces are taken one at a time, counting the ways
+for each number of dice to show that face, so <code>30d20kh3</code> is counted at once. The counts are whole numbers of any
+size, but a chance is an <code>IntFraction</code>: asking for one that doesn't fit once reduced, such as a single outcome of
+<code>15d20</code>, throws <code>ArithmeticException</code>.</p>
+<p>A die that is rerolled is counted as a die whose faces aren't equally likely, and dice that explode by the number of
+dice they add, ten at most for each, whether some are then dropped or not.</p>
+<p>Other notations build on dice:</p>
+<pre><code class="language-java">DiceExpression.parse(&quot;6d6c&gt;=5&quot;).chances().atLeast(3);       // 233/729: three successes or more on six dice
+DiceExpression.parse(&quot;max(1d4-1,1)&quot;).chances().of(1);       // 1/2: damage that is at least 1
+DiceExpression.parse(&quot;6x(4d6dl1)&quot;).roll(random);            // six ability scores, each rolled on its own, and summed
+</code></pre>
+<p><code>c</code> and a condition counts the dice that satisfy it instead of summing them. <code>min(...)</code> and <code>max(...)</code> take the
+lowest or the highest of their values. <code>6x(...)</code> evaluates a value six times, rolling its dice again each time, and
+sums the results, each of which is in the rolled tree; a product, <code>6*(...)</code>, rolls once.</p>
+<p>Custom dice list their faces between brackets, in ascending order, where <code>..</code> stands for the faces in between and a
+face listed twice comes up twice as often. They roll, reroll, explode and are counted like any other dice:</p>
+<pre><code class="language-java">DiceExpression.parse(&quot;4d[-1..1]&quot;).chances().of(0);                  // 19/81, four Fudge dice
+DiceExpression.parse(&quot;6d[0,0,0,0,1,1]&quot;).chances().mean();           // 2, six dice that count successes on 5 or 6
+DiceExpression.parse(&quot;1d[1,2,2,3,3,4]+1d[1,3,4,5,6,8]&quot;).chances();  // Sicherman dice: the chances of 2d6
+</code></pre>
+<p>The chances have statistics on the values, <code>variance()</code>, <code>standardDeviation()</code>, <code>median()</code>, <code>quantile(0.9)</code> and
+<code>mode()</code> beside <code>mean()</code>.</p>
+<p>An expression may come from anyone: a text nests at most 100 deep, and <code>chances()</code> stops with an
+<code>ArithmeticException</code> after about a second of work, as on <code>1000d1000kh500</code>. <code>chances(maxSteps)</code> sets another limit.</p>
+<p>An expression is also a selector: <code>expression.selector()</code> rolls it on each selection, and
+<code>expression.chances().selector()</code> selects a value with its chance without rolling any die. Both know their
+<a href="#chances">chances</a>, as <code>chances.values()</code> gives them.</p>
 <h2 id="versions">Versions</h2>
 <p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html"><code>Version</code></a> is a version number as
 <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0</a> defines it: a major, minor and patch version, then
@@ -347,8 +817,8 @@ Version.of(1, 4, 0).isPreRelease();  // false
 <code>1.0.0+b</code> compare as equal while not being <code>equals</code>: a sorted set keeps only one of them. The major, minor and patch
 versions are <code>long</code>s, so a larger number is rejected, although the specification sets no limit.</p>
 <h2 id="time">Time</h2>
-<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/time/Stopwatch.html"><code>Stopwatch</code></a> measures elapsed time on a monotonic
-<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/time/Ticker.html"><code>Ticker</code></a>, with <code>start()</code>, <code>stop()</code> and <code>reset()</code>. Its <code>toString()</code> reads like
+<p><a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Stopwatch.html"><code>Stopwatch</code></a> measures elapsed time on a monotonic
+<a href="api/latest/be.imgn.gaia.core/be/imgn/gaia/core/base/Ticker.html"><code>Ticker</code></a>, with <code>start()</code>, <code>stop()</code> and <code>reset()</code>. Its <code>toString()</code> reads like
 <code>1.234 s</code>:</p>
 <pre><code class="language-java">Stopwatch stopwatch = Stopwatch.started();
 load();
