@@ -9,8 +9,9 @@
 #   API docs workflow.
 #
 # versions:set at the root rewrites the version of every module and its parent
-# reference, gaia-bom included. Nothing else carries the version: sibling
-# dependencies use ${project.version}.
+# reference. processAllModules takes in gaia-bom, whose parent is
+# be.imgn.parent:bom-parent and not the root. Nothing else carries the version:
+# sibling dependencies use ${project.version}.
 #
 # Nothing becomes public until you press Publish in the Central portal:
 # autoPublish is false in be.imgn.parent:parent.
@@ -58,7 +59,7 @@ MVN=("$ROOT/mvnw" -B --no-transfer-progress)
 SIGNING_KEY_STEP=2
 # Sets the version of every POM in the reactor.
 set_version() {
-    "${MVN[@]}" --quiet versions:set -DnewVersion="$1" -DgenerateBackupPoms=false
+    "${MVN[@]}" --quiet versions:set -DnewVersion="$1" -DprocessAllModules=true -DgenerateBackupPoms=false
 }
 
 # --- steps --------------------------------------------------------------------

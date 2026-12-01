@@ -81,10 +81,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       # versions:set at the root rewrites the version of every module and its
-      # parent reference, gaia-bom included. Nothing else carries the version:
-      # sibling dependencies use ${project.version}.
+      # parent reference. processAllModules takes in gaia-bom, whose parent is
+      # be.imgn.parent:bom-parent and not the root. Nothing else carries the
+      # version: sibling dependencies use ${project.version}.
       - name: Set release version
-        run: ./mvnw -B --no-transfer-progress versions:set -DnewVersion="$RELEASE_VERSION" -DgenerateBackupPoms=false
+        run: ./mvnw -B --no-transfer-progress versions:set -DnewVersion="$RELEASE_VERSION" -DprocessAllModules=true -DgenerateBackupPoms=false
 
       # As scripts/release.sh does, before the long build: a release whose tag
       # exists, or whose commits main no longer leads to, would upload to
@@ -181,7 +182,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           next=$NEXT_VERSION-SNAPSHOT
-          ./mvnw -B --no-transfer-progress versions:set -DnewVersion="$next" -DgenerateBackupPoms=false
+          ./mvnw -B --no-transfer-progress versions:set -DnewVersion="$next" -DprocessAllModules=true -DgenerateBackupPoms=false
           git commit -am "Start $next"
           # The token goes to this command only, as the header actions/checkout
           # would have stored in .git/config.
