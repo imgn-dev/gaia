@@ -6703,6 +6703,11 @@ of entries selected by weight, each of which is an element in some quantity, ano
 <dd>
 <div class="block">Reads at least one byte into an array, unless the stream has no more, as <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/InputStream.html#read(byte%5B%5D,int,int)" title="class or interface in java.io" class="external-link"><code>InputStream.read(byte[], int, int)</code></a> does.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharSource.html#read(be.imgn.gaia.core.base.Scanner,java.util.function.Function)" class="member-name-link">read(Scanner, Function)</a> - Method in interface be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharSource.html" title="interface in be.imgn.gaia.core.io">CharSource</a></dt>
+<dd>
+<div class="block">Reads the values of this source, which the template of a scanner matches entirely, as
+<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.lang.Readable,java.util.function.Function)"><code>Scanner.map(Readable, Function)</code></a> does.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html#readAll()" class="member-name-link">readAll()</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html" title="class in be.imgn.gaia.core.io">ByteReader</a></dt>
 <dd>
 <div class="block">Reads the bytes up to the end of the stream.</div>
@@ -6710,6 +6715,11 @@ of entries selected by weight, each of which is an element in some quantity, ano
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharReader.html#readAll()" class="member-name-link">readAll()</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharReader.html" title="class in be.imgn.gaia.core.io">CharReader</a></dt>
 <dd>
 <div class="block">Reads the characters up to the end of the stream.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharSource.html#readAll(be.imgn.gaia.core.base.Scanner,java.util.function.Function)" class="member-name-link">readAll(Scanner, Function)</a> - Method in interface be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharSource.html" title="interface in be.imgn.gaia.core.io">CharSource</a></dt>
+<dd>
+<div class="block">Reads the values of each match in this source, which is made of matches of the template of a scanner, one after
+the other on lines of their own, as <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#mapAll(java.lang.Readable,java.util.function.Function)"><code>Scanner.mapAll(Readable, Function)</code></a> does.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html#readByte()" class="member-name-link">readByte()</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html" title="class in be.imgn.gaia.core.io">ByteReader</a></dt>
 <dd>
