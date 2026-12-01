@@ -400,6 +400,14 @@ All but `tryMap` also read a `Readable`, such as a `Reader`, and then keep only 
 scanner matches in one pass, without going back, and reads integers as it matches them: on text that is in memory, it
 is faster than a regular expression with groups, and about three times faster than `String.split`.
 
+A [`CharSource`](api:be.imgn.gaia.core.io.CharSource) reads its text through a scanner and closes its reader before it
+returns: `read(scanner, mapper)` reads one match, and `readAll(scanner, mapper)` reads the matches into a list, keeping
+only the match in progress of the text in memory:
+
+```java
+List<Move> moves = CharSource.of(file, UTF_8).readAll(move, v -> new Move(v.nextInt(), v.nextInt(), v.nextInt()));
+```
+
 [`CharGrid`](api:be.imgn.gaia.core.base.CharGrid) is a rectangle of characters, such as a map drawn in text: the
 lines of a text are its rows, completed with spaces to the length of the longest one. A cell is designated by its row,
 from 0 at the top, then by its column, from 0 on the left:

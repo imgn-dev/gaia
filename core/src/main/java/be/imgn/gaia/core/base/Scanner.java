@@ -583,6 +583,7 @@ public final class Scanner {
 
         /**
          * Reads the next value, a list whose elements have a single hole, as an array of {@code int}s.
+         * {@code nextList(Values::nextInt)} reads it as a list of {@link Integer}s.
          *
          * @return the elements
          * @throws ArithmeticException if an element doesn't fit in an {@code int}
@@ -600,6 +601,7 @@ public final class Scanner {
 
         /**
          * Reads the next value, a list whose elements have a single hole, as an array of {@code long}s.
+         * {@code nextList(Values::nextLong)} reads it as a list of {@link Long}s.
          *
          * @return the elements
          * @throws ArithmeticException if an element doesn't fit in a {@code long}

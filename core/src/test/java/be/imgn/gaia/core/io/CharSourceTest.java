@@ -3,8 +3,10 @@ package be.imgn.gaia.core.io;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
 import be.imgn.gaia.core.base.Charsets;
+import be.imgn.gaia.core.base.Scanner;
 import java.io.ByteArrayOutputStream;
 import java.io.FilterReader;
 import java.io.IOException;
@@ -301,6 +303,81 @@ class CharSourceTest {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> CharSource.wrap("text").asByteSource(Charset.forName("ISO-2022-CN")))
                 .withMessage("ISO-2022-CN does not support encoding");
+    }
+
+    @Test
+    void readsTheValuesOfOneMatch() throws IOException {
+        var source = CharSource.wrap("\n3 x 4\n\n");
+
+        assertThat(source.<Integer>read(Scanner.compile("%d x %d"), v -> v.nextInt() * v.nextInt()))
+                .isEqualTo(12);
+    }
+
+    @Test
+    void readsTheValuesOfEveryMatch() throws IOException {
+        var source = CharSource.wrap("move 1 from 2 to 3\n\nmove 4 from 5 to 6\n");
+
+        List<String> moves = source.readAll(
+                Scanner.compile("move %d from %d to %d"), v -> v.nextInt() + ":" + v.nextInt() + ">" + v.nextInt());
+
+        assertThat(moves).containsExactly("1:2>3", "4:5>6");
+        assertThatExceptionOfType(UnsupportedOperationException.class).isThrownBy(() -> moves.add("7:8>9"));
+        assertThat(CharSource.empty().readAll(Scanner.compile("%d"), Scanner.Values::nextInt))
+                .isEmpty();
+    }
+
+    @Test
+    void failsWhereTheTextStopsFollowingTheTemplate() {
+        var source = new TrackedSource("1\n2\nthree\n");
+        var scanner = Scanner.compile("%d");
+
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> source.read(scanner, Scanner.Values::nextInt))
+                .withMessage("Expected the end of the text at line 1, column 2");
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> source.readAll(scanner, Scanner.Values::nextInt))
+                .withMessageContaining("line 3");
+        assertThat(source.opened).isEqualTo(2);
+        assertThat(source.closed).isEqualTo(2);
+    }
+
+    @Test
+    void throwsTheFailureToReadAsItIs() {
+        CharSource source = () -> CharReader.of(new FilterReader(new StringReader("1\n2\n")) {
+            @Override
+            public int read(char[] buffer, int offset, int length) throws IOException {
+                throw new IOException("Cannot read");
+            }
+        });
+        var scanner = Scanner.compile("%d");
+
+        assertThatExceptionOfType(IOException.class)
+                .isThrownBy(() -> source.read(scanner, Scanner.Values::nextInt))
+                .withMessage("Cannot read");
+        assertThatExceptionOfType(IOException.class)
+                .isThrownBy(() -> source.readAll(scanner, Scanner.Values::nextInt))
+                .withMessage("Cannot read");
+    }
+
+    // Passing null is the point.
+    @Test
+    @SuppressWarnings("NullAway")
+    void rejectsANullScannerOrMapper() {
+        var source = CharSource.wrap("1");
+        var scanner = Scanner.compile("%d");
+
+        assertThatNullPointerException()
+                .isThrownBy(() -> source.read(null, Scanner.Values::nextInt))
+                .withMessage("scanner");
+        assertThatNullPointerException()
+                .isThrownBy(() -> source.read(scanner, null))
+                .withMessage("mapper");
+        assertThatNullPointerException()
+                .isThrownBy(() -> source.readAll(null, Scanner.Values::nextInt))
+                .withMessage("scanner");
+        assertThatNullPointerException()
+                .isThrownBy(() -> source.readAll(scanner, null))
+                .withMessage("mapper");
     }
 
     @Test

@@ -4,6 +4,8 @@ import static be.imgn.gaia.core.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
 import be.imgn.gaia.core.base.Charsets;
+import be.imgn.gaia.core.base.Scanner;
+import be.imgn.gaia.core.base.Scanner.Values;
 import be.imgn.gaia.core.io.internal.CharSequenceSource;
 import be.imgn.gaia.core.io.internal.ConcatenatedCharSource;
 import be.imgn.gaia.core.io.internal.EncodingInputStream;
@@ -25,6 +27,7 @@ import java.util.OptionalLong;
 import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
@@ -240,6 +243,30 @@ public interface CharSource {
     }
 
     /**
+     * Reads the values of this source, which the template of a scanner matches entirely, as
+     * {@link Scanner#map(Readable, Function)} does.
+     *
+     * <pre>{@code
+     * Grid grid = source.read(Scanner.compile("%d x %d"), v -> new Grid(v.nextInt(), v.nextInt()));
+     * }</pre>
+     *
+     * @param scanner the scanner of the text of this source
+     * @param mapper the function that turns the values into the result
+     * @param <T> the type of the result
+     * @return the result of {@code mapper}
+     * @throws IllegalArgumentException if this source doesn't follow the template; the message tells where
+     * @throws IOException if this source cannot be read
+     * @since 0.2.0
+     */
+    default <T> T read(Scanner scanner, Function<? super Values, ? extends T> mapper) throws IOException {
+        requireNonNull(scanner, "scanner");
+        requireNonNull(mapper, "mapper");
+        try (var in = openReader()) {
+            return scanner.map(in.asReader(), mapper);
+        }
+    }
+
+    /**
      * Reads the first line of this source.
      *
      * @return the first line, or nothing if this source is empty
@@ -261,6 +288,35 @@ public interface CharSource {
         var lines = new ArrayList<String>();
         forEachLine(lines::add);
         return List.copyOf(lines);
+    }
+
+    /**
+     * Reads the values of each match in this source, which is made of matches of the template of a scanner, one after
+     * the other on lines of their own, as {@link Scanner#mapAll(Readable, Function)} does. Unlike that stream, the list
+     * holds every result and the reader is closed before it is returned; only the match in progress is kept in memory,
+     * not the text.
+     *
+     * <pre>{@code
+     * List<Move> moves = source.readAll(Scanner.compile("move %d from %d to %d"), v -> new Move(
+     *         v.nextInt(), v.nextInt(), v.nextInt()));
+     * }</pre>
+     *
+     * @param scanner the scanner of each match
+     * @param mapper the function that turns the values of one match into an element
+     * @param <T> the type of the elements
+     * @return the results of {@code mapper}, in order, in an unmodifiable list
+     * @throws IllegalArgumentException where this source stops following the template; the message tells where
+     * @throws IOException if this source cannot be read
+     * @since 0.2.0
+     */
+    default <T> List<T> readAll(Scanner scanner, Function<? super Values, ? extends T> mapper) throws IOException {
+        requireNonNull(scanner, "scanner");
+        requireNonNull(mapper, "mapper");
+        try (var in = openReader()) {
+            return scanner.<T>mapAll(in.asReader(), mapper).toList();
+        } catch (UncheckedIOException e) {
+            throw e.getCause();
+        }
     }
 
     /**
