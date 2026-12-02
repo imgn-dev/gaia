@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -244,6 +245,36 @@ public final class MoreGatherers {
     }
 
     /**
+     * Returns a gatherer that maps each element with the one right before it: {@code n} elements give {@code n - 1}
+     * results, and a stream of fewer than two elements gives none.
+     *
+     * <pre>{@code
+     * Stream.of(1, 4, 9, 16).gather(MoreGatherers.mapAdjacent((a, b) -> b - a))  // 3, 5, 7
+     * }</pre>
+     *
+     * @param <T> the type of the elements
+     * @param <R> the type of the results
+     * @param mapper the function that maps the element before and the element, in that order
+     * @return a gatherer of the mapped pairs of consecutive elements
+     * @since 0.3.0
+     */
+    public static <T extends @Nullable Object, R extends @Nullable Object> Gatherer<T, ?, R> mapAdjacent(
+            BiFunction<? super T, ? super T, ? extends R> mapper) {
+        requireNonNull(mapper, "mapper");
+        return Gatherer.<T, Previous<T>, R>ofSequential(
+                Previous::new, Gatherer.Integrator.ofGreedy((previous, element, downstream) -> {
+                    if (!previous.present) {
+                        previous.present = true;
+                        previous.element = element;
+                        return true;
+                    }
+                    var mapped = mapper.apply(previous.element, element);
+                    previous.element = element;
+                    return downstream.push(mapped);
+                }));
+    }
+
+    /**
      * Returns a gatherer that maps each element with its index in the stream, counted from 0.
      *
      * <pre>{@code
@@ -418,6 +449,12 @@ public final class MoreGatherers {
         long next() {
             return next++;
         }
+    }
+
+    private static final class Previous<T extends @Nullable Object> {
+
+        private boolean present;
+        private @Nullable T element;
     }
 
     private static final class PreviousKey<K extends @Nullable Object> {

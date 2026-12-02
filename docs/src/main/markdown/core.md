@@ -100,6 +100,7 @@ scores.stream().gather(MoreGatherers.max(3, Comparator.naturalOrder()));        
 | `instanceOf(type)` | The elements of a type, cast to it |
 | `distinctBy(key)` | The first element of each key |
 | `distinctAdjacent()`, `distinctAdjacentBy(key)` | The elements that differ from the one right before, or whose key does |
+| `mapAdjacent(mapper)` | The elements mapped with the one right before each, from the second on |
 | `takeWhileInclusive(predicate)` | The elements while the predicate holds, and the first that fails it |
 | `groupRuns(key)` | The runs of consecutive elements with equal keys, as lists |
 | `takeLast(n)`, `dropLast(n)` | The last `n` elements, or all but them |

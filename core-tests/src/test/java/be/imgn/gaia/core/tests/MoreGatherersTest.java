@@ -177,6 +177,44 @@ class MoreGatherersTest {
     }
 
     @Test
+    void mapsEachElementWithTheOneBefore() {
+        assertThat(Stream.of(1, 4, 9, 16)
+                        .gather(MoreGatherers.mapAdjacent((a, b) -> b - a))
+                        .toList())
+                .containsExactly(3, 5, 7);
+        assertThat(Stream.of("a", "b", "c")
+                        .gather(MoreGatherers.mapAdjacent((before, element) -> before + element))
+                        .toList())
+                .containsExactly("ab", "bc");
+    }
+
+    @Test
+    void mapsNothingFromFewerThanTwoElements() {
+        assertThat(Stream.<Integer>empty()
+                        .gather(MoreGatherers.mapAdjacent(Integer::sum))
+                        .toList())
+                .isEmpty();
+        assertThat(Stream.of(1).gather(MoreGatherers.mapAdjacent(Integer::sum)).toList())
+                .isEmpty();
+    }
+
+    @Test
+    void mapsNullElementsLikeOthers() {
+        assertThat(Arrays.asList(null, "a", null).stream()
+                        .gather(MoreGatherers.mapAdjacent((before, element) -> before + "-" + element))
+                        .toList())
+                .containsExactly("null-a", "a-null");
+    }
+
+    @Test
+    void startsAfreshInEachStream() {
+        var differences = MoreGatherers.<Integer, Integer>mapAdjacent((a, b) -> b - a);
+
+        assertThat(Stream.of(1, 2, 4).gather(differences).toList()).containsExactly(1, 2);
+        assertThat(Stream.of(10, 20).gather(differences).toList()).containsExactly(10);
+    }
+
+    @Test
     void mapsWithTheIndex() {
         assertThat(Stream.of("a", "b", "c")
                         .gather(MoreGatherers.mapWithIndex((i, s) -> i + ":" + s))
@@ -312,6 +350,11 @@ class MoreGatherersTest {
 
     @Test
     void stopsPushingWhenTheDownstreamWantsNoMore() {
+        assertThat(Stream.iterate(0, i -> i + 1)
+                        .gather(MoreGatherers.mapAdjacent(Integer::sum))
+                        .limit(3)
+                        .toList())
+                .containsExactly(1, 3, 5);
         assertThat(Stream.of("a1", "a2", "b1", "c1")
                         .gather(MoreGatherers.groupRuns(s -> s.charAt(0)))
                         .limit(1)
