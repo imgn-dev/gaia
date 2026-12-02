@@ -22,6 +22,8 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.Spliterator;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -45,6 +47,35 @@ class HashMultisetTest {
         assertThat(empty).isEmpty();
         assertThat(empty.elementSet()).isEmpty();
         assertThat(empty.entrySet()).isEmpty();
+    }
+
+    @Test
+    void collectsEachElementAsManyTimesAsItIsEncountered() {
+        HashMultiset<String> collected =
+                Stream.of("foo", "bar", "foo", "baz", "foo").collect(HashMultiset.toHashMultiset());
+
+        assertThat(collected).isEqualTo(multiset);
+        collected.add("quuz");
+        assertThat(collected.count("quuz")).isEqualTo(1);
+        assertThat(Stream.<String>empty().collect(HashMultiset.toHashMultiset()))
+                .isEmpty();
+    }
+
+    @Test
+    void collectsTheSameInParallel() {
+        HashMultiset<Integer> collected =
+                IntStream.range(0, 10_000).parallel().map(i -> i % 7).boxed().collect(HashMultiset.toHashMultiset());
+
+        assertThat(collected).hasSize(10_000);
+        assertThat(collected.count(0)).isEqualTo(1429);
+        assertThat(collected.count(6)).isEqualTo(1428);
+    }
+
+    @Test
+    void rejectsANullElementWhenCollecting() {
+        assertThatExceptionOfType(NullPointerException.class)
+                .isThrownBy(() -> Stream.of("foo", null).collect(HashMultiset.toHashMultiset()))
+                .withMessage("element");
     }
 
     @Test

@@ -44,7 +44,8 @@ ports.keySet(); // [http, https, ssh], in that order
 A [`Multiset`](api:be.imgn.gaia.core.collect.Multiset) counts the occurrences of each element, with `count`,
 `add(element, n)`, `remove(element, n)`, `setCount`, and live `elementSet()` and `entrySet()` views:
 
-- [`HashMultiset`](api:be.imgn.gaia.core.collect.HashMultiset)`.create()` is backed by a hash map.
+- [`HashMultiset`](api:be.imgn.gaia.core.collect.HashMultiset)`.create()` is backed by a hash map, and the
+  `toHashMultiset()` collector collects into one.
 - [`TreeMultiset`](api:be.imgn.gaia.core.collect.TreeMultiset)`.create()` keeps its elements sorted, as a
   [`SortedMultiset`](api:be.imgn.gaia.core.collect.SortedMultiset) with first, last and nearest entries, live range
   views and a `reversed()` view.

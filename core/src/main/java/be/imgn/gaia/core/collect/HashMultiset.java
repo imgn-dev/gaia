@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collector;
 
 /**
  * A modifiable multiset backed by a {@link HashMap}, the multiset counterpart of {@link java.util.HashSet}. Its
@@ -59,6 +60,30 @@ public final class HashMultiset<E> extends AbstractMapMultiset<E> implements Ser
         var multiset = new HashMultiset<E>();
         multiset.addAll(elements);
         return multiset;
+    }
+
+    /**
+     * Returns a collector into a new multiset, each element as many times as it is encountered.
+     *
+     * <pre>{@code
+     * HashMultiset<String> words = Stream.of("foo", "bar", "foo").collect(HashMultiset.toHashMultiset());
+     * words.count("foo");  // 2
+     * }</pre>
+     *
+     * @param <E> the element type
+     * @return a collector into a new, modifiable multiset
+     * @since 0.3.0
+     */
+    public static <E> Collector<E, ?, HashMultiset<E>> toHashMultiset() {
+        return Collector.of(
+                HashMultiset::create,
+                HashMultiset::add,
+                (left, right) -> {
+                    left.addAll(right);
+                    return left;
+                },
+                Collector.Characteristics.UNORDERED,
+                Collector.Characteristics.IDENTITY_FINISH);
     }
 
     @Override
