@@ -66,12 +66,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#contains(int,int)" tabindex="0">contains(int, int)</a></li>
 <li><a href="#charAt(int,int)" tabindex="0">charAt(int, int)</a></li>
 <li><a href="#charAt(int,int,char)" tabindex="0">charAt(int, int, char)</a></li>
+<li><a href="#hasAt(int,int,char)" tabindex="0">hasAt(int, int, char)</a></li>
 <li><a href="#row(int)" tabindex="0">row(int)</a></li>
 <li><a href="#column(int)" tabindex="0">column(int)</a></li>
 <li><a href="#rows()" tabindex="0">rows()</a></li>
 <li><a href="#columns()" tabindex="0">columns()</a></li>
 <li><a href="#cells()" tabindex="0">cells()</a></li>
 <li><a href="#find(char)" tabindex="0">find(char)</a></li>
+<li><a href="#findAll(char)" tabindex="0">findAll(char)</a></li>
 <li><a href="#count(char)" tabindex="0">count(char)</a></li>
 <li><a href="#adjacent(int,int)" tabindex="0">adjacent(int, int)</a></li>
 <li><a href="#surrounding(int,int)" tabindex="0">surrounding(int, int)</a></li>
@@ -216,15 +218,27 @@ order, without those that are not in this grid.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the first cell that has a character.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#flipHorizontally()" class="member-name-link">flipHorizontally</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a><wbr>&lt;<a href="CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findAll(char)" class="member-name-link">findAll</a><wbr>(char&nbsp;c)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns this grid with each row reversed: its first column becomes the last one.</div>
+<div class="block">Returns the cells that have a character, row by row.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#flipVertically()" class="member-name-link">flipVertically</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#flipHorizontally()" class="member-name-link">flipHorizontally</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns this grid with each row reversed: its first column becomes the last one.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CharGrid.html" title="class in be.imgn.gaia.core.base">CharGrid</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#flipVertically()" class="member-name-link">flipVertically</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns this grid with each column reversed: its first row becomes the last one.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasAt(int,int,char)" class="member-name-link">hasAt</a><wbr>(int&nbsp;row,
+ int&nbsp;column,
+ char&nbsp;c)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether a cell is in this grid and has a character.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -430,7 +444,8 @@ with spaces.</div>
  int&nbsp;column,
  char&nbsp;outside)</span></div>
 <div class="block">Returns the character of a cell, or another character if the cell is not in this grid. This spares the code that
-looks around a cell from checking the edges.</div>
+looks around a cell from checking the edges. To test whether the cell has a given character, use
+<a href="#hasAt(int,int,char)"><code>hasAt(int, int, char)</code></a>, which needs no other character.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>row</code> - the row of the cell, which may be any number</dd>
@@ -438,6 +453,28 @@ looks around a cell from checking the edges.</div>
 <dd><code>outside</code> - the character of the cells that are not in this grid</dd>
 <dt>Returns:</dt>
 <dd>the character of the cell, or <code>outside</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hasAt(int,int,char)">
+<h3>hasAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasAt</span><wbr><span class="parameters">(int&nbsp;row,
+ int&nbsp;column,
+ char&nbsp;c)</span></div>
+<div class="block">Returns whether a cell is in this grid and has a character. Unlike comparing <a href="#charAt(int,int,char)"><code>charAt(int, int, char)</code></a> to
+<code>c</code>, this can't be true outside the grid because the outside character happens to be <code>c</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>row</code> - the row of the cell, which may be any number</dd>
+<dd><code>column</code> - the column of the cell, which may be any number</dd>
+<dd><code>c</code> - the character to test</dd>
+<dt>Returns:</dt>
+<dd>whether the cell is in this grid and has <code>c</code></dd>
+<dt>Since:</dt>
+<dd>0.3.0</dd>
 </dl>
 </div>
 </section>
@@ -526,6 +563,24 @@ looks around a cell from checking the edges.</div>
 <dd><code>c</code> - the character to find</dd>
 <dt>Returns:</dt>
 <dd>the first cell of the first row that has <code>c</code>, or an empty optional if no cell has it</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="findAll(char)">
+<h3>findAll</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="CharGrid.Cell.html" title="class in be.imgn.gaia.core.base">CharGrid.Cell</a>&gt;</span>&nbsp;<span class="element-name">findAll</span><wbr><span class="parameters">(char&nbsp;c)</span></div>
+<div class="block">Returns the cells that have a character, row by row. Unlike filtering <a href="#cells()"><code>cells()</code></a>, this makes a <a href="CharGrid.Cell.html" title="class in be.imgn.gaia.core.base"><code>CharGrid.Cell</code></a>
+only for the cells that have it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>c</code> - the character to find</dd>
+<dt>Returns:</dt>
+<dd>the cells that have <code>c</code>, from left to right in each row, from the top row to the bottom one</dd>
+<dt>Since:</dt>
+<dd>0.3.0</dd>
 </dl>
 </div>
 </section>
