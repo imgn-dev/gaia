@@ -61,6 +61,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#create()" tabindex="0">create()</a></li>
 <li><a href="#create(java.util.Collection)" tabindex="0">create(Collection)</a></li>
+<li><a href="#toHashMultiset()" tabindex="0">toHashMultiset()</a></li>
 <li><a href="#size()" tabindex="0">size()</a></li>
 <li><a href="#isEmpty()" tabindex="0">isEmpty()</a></li>
 <li><a href="#contains(java.lang.Object)" tabindex="0">contains(Object)</a></li>
@@ -253,9 +254,14 @@ its entries.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a><wbr>&lt;<a href="#type-param-E" title="type parameter in HashMultiset">E</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#spliterator()" class="member-name-link">spliterator</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;E&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collector.html" title="class or interface in java.util.stream" class="external-link">Collector</a><wbr>&lt;E, ?, <a href="HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a>&lt;E&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toHashMultiset()" class="member-name-link">toHashMultiset</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns a collector into a new multiset, each element as many times as it is encountered.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns each element once, followed by <code>×</code> and its count if it occurs more than once, as in <code>[foo ×
 3, bar]</code>: the occurrences may be too many to write one by one.</div>
 </div>
@@ -313,6 +319,27 @@ its entries.</div>
 <dd><code>elements</code> - the elements to add</dd>
 <dt>Returns:</dt>
 <dd>a new multiset containing <code>elements</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toHashMultiset()">
+<h3>toHashMultiset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;E&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collector.html" title="class or interface in java.util.stream" class="external-link">Collector</a>&lt;E, ?, <a href="HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a>&lt;E&gt;&gt;</span>&nbsp;<span class="element-name">toHashMultiset</span>()</div>
+<div class="block">Returns a collector into a new multiset, each element as many times as it is encountered.
+
+<pre><code>HashMultiset&lt;String&gt; words = Stream.of("foo", "bar", "foo").collect(HashMultiset.toHashMultiset());
+words.count("foo");  // 2
+</code></pre></div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="toHashMultiset()-type-param-E"><code>E</code> - the element type</span></dd>
+<dt>Returns:</dt>
+<dd>a collector into a new, modifiable multiset</dd>
+<dt>Since:</dt>
+<dd>0.3.0</dd>
 </dl>
 </div>
 </section>

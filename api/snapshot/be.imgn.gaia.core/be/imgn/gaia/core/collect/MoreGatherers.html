@@ -67,6 +67,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#dropLast(int)" tabindex="0">dropLast(int)</a></li>
 <li><a href="#distinctAdjacent()" tabindex="0">distinctAdjacent()</a></li>
 <li><a href="#distinctAdjacentBy(java.util.function.Function)" tabindex="0">distinctAdjacentBy(Function)</a></li>
+<li><a href="#mapAdjacent(java.util.function.BiFunction)" tabindex="0">mapAdjacent(BiFunction)</a></li>
 <li><a href="#mapWithIndex(be.imgn.gaia.core.collect.MoreGatherers.IndexedFunction)" tabindex="0">mapWithIndex(MoreGatherers.IndexedFunction)</a></li>
 <li><a href="#filterWithIndex(be.imgn.gaia.core.collect.MoreGatherers.IndexedPredicate)" tabindex="0">filterWithIndex(MoreGatherers.IndexedPredicate)</a></li>
 <li><a href="#everyNth(int)" tabindex="0">everyNth(int)</a></li>
@@ -178,32 +179,38 @@ counted from 0.</div>
 <code>filter(type::isInstance)</code> and a <code>map(type::cast)</code> in one step, with the right stream type.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>, R extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>R&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mapWithIndex(be.imgn.gaia.core.collect.MoreGatherers.IndexedFunction)" class="member-name-link">mapWithIndex</a><wbr>(<a href="MoreGatherers.IndexedFunction.html" title="interface in be.imgn.gaia.core.collect">MoreGatherers.IndexedFunction</a>&lt;? super T, ? extends R&gt;&nbsp;mapper)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mapAdjacent(java.util.function.BiFunction)" class="member-name-link">mapAdjacent</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;? super T, ? super T, ? extends R&gt;&nbsp;mapper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns a gatherer that maps each element with the one right before it: <code>n</code> elements give <code>n - 1</code>
+results, and a stream of fewer than two elements gives none.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>, R extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>R&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mapWithIndex(be.imgn.gaia.core.collect.MoreGatherers.IndexedFunction)" class="member-name-link">mapWithIndex</a><wbr>(<a href="MoreGatherers.IndexedFunction.html" title="interface in be.imgn.gaia.core.collect">MoreGatherers.IndexedFunction</a>&lt;? super T, ? extends R&gt;&nbsp;mapper)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a gatherer that maps each element with its index in the stream, counted from 0.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#max(int,java.util.Comparator)" class="member-name-link">max</a><wbr>(int&nbsp;n,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#max(int,java.util.Comparator)" class="member-name-link">max</a><wbr>(int&nbsp;n,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;? super T&gt;&nbsp;comparator)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a gatherer of the <code>n</code> greatest elements, the greatest first, or of all of them, sorted, if there
 are fewer.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#min(int,java.util.Comparator)" class="member-name-link">min</a><wbr>(int&nbsp;n,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#min(int,java.util.Comparator)" class="member-name-link">min</a><wbr>(int&nbsp;n,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;? super T&gt;&nbsp;comparator)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a gatherer of the <code>n</code> least elements, the least first, or of all of them, sorted, if there are
 fewer.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#takeLast(int)" class="member-name-link">takeLast</a><wbr>(int&nbsp;n)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#takeLast(int)" class="member-name-link">takeLast</a><wbr>(int&nbsp;n)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a gatherer that keeps the last <code>n</code> elements, or all of them if there are fewer.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#takeWhileInclusive(java.util.function.Predicate)" class="member-name-link">takeWhileInclusive</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super T&gt;&nbsp;predicate)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a><wbr>&lt;T,<wbr>?,<wbr>T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#takeWhileInclusive(java.util.function.Predicate)" class="member-name-link">takeWhileInclusive</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super T&gt;&nbsp;predicate)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a gatherer that keeps the elements while a predicate holds, and the first element that fails it, then
 stops.</div>
 </div>
@@ -424,6 +431,31 @@ grouping, an element whose key appeared before, but not right before, starts a n
 <dd>a gatherer of the elements whose key differs from the one before</dd>
 <dt>Since:</dt>
 <dd>0.1.2</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="mapAdjacent(java.util.function.BiFunction)">
+<h3>mapAdjacent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>, R extends @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>
+<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Gatherer.html" title="class or interface in java.util.stream" class="external-link">Gatherer</a>&lt;T,<wbr>?,<wbr>R&gt;</span>&nbsp;<span class="element-name">mapAdjacent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;? super T, ? super T, ? extends R&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns a gatherer that maps each element with the one right before it: <code>n</code> elements give <code>n - 1</code>
+results, and a stream of fewer than two elements gives none.
+
+<pre><code>Stream.of(1, 4, 9, 16).gather(MoreGatherers.mapAdjacent((a, b) -&gt; b - a))  // 3, 5, 7
+</code></pre></div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="mapAdjacent(java.util.function.BiFunction)-type-param-T"><code>T</code> - the type of the elements</span></dd>
+<dd><span id="mapAdjacent(java.util.function.BiFunction)-type-param-R"><code>R</code> - the type of the results</span></dd>
+<dt>Parameters:</dt>
+<dd><code>mapper</code> - the function that maps the element before and the element, in that order</dd>
+<dt>Returns:</dt>
+<dd>a gatherer of the mapped pairs of consecutive elements</dd>
+<dt>Since:</dt>
+<dd>0.3.0</dd>
 </dl>
 </div>
 </section>
