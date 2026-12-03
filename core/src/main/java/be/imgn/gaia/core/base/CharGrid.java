@@ -143,7 +143,8 @@ public final class CharGrid {
 
     /**
      * Returns the character of a cell, or another character if the cell is not in this grid. This spares the code that
-     * looks around a cell from checking the edges.
+     * looks around a cell from checking the edges. To test whether the cell has a given character, use
+     * {@link #hasAt(int, int, char)}, which needs no other character.
      *
      * @param row the row of the cell, which may be any number
      * @param column the column of the cell, which may be any number
@@ -152,6 +153,20 @@ public final class CharGrid {
      */
     public char charAt(int row, int column, char outside) {
         return contains(row, column) ? cells[row * width + column] : outside;
+    }
+
+    /**
+     * Returns whether a cell is in this grid and has a character. Unlike comparing {@link #charAt(int, int, char)} to
+     * {@code c}, this can't be true outside the grid because the outside character happens to be {@code c}.
+     *
+     * @param row the row of the cell, which may be any number
+     * @param column the column of the cell, which may be any number
+     * @param c the character to test
+     * @return whether the cell is in this grid and has {@code c}
+     * @since 0.3.0
+     */
+    public boolean hasAt(int row, int column, char c) {
+        return contains(row, column) && cells[row * width + column] == c;
     }
 
     /**
@@ -226,6 +241,20 @@ public final class CharGrid {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Returns the cells that have a character, row by row. Unlike filtering {@link #cells()}, this makes a {@link Cell}
+     * only for the cells that have it.
+     *
+     * @param c the character to find
+     * @return the cells that have {@code c}, from left to right in each row, from the top row to the bottom one
+     * @since 0.3.0
+     */
+    public Stream<Cell> findAll(char c) {
+        return IntStream.range(0, cells.length)
+                .filter(i -> cells[i] == c)
+                .mapToObj(i -> new Cell(i / width, i % width, c));
     }
 
     /**

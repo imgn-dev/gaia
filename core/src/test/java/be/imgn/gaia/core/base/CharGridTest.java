@@ -94,6 +94,21 @@ class CharGridTest {
     }
 
     @Test
+    void testsTheCharacterOfACellThatMayBeOutsideTheGrid() {
+        assertThat(GRID.hasAt(1, 1, 'e')).isTrue();
+        assertThat(GRID.hasAt(0, 0, 'a')).isTrue();
+        assertThat(GRID.hasAt(1, 1, 'a')).isFalse();
+        assertThat(GRID.hasAt(-1, 1, 'e')).isFalse();
+        assertThat(GRID.hasAt(2, 1, 'e')).isFalse();
+        assertThat(GRID.hasAt(1, -1, 'e')).isFalse();
+        assertThat(GRID.hasAt(1, 3, 'e')).isFalse();
+        assertThat(GRID.hasAt(Integer.MIN_VALUE, Integer.MAX_VALUE, 'e')).isFalse();
+        assertThat(GRID.hasAt(Integer.MAX_VALUE, Integer.MIN_VALUE, 'e')).isFalse();
+        assertThat(CharGrid.of("ab\nc\n").hasAt(1, 1, ' ')).isTrue();
+        assertThat(CharGrid.of("").hasAt(0, 0, ' ')).isFalse();
+    }
+
+    @Test
     void givesRowsAndColumns() {
         assertThat(GRID.row(1)).isEqualTo("def");
         assertThat(GRID.column(1)).isEqualTo("be");
@@ -126,6 +141,27 @@ class CharGridTest {
         assertThat(grid.count('S')).isEqualTo(2);
         assertThat(grid.count('.')).isEqualTo(2);
         assertThat(grid.count('x')).isZero();
+    }
+
+    @Test
+    void findsAllTheCellsOfACharacterRowByRow() {
+        var grid = CharGrid.of("#.S\n.S#\nS..\n");
+
+        assertThat(grid.findAll('x')).isEmpty();
+        assertThat(grid.findAll('#')).containsExactly(new Cell(0, 0, '#'), new Cell(1, 2, '#'));
+        assertThat(grid.findAll('S')).containsExactly(new Cell(0, 2, 'S'), new Cell(1, 1, 'S'), new Cell(2, 0, 'S'));
+        assertThat(CharGrid.of("a.\n..\n").findAll('a')).containsExactly(new Cell(0, 0, 'a'));
+        for (var c : new char[] {'#', '.', 'S', 'x'}) {
+            assertThat(grid.findAll(c).findFirst()).isEqualTo(grid.find(c));
+            assertThat(grid.findAll(c)).hasSize(grid.count(c));
+        }
+    }
+
+    @Test
+    void findsAllTheCellsOfACharacterInAnEmptyOrPaddedGrid() {
+        assertThat(CharGrid.of("").findAll(' ')).isEmpty();
+        assertThat(CharGrid.of(List.of("", "")).findAll(' ')).isEmpty();
+        assertThat(CharGrid.of("ab\nc\n").findAll(' ')).containsExactly(new Cell(1, 1, ' '));
     }
 
     @Test
