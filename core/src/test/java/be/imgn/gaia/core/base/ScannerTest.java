@@ -66,6 +66,12 @@ class ScannerTest {
 
     record Machine(int ax, int ay, int bx, int by, long px, long py) {}
 
+    sealed interface Instruction {}
+
+    record Copy(String from, String to) implements Instruction {}
+
+    record Jump(String register, int offset) implements Instruction {}
+
     @Nested
     class Holes {
 
@@ -989,6 +995,191 @@ class ScannerTest {
     }
 
     /** A reader that counts the characters it has given. */
+    @Nested
+    class Choices {
+
+        private static final Scanner.Choice<Instruction> INSTRUCTION = Scanner.<Instruction>choice(
+                        "cpy %w %w", v -> new Copy(v.nextString(), v.nextString()))
+                .or("jnz %w %d", v -> new Jump(v.nextString(), v.nextInt()));
+
+        @Test
+        void readsEachShapeWithItsMapper() {
+            assertThat(INSTRUCTION.map("cpy a b")).isEqualTo(new Copy("a", "b"));
+            assertThat(INSTRUCTION.map("\njnz c -2\n")).isEqualTo(new Jump("c", -2));
+            assertThat(INSTRUCTION.map(CharBuffer.wrap("jnz c 3"))).isEqualTo(new Jump("c", 3));
+        }
+
+        @Test
+        void triesTheTemplatesInTheOrderTheyWereGiven() {
+            var choice =
+                    Scanner.<String>choice("%d", v -> "number " + v.nextInt()).or("%w", v -> "word " + v.nextString());
+
+            assertThat(choice.map("12")).isEqualTo("number 12");
+            assertThat(choice.map("ab")).isEqualTo("word ab");
+        }
+
+        @Test
+        void triesTheNextTemplateWhenOneMatchesOnlyTheStartOfTheText() {
+            var choice = Scanner.<Integer>choice("%d", Values::nextInt).or("%d %d", v -> v.nextInt() * v.nextInt());
+
+            assertThat(choice.map("3 4")).isEqualTo(12);
+            assertThat(choice.mapAll("2\n3 4\n5")).containsExactly(2, 12, 5);
+        }
+
+        @Test
+        void letsAnEarlierTemplateHideALaterOne() {
+            var hidden = Scanner.<String>choice("a=%d", v -> "one line " + v.nextInt())
+                    .or("a=%d\nb=%d", v -> "two lines " + v.nextInt() + v.nextInt());
+            var first = Scanner.<String>choice("a=%d\nb=%d", v -> "two lines " + v.nextInt() + v.nextInt())
+                    .or("a=%d", v -> "one line " + v.nextInt());
+
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> hidden.mapAll("a=1\nb=2").toList())
+                    .withMessage("Expected \"a=\" at line 2, column 1");
+            assertThat(first.mapAll("a=1\nb=2\na=3")).containsExactly("two lines 12", "one line 3");
+        }
+
+        @Test
+        void returnsNothingForTextThatFollowsNoTemplate() {
+            assertThat(INSTRUCTION.tryMap("jnz c 3")).hasValue(new Jump("c", 3));
+            assertThat(INSTRUCTION.tryMap("cpy a")).isEmpty();
+            assertThat(INSTRUCTION.tryMap("cpy a b c")).isEmpty();
+        }
+
+        @Test
+        void tellsTheFurthestPointThatATemplateReached() {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> INSTRUCTION.map("jnz c x"))
+                    .withMessage("Expected an integer at line 1, column 7");
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> INSTRUCTION.map("cpy a b c"))
+                    .withMessage("Expected the end of the text at line 1, column 8");
+        }
+
+        @Test
+        void tellsEverythingThatWasExpectedAtTheFurthestPoint() {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> INSTRUCTION.map("inc a"))
+                    .withMessage("Expected \"cpy\" or \"jnz\" at line 1, column 1");
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> Scanner.<Integer>choice("%d", Values::nextInt)
+                            .or("%d", Values::nextInt)
+                            .map("x"))
+                    .withMessage("Expected an integer at line 1, column 1");
+        }
+
+        @Test
+        void tellsWhereTheLinesStopFollowingTheTemplates() {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() ->
+                            INSTRUCTION.mapAll("cpy a b\n\njnz a 2\ninc a\n").toList())
+                    .withMessage("Expected \"cpy\" or \"jnz\" at line 4, column 1");
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> INSTRUCTION.mapAll("cpy a b c").toList())
+                    .withMessage("Expected the end of the line at line 1, column 8");
+        }
+
+        @Test
+        void readsMatchesOfSeveralLinesFromAReader() {
+            var choice = Scanner.<String>choice(
+                            "Button A: X%d, Y%d\nPrize: X=%d",
+                            v -> "machine " + v.nextInt() + v.nextInt() + v.nextInt())
+                    .or("Button A: X%d", v -> "button " + v.nextInt());
+            var input = "Button A: X1, Y2\nPrize: X=3\n\nButton A: X4\nButton A: X5, Y6\nPrize: X=7\n";
+
+            assertThat(choice.mapAll(new SlowReader(input))).containsExactly("machine 123", "button 4", "machine 567");
+        }
+
+        @Test
+        void readsOneMatchFromAReader() throws IOException {
+            assertThat(INSTRUCTION.map(new SlowReader("\njnz c 3\n"))).isEqualTo(new Jump("c", 3));
+        }
+
+        @Test
+        void readsMatchesFromAReaderAsTheStreamAdvances() {
+            var reader = new CountingReader("cpy a b\n".repeat(100_000));
+
+            assertThat(INSTRUCTION.mapAll(reader).limit(2)).hasSize(2);
+            assertThat(reader.read).isLessThan(800_000);
+        }
+
+        @Test
+        void reportsAFailureToRead() {
+            var failing = new Reader() {
+                @Override
+                public int read(char[] buffer, int offset, int length) throws IOException {
+                    throw new IOException("broken");
+                }
+
+                @Override
+                public void close() {}
+            };
+
+            assertThatExceptionOfType(IOException.class)
+                    .isThrownBy(() -> INSTRUCTION.map(failing))
+                    .withMessage("broken");
+            assertThatExceptionOfType(UncheckedIOException.class)
+                    .isThrownBy(() -> INSTRUCTION.mapAll(failing).toList())
+                    .withMessageContaining("broken");
+        }
+
+        @Test
+        void requiresEveryValueToBeRead() {
+            var choice = Scanner.<Integer>choice("%d %d", Values::nextInt);
+
+            assertThatIllegalStateException().isThrownBy(() -> choice.map("1 2"));
+        }
+
+        @Test
+        void leavesTheChoiceItAddsToAsItIs() {
+            var numbers = Scanner.<String>choice("%d", v -> "number " + v.nextInt());
+            var both = numbers.or("%w", v -> "word " + v.nextString());
+
+            assertThat(numbers.tryMap("ab")).isEmpty();
+            assertThat(both.tryMap("ab")).hasValue("word ab");
+        }
+
+        @Test
+        void rejectsAMalformedTemplate() {
+            assertThatIllegalArgumentException().isThrownBy(() -> Scanner.choice("%s%s", Values::nextString));
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> INSTRUCTION.or("", v -> new Copy(v.nextString(), v.nextString())));
+        }
+
+        // Passing null is the point.
+        @Test
+        @SuppressWarnings("NullAway")
+        void rejectsNulls() {
+            assertThatNullPointerException()
+                    .isThrownBy(() -> Scanner.choice(null, Values::nextInt))
+                    .withMessage("template");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> Scanner.choice("%d", null))
+                    .withMessage("mapper");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.or(null, v -> new Copy("a", "b")))
+                    .withMessage("template");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.or("%d", null))
+                    .withMessage("mapper");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.map((CharSequence) null))
+                    .withMessage("text");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.map((Readable) null))
+                    .withMessage("in");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.tryMap(null))
+                    .withMessage("text");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.mapAll((CharSequence) null))
+                    .withMessage("input");
+            assertThatNullPointerException()
+                    .isThrownBy(() -> INSTRUCTION.mapAll((Readable) null))
+                    .withMessage("in");
+        }
+    }
+
     private static final class CountingReader extends Reader {
 
         private final StringReader in;

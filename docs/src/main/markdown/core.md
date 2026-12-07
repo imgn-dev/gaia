@@ -360,7 +360,19 @@ all of them: a hole whose value is not wanted is written with a star, as in `%*d
 
 A run of spaces and tabs in the template matches one or more of them, so `"%d %d"` reads `3   4`. A line break matches
 `\n` or `\r\n`. A template has no alternatives and is not a regular expression: text that comes in several shapes
-takes one scanner per shape, tried in turn with `tryMap`.
+takes one template per shape, in a [`Scanner.Choice`](api:be.imgn.gaia.core.base.Scanner.Choice). Each template has its
+own mapper, and `map`, `tryMap` and `mapAll` use the first template that matches, in the order they were given:
+
+```java
+Scanner.Choice<Instruction> instruction = Scanner
+        .<Instruction>choice("cpy %w %w", v -> new Copy(v.nextString(), v.nextString()))
+        .or("jnz %w %d", v -> new Jump(v.nextString(), v.nextInt()));
+List<Instruction> program = instruction.mapAll(input).toList();
+```
+
+A template that matches only the start of a line doesn't match it, but one that matches the same text as a later
+template hides it: a template of several lines goes before a template of one line that matches its first line. When no
+template matches, the exception tells the furthest point that one of them reached.
 
 A list is read as an array or a list of its values, or by a function that is given the values of one element:
 

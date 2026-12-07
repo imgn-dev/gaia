@@ -8,9 +8,11 @@ import java.nio.CharBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.Set;
 import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.Consumer;
@@ -36,8 +38,7 @@ import org.jspecify.annotations.Nullable;
  * }</pre>
  *
  * <p>A template is compiled once and matched from left to right in one pass. It has no alternatives and is not a
- * regular expression: text that comes in several shapes takes one scanner per shape, tried in turn with
- * {@link #tryMap}.
+ * regular expression: text that comes in several shapes takes one template per shape, in a {@link Choice}.
  *
  * <h2>Template syntax</h2>
  *
@@ -150,6 +151,25 @@ public final class Scanner {
         nodes = Arrays.copyOf(nodes, length);
         compiler.resolveStops(nodes, List.of(), true);
         return new Scanner(template, Compiler.merge(nodes));
+    }
+
+    /**
+     * Compiles the first template of a choice between templates, for text that comes in several shapes.
+     * {@link Choice#or} adds the others.
+     *
+     * <p>The type of the results is usually written out, as in {@code Scanner.<Instruction>choice(...)}: otherwise it
+     * is the type that the first mapper returns.
+     *
+     * @param template the template, in the syntax this class describes
+     * @param mapper the function that turns the values of a match of {@code template} into a result
+     * @param <T> the type of the results
+     * @return a choice that has {@code template} only
+     * @throws IllegalArgumentException if {@code template} is empty or malformed
+     * @since 0.3.0
+     */
+    public static <T> Choice<T> choice(String template, Function<? super Values, ? extends T> mapper) {
+        var scanner = compile(template);
+        return new Choice<>(List.of(new Choice.Alternative<>(scanner, requireNonNull(mapper, "mapper"))));
     }
 
     private static int countValues(Node[] nodes) {
@@ -753,6 +773,263 @@ public final class Scanner {
             return malformed
                     ? new NumberFormatException("Not an integer: " + text(entry))
                     : new ArithmeticException("The value doesn't fit in " + type + ": " + text(entry));
+        }
+    }
+
+    /**
+     * A choice between templates, for text that comes in several shapes: each template has the mapper that turns its
+     * values into the common type of the results.
+     *
+     * <pre>{@code
+     * sealed interface Instruction {}
+     * record Copy(String from, String to) implements Instruction {}
+     * record Jump(String register, int offset) implements Instruction {}
+     *
+     * Scanner.Choice<Instruction> instruction = Scanner
+     *         .<Instruction>choice("cpy %w %w", v -> new Copy(v.nextString(), v.nextString()))
+     *         .or("jnz %w %d", v -> new Jump(v.nextString(), v.nextInt()));
+     * List<Instruction> program = instruction.mapAll(input).toList();
+     * }</pre>
+     *
+     * <p>The templates are tried in the order they were given, and the first one that matches wins, as the cases of a
+     * {@code switch} do. A template that matches only the start of the text, or of a line in {@code mapAll}, doesn't
+     * match, and the next one is tried. But a template that matches the same text as a later one hides it: when a
+     * template of one line matches the first line of a template of several lines, the template of several lines goes
+     * first.
+     *
+     * <p>When no template matches, the exception tells the furthest point that any of them reached, and what they
+     * expected there.
+     *
+     * <p>A choice is immutable and thread-safe.
+     *
+     * @param <T> the type of the results
+     * @since 0.3.0
+     */
+    public static final class Choice<T> {
+
+        private final List<Alternative<T>> alternatives;
+
+        private Choice(List<Alternative<T>> alternatives) {
+            this.alternatives = alternatives;
+        }
+
+        /**
+         * Returns a choice that tries one more template after the templates of this choice.
+         *
+         * @param template the template, in the syntax that {@link Scanner} describes
+         * @param mapper the function that turns the values of a match of {@code template} into a result
+         * @return a new choice, which ends with {@code template}
+         * @throws IllegalArgumentException if {@code template} is empty or malformed
+         */
+        public Choice<T> or(String template, Function<? super Values, ? extends T> mapper) {
+            var alternatives = new ArrayList<>(this.alternatives);
+            alternatives.add(new Alternative<>(compile(template), requireNonNull(mapper, "mapper")));
+            return new Choice<>(List.copyOf(alternatives));
+        }
+
+        /**
+         * Reads a text that one of the templates matches entirely, with the mapper of the first such template. Line
+         * breaks before and after the match are ignored.
+         *
+         * @param text the text to read
+         * @return the result of the mapper
+         * @throws IllegalArgumentException if {@code text} doesn't follow any of the templates; the message tells where
+         */
+        public T map(CharSequence text) {
+            requireNonNull(text, "text");
+            return mapWhole(runs(new Input(text.toString())));
+        }
+
+        /**
+         * Reads a buffer that one of the templates matches entirely, as {@link #map(CharSequence)} does: the buffer is
+         * read as a {@link CharSequence}, without being consumed.
+         *
+         * @param text the text to read
+         * @return the result of the mapper
+         * @throws IllegalArgumentException if {@code text} doesn't follow any of the templates; the message tells where
+         */
+        public T map(CharBuffer text) {
+            return map((CharSequence) text);
+        }
+
+        /**
+         * Reads a stream of characters that one of the templates matches entirely, with the mapper of the first such
+         * template. Line breaks before and after the match are ignored. The stream is read to its end and is not
+         * closed.
+         *
+         * @param in the characters to read
+         * @return the result of the mapper
+         * @throws IllegalArgumentException if the characters don't follow any of the templates; the message tells where
+         * @throws IOException if {@code in} cannot be read
+         */
+        public T map(Readable in) throws IOException {
+            requireNonNull(in, "in");
+            try {
+                return mapWhole(runs(new Input(in)));
+            } catch (ReadFailure e) {
+                throw e.getCause();
+            }
+        }
+
+        /**
+         * Reads a text if one of the templates matches it entirely, with the mapper of the first such template. Line
+         * breaks before and after the match are ignored.
+         *
+         * @param text the text to read
+         * @return the result of the mapper, or an empty optional if {@code text} doesn't follow any of the templates
+         */
+        public Optional<T> tryMap(CharSequence text) {
+            requireNonNull(text, "text");
+            var runs = runs(new Input(text.toString()));
+            var matched = matchWhole(runs, new Failure());
+            return matched < 0 ? Optional.empty() : Optional.of(apply(matched, runs[matched]));
+        }
+
+        /**
+         * Reads each match in a text that is made of matches of the templates, one after the other on lines of their
+         * own, with the mapper of the first template that matches each one. Line breaks, and so empty lines, between
+         * the matches are ignored.
+         *
+         * <p>Each match is read when the stream reaches it.
+         *
+         * @param input the text to read
+         * @return the results of the mappers, in order; the stream throws {@link IllegalArgumentException} where
+         *     {@code input} stops following the templates, with a message that tells where
+         */
+        public Stream<T> mapAll(CharSequence input) {
+            requireNonNull(input, "input");
+            return stream(runs(new Input(input.toString())));
+        }
+
+        /**
+         * Reads each match in a buffer, as {@link #mapAll(CharSequence)} does: the buffer is read as a
+         * {@link CharSequence}, without being consumed.
+         *
+         * @param input the text to read
+         * @return the results of the mappers, in order; the stream throws {@link IllegalArgumentException} where
+         *     {@code input} stops following the templates, with a message that tells where
+         */
+        public Stream<T> mapAll(CharBuffer input) {
+            return mapAll((CharSequence) input);
+        }
+
+        /**
+         * Reads each match in a stream of characters that is made of matches of the templates, one after the other on
+         * lines of their own, with the mapper of the first template that matches each one. Line breaks, and so empty
+         * lines, between the matches are ignored.
+         *
+         * <p>Each match is read when the stream reaches it, and only the match in progress is kept in memory.
+         * {@code in} is not closed, and more of it may have been read than the matches returned so far.
+         *
+         * @param in the characters to read
+         * @return the results of the mappers, in order; the stream throws {@link IllegalArgumentException} where the
+         *     characters stop following the templates, and {@link UncheckedIOException} if {@code in} cannot be read
+         */
+        public Stream<T> mapAll(Readable in) {
+            requireNonNull(in, "in");
+            return stream(runs(new Input(in)));
+        }
+
+        /** Returns one run per template, all of them on the same input. */
+        private Run[] runs(Input input) {
+            var runs = new Run[alternatives.size()];
+            for (var i = 0; i < runs.length; i++) {
+                runs[i] = new Run(input, alternatives.get(i).scanner.valueCount);
+            }
+            return runs;
+        }
+
+        private T mapWhole(Run[] runs) {
+            var failure = new Failure();
+            var matched = matchWhole(runs, failure);
+            if (matched < 0) {
+                throw failure.exception(runs[0].input);
+            }
+            return apply(matched, runs[matched]);
+        }
+
+        /** Returns the index of the first template that matches the whole input, or -1. */
+        private int matchWhole(Run[] runs, Failure failure) {
+            var input = runs[0].input;
+            var start = skipBreaks(input, 0);
+            for (var i = 0; i < runs.length; i++) {
+                var end = runs[i].match(alternatives.get(i).scanner.nodes, start);
+                if (end >= 0 && !input.has(skipBreaks(input, end))) {
+                    return i;
+                }
+                failure.note(runs[i], end, "the end of the text");
+            }
+            return -1;
+        }
+
+        private T apply(int index, Run run) {
+            var alternative = alternatives.get(index);
+            return alternative.scanner.apply(run, alternative.mapper);
+        }
+
+        private Stream<T> stream(Run[] runs) {
+            var matches = new Spliterators.AbstractSpliterator<T>(Long.MAX_VALUE, Spliterator.ORDERED) {
+                @Override
+                public boolean tryAdvance(Consumer<? super T> action) {
+                    return mapNext(runs, action);
+                }
+            };
+            return StreamSupport.stream(matches, false);
+        }
+
+        private boolean mapNext(Run[] runs, Consumer<? super T> action) {
+            var input = runs[0].input;
+            input.consume(skipBreaks(input, 0));
+            if (!input.has(0)) {
+                return false;
+            }
+            var failure = new Failure();
+            for (var i = 0; i < runs.length; i++) {
+                var end = runs[i].match(alternatives.get(i).scanner.nodes, 0);
+                if (end >= 0 && (!input.has(end) || isBreak(input.at(end)))) {
+                    T result = apply(i, runs[i]);
+                    input.consume(end);
+                    action.accept(result);
+                    return true;
+                }
+                failure.note(runs[i], end, "the end of the line");
+            }
+            throw failure.exception(input);
+        }
+
+        private record Alternative<T>(Scanner scanner, Function<? super Values, ? extends T> mapper) {}
+    }
+
+    /** The furthest point that the templates of a choice reached, and what they expected there. */
+    private static final class Failure {
+
+        private int index = -1;
+        private final Set<String> expected = new LinkedHashSet<>();
+
+        /**
+         * Notes why a run failed: what it expected where it stopped, or, if it matched up to {@code end}, the end that
+         * it expected there, unless something failed beyond that point, such as one more element of a list.
+         */
+        void note(Run run, int end, String expectedEnd) {
+            if (end >= 0 && run.failedAt <= end) {
+                note(end, expectedEnd);
+            } else {
+                note(Math.max(run.failedAt, 0), requireNonNull(run.expected));
+            }
+        }
+
+        private void note(int at, String what) {
+            if (at > index) {
+                index = at;
+                expected.clear();
+            }
+            if (at == index) {
+                expected.add(what);
+            }
+        }
+
+        IllegalArgumentException exception(Input input) {
+            return mismatch(input, index, String.join(" or ", expected));
         }
     }
 
