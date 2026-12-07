@@ -381,6 +381,75 @@ class CharSourceTest {
     }
 
     @Test
+    void readsOneMatchOfAChoice() throws IOException {
+        var source = CharSource.wrap("\nsquare 3\n");
+
+        assertThat(source.read(Scanner.<String>choice("circle %d", v -> "circle of " + v.nextInt())
+                        .or("square %d", v -> "square of " + v.nextInt())))
+                .isEqualTo("square of 3");
+    }
+
+    @Test
+    void readsEveryMatchOfAChoice() throws IOException {
+        var source = CharSource.wrap("add 1 2\n\nneg 3\n");
+        var choice = Scanner.<Integer>choice("add %d %d", v -> v.nextInt() + v.nextInt())
+                .or("neg %d", v -> -v.nextInt());
+
+        List<Integer> results = source.readAll(choice);
+
+        assertThat(results).containsExactly(3, -3);
+        assertThatExceptionOfType(UnsupportedOperationException.class).isThrownBy(() -> results.add(0));
+        assertThat(CharSource.empty().readAll(choice)).isEmpty();
+    }
+
+    @Test
+    void failsWhereTheTextStopsFollowingTheChoice() {
+        var source = new TrackedSource("1\n2\nthree\n");
+        var choice = Scanner.<Integer>choice("%d", Scanner.Values::nextInt).or("x%d", Scanner.Values::nextInt);
+
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> source.read(choice))
+                .withMessage("Expected the end of the text at line 1, column 2");
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> source.readAll(choice))
+                .withMessage("Expected an integer or \"x\" at line 3, column 1");
+        assertThat(source.opened).isEqualTo(2);
+        assertThat(source.closed).isEqualTo(2);
+    }
+
+    @Test
+    void throwsTheFailureToReadAChoiceAsItIs() {
+        CharSource source = () -> CharReader.of(new FilterReader(new StringReader("1\n2\n")) {
+            @Override
+            public int read(char[] buffer, int offset, int length) throws IOException {
+                throw new IOException("Cannot read");
+            }
+        });
+        var choice = Scanner.<Integer>choice("%d", Scanner.Values::nextInt);
+
+        assertThatExceptionOfType(IOException.class)
+                .isThrownBy(() -> source.read(choice))
+                .withMessage("Cannot read");
+        assertThatExceptionOfType(IOException.class)
+                .isThrownBy(() -> source.readAll(choice))
+                .withMessage("Cannot read");
+    }
+
+    // Passing null is the point.
+    @Test
+    @SuppressWarnings("NullAway")
+    void rejectsANullChoice() {
+        var source = CharSource.wrap("1");
+
+        assertThatNullPointerException()
+                .isThrownBy(() -> source.read((Scanner.Choice<Integer>) null))
+                .withMessage("choice");
+        assertThatNullPointerException()
+                .isThrownBy(() -> source.readAll((Scanner.Choice<Integer>) null))
+                .withMessage("choice");
+    }
+
+    @Test
     void opensAReader() throws IOException {
         try (var in = CharSource.wrap("a\nb").openReader()) {
             assertThat(in.readLine(10)).hasValue("a");

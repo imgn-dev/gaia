@@ -428,7 +428,7 @@ is faster than a regular expression with groups, and about three times faster th
 
 A [`CharSource`](api:be.imgn.gaia.core.io.CharSource) reads its text through a scanner and closes its reader before it
 returns: `read(scanner, mapper)` reads one match, and `readAll(scanner, mapper)` reads the matches into a list, keeping
-only the match in progress of the text in memory:
+only the match in progress of the text in memory. `read(choice)` and `readAll(choice)` do the same with a `Choice`:
 
 ```java
 List<Move> moves = CharSource.of(file, UTF_8).readAll(move, v -> new Move(v.nextInt(), v.nextInt(), v.nextInt()));

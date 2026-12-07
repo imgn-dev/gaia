@@ -267,6 +267,29 @@ public interface CharSource {
     }
 
     /**
+     * Reads this source, which one of the templates of a choice matches entirely, as
+     * {@link Scanner.Choice#map(Readable)} does.
+     *
+     * <pre>{@code
+     * Shape shape = source.read(Scanner.<Shape>choice("circle %d", v -> new Circle(v.nextInt()))
+     *         .or("square %d", v -> new Square(v.nextInt())));
+     * }</pre>
+     *
+     * @param choice the templates of the text of this source, with their mappers
+     * @param <T> the type of the result
+     * @return the result of the mapper of the first template that matches
+     * @throws IllegalArgumentException if this source doesn't follow any of the templates; the message tells where
+     * @throws IOException if this source cannot be read
+     * @since 0.3.0
+     */
+    default <T> T read(Scanner.Choice<T> choice) throws IOException {
+        requireNonNull(choice, "choice");
+        try (var in = openReader()) {
+            return choice.map(in.asReader());
+        }
+    }
+
+    /**
      * Reads the first line of this source.
      *
      * @return the first line, or nothing if this source is empty
@@ -314,6 +337,34 @@ public interface CharSource {
         requireNonNull(mapper, "mapper");
         try (var in = openReader()) {
             return scanner.<T>mapAll(in.asReader(), mapper).toList();
+        } catch (UncheckedIOException e) {
+            throw e.getCause();
+        }
+    }
+
+    /**
+     * Reads each match in this source, which is made of matches of the templates of a choice, one after the other on
+     * lines of their own, as {@link Scanner.Choice#mapAll(Readable)} does. Unlike that stream, the list holds every
+     * result and the reader is closed before it is returned; only the match in progress is kept in memory, not the
+     * text.
+     *
+     * <pre>{@code
+     * List<Instruction> program = source.readAll(Scanner
+     *         .<Instruction>choice("cpy %w %w", v -> new Copy(v.nextString(), v.nextString()))
+     *         .or("jnz %w %d", v -> new Jump(v.nextString(), v.nextInt())));
+     * }</pre>
+     *
+     * @param choice the templates of each match, with their mappers
+     * @param <T> the type of the elements
+     * @return the results of the mappers, in order, in an unmodifiable list
+     * @throws IllegalArgumentException where this source stops following the templates; the message tells where
+     * @throws IOException if this source cannot be read
+     * @since 0.3.0
+     */
+    default <T> List<T> readAll(Scanner.Choice<T> choice) throws IOException {
+        requireNonNull(choice, "choice");
+        try (var in = openReader()) {
+            return choice.mapAll(in.asReader()).toList();
         } catch (UncheckedIOException e) {
             throw e.getCause();
         }
