@@ -2,7 +2,7 @@ package be.imgn.gaia.processing;
 
 import static java.util.Objects.requireNonNull;
 
-import be.imgn.gaia.core.collect.Traversals;
+import be.imgn.gaia.core.graph.Traversals;
 import be.imgn.gaia.processing.internal.Resolution;
 import java.lang.annotation.Annotation;
 import java.util.List;

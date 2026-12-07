@@ -1,6 +1,6 @@
 package be.imgn.gaia.processing.internal;
 
-import be.imgn.gaia.core.collect.Traversals;
+import be.imgn.gaia.core.graph.Traversals;
 import be.imgn.gaia.processing.MoreTypes;
 import java.util.ArrayList;
 import java.util.List;

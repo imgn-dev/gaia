@@ -1,8 +1,8 @@
 # Core
 
-`gaia-core` extends the JDK with what many projects end up writing themselves: preconditions, collections, file I/O,
-system properties, the [platform](#platform) the JVM runs on, text, math, [mixing](#mixing),
-[random selection](#random-selection), [dice](#dice), [versions](#versions) and time. It also has an
+`gaia-core` extends the JDK with what many projects end up writing themselves: preconditions, collections,
+[graphs](#graphs), file I/O, system properties, the [platform](#platform) the JVM runs on, text, math,
+[mixing](#mixing), [random selection](#random-selection), [dice](#dice), [versions](#versions) and time. It also has an
 [event bus](event-bus.md).
 
 ```xml
@@ -112,17 +112,51 @@ scores.stream().gather(MoreGatherers.max(3, Comparator.naturalOrder()));        
 They accept `null` elements, as streams do. In a parallel stream, `instanceOf`, `takeWhileInclusive`, `takeLast`,
 `max` and `min` run in parallel; the others depend on the elements before each one, so they run sequentially.
 
-[`Traversals`](api:be.imgn.gaia.core.collect.Traversals)`.breadthFirst(starts, successors)` streams the nodes that can
-be reached from some starting nodes, nearest first, each once, with its depth: the fewest steps it takes to reach it.
-There is no graph type: a function gives the successors of each node, such as a method of your own types or
-`multimap::get`. The stream is lazy, so it can walk an infinite graph, and `takeWhile` limits the depth:
+## Graphs
+
+The package `be.imgn.gaia.core.graph` holds three kinds of graphs, directed or undirected:
+[`Graph`](api:be.imgn.gaia.core.graph.Graph) connects two nodes with at most one edge,
+[`ValueGraph`](api:be.imgn.gaia.core.graph.ValueGraph) gives each edge a value, such as a distance, and
+[`Network`](api:be.imgn.gaia.core.graph.Network) allows several edges between the same nodes, each an object of its own.
+`HashGraph`, `HashValueGraph` and `HashNetwork` are the modifiable ones, and `Graphs` makes unmodifiable copies. They
+keep the order nodes and edges were added in, allow an edge from a node to itself, and reject `null`. Their queries,
+such as `successors(node)`, return live views:
 
 ```java
-Set<String> withinTwoSteps = Traversals.breadthFirst(List.of("app"), requires::get)
+HashGraph<String> requires = HashGraph.directed();
+requires.putEdge("app", "http");
+requires.putEdge("http", "json");
+requires.putEdge("app", "json");
+
+requires.successors("app");     // [http, json]
+requires.predecessors("json");  // [http, app]
+Graph<String> frozen = Graphs.graphCopy(requires);
+```
+
+The algorithms take a [`SuccessorsFunction`](api:be.imgn.gaia.core.graph.SuccessorsFunction): a graph of the package,
+or a function that gives the successors of each node, such as a method of your own types or `multimap::get`, for a
+graph that is never built, or is infinite. None of them recurse, so a long chain of nodes doesn't overflow the stack.
+
+| Class | Finds |
+|---|---|
+| [`Traversals`](api:be.imgn.gaia.core.graph.Traversals) | The nodes reached breadth first, with their depth, or depth first, before or after their successors, as lazy streams; a topological order, or a cycle |
+| [`Components`](api:be.imgn.gaia.core.graph.Components) | The connected components, or the strongly connected ones |
+| [`ShortestPaths`](api:be.imgn.gaia.core.graph.ShortestPaths) | A path with the fewest edges, or with the smallest cost (Dijkstra's algorithm, or A* with an estimate of the cost left), or the shortest paths to every node |
+
+```java
+List<String> buildOrder = Traversals.topologicalOrder(requires.nodes(), requires::predecessors);  // [json, http, app]
+
+Set<String> withinTwoSteps = Traversals.breadthFirst(List.of("app"), requires)
         .takeWhile(reached -> reached.depth() <= 2)
         .map(Traversals.Reached::node)
         .collect(Collectors.toSet());
+
+Optional<ShortestPaths.LongPath<String>> route = ShortestPaths.shortestPathLong(
+        List.of("Brussels"), roads, (from, to) -> roads.edgeValue(from, to).orElseThrow(), "Bruges"::equals);
 ```
+
+Costs are `long` or `double`, by methods whose names say which, such as `shortestPathLong` and `shortestPathDouble`:
+overloads would be ambiguous for a lambda such as `(from, to) -> 1`. A negative cost throws an exception.
 
 ## Files and streams
 

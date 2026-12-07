@@ -3,8 +3,8 @@ package be.imgn.gaia.core.event;
 import static be.imgn.gaia.core.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
-import be.imgn.gaia.core.collect.Traversals;
 import be.imgn.gaia.core.event.spi.SubscriberIndex;
+import be.imgn.gaia.core.graph.Traversals;
 import java.lang.System.Logger.Level;
 import java.lang.annotation.Annotation;
 import java.util.ArrayDeque;
