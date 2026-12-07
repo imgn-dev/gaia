@@ -1,13 +1,11 @@
 package be.imgn.gaia.processing.internal;
 
+import be.imgn.gaia.core.collect.Traversals;
 import be.imgn.gaia.processing.MoreTypes;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Deque;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
+import java.util.stream.Stream;
 import javax.lang.model.element.AnnotationMirror;
 import javax.lang.model.element.AnnotationValue;
 import javax.lang.model.element.Element;
@@ -91,24 +89,21 @@ public final class PresentAnnotations {
     }
 
     private static boolean isAnnotatedWith(AnnotationMirror annotation, String metaAnnotation, boolean transitively) {
-        TypeElement type = (TypeElement) annotation.getAnnotationType().asElement();
-        Deque<TypeElement> pending = new ArrayDeque<>();
-        pending.add(type);
-        // Each annotation type is examined once: meta-annotations are often cyclic, as @Documented on itself.
-        Set<TypeElement> visited = new HashSet<>();
-        visited.add(type);
-        while (!pending.isEmpty()) {
-            for (AnnotationMirror meta : of(pending.remove())) {
-                TypeElement metaType = (TypeElement) meta.getAnnotationType().asElement();
-                if (metaType.getQualifiedName().contentEquals(metaAnnotation)) {
-                    return true;
-                }
-                if (transitively && visited.add(metaType)) {
-                    pending.add(metaType);
-                }
-            }
-        }
-        return false;
+        List<TypeElement> direct =
+                metaAnnotationTypes(annotation.getAnnotationType().asElement());
+        // The traversal examines each annotation type once: meta-annotations are often cyclic, as @Documented on
+        // itself.
+        Stream<TypeElement> types = transitively
+                ? Traversals.breadthFirst(direct, PresentAnnotations::metaAnnotationTypes)
+                        .map(Traversals.Reached::node)
+                : direct.stream();
+        return types.anyMatch(type -> type.getQualifiedName().contentEquals(metaAnnotation));
+    }
+
+    private static List<TypeElement> metaAnnotationTypes(Element type) {
+        return of(type).stream()
+                .map(meta -> (TypeElement) meta.getAnnotationType().asElement())
+                .toList();
     }
 
     // The annotations a container wraps, if the annotation is the container of a repeatable annotation type.

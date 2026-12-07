@@ -2,11 +2,10 @@ package be.imgn.gaia.processing;
 
 import static java.util.Objects.requireNonNull;
 
+import be.imgn.gaia.core.collect.Traversals;
 import be.imgn.gaia.processing.internal.Resolution;
 import java.lang.annotation.Annotation;
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import javax.lang.model.element.Element;
@@ -578,21 +577,18 @@ public final class MoreElements {
             return true;
         }
         // A module reads what it requires, and what those modules require transitively, and so on.
-        Deque<ModuleElement> pending = new ArrayDeque<>();
-        ElementFilter.requiresIn(reader.getDirectives()).forEach(requires -> pending.push(requires.getDependency()));
-        Set<ModuleElement> visited = new HashSet<>();
-        while (!pending.isEmpty()) {
-            ModuleElement current = pending.pop();
-            if (current.equals(read)) {
-                return true;
-            }
-            if (visited.add(current)) {
-                ElementFilter.requiresIn(current.getDirectives()).stream()
-                        .filter(RequiresDirective::isTransitive)
-                        .forEach(requires -> pending.push(requires.getDependency()));
-            }
-        }
-        return false;
+        List<ModuleElement> required = ElementFilter.requiresIn(reader.getDirectives()).stream()
+                .map(RequiresDirective::getDependency)
+                .toList();
+        return Traversals.breadthFirst(required, MoreElements::requiredTransitively)
+                .anyMatch(reached -> reached.node().equals(read));
+    }
+
+    private static List<ModuleElement> requiredTransitively(ModuleElement module) {
+        return ElementFilter.requiresIn(module.getDirectives()).stream()
+                .filter(RequiresDirective::isTransitive)
+                .map(RequiresDirective::getDependency)
+                .toList();
     }
 
     private static boolean exports(ModuleElement module, PackageElement exported, ModuleElement to) {

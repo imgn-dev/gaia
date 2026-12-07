@@ -3,6 +3,7 @@ package be.imgn.gaia.core.event;
 import static be.imgn.gaia.core.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
+import be.imgn.gaia.core.collect.Traversals;
 import be.imgn.gaia.core.event.spi.SubscriberIndex;
 import java.lang.System.Logger.Level;
 import java.lang.annotation.Annotation;
@@ -11,7 +12,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -24,6 +24,7 @@ import java.util.concurrent.Executor;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -296,22 +297,11 @@ public final class EventBus {
     /** Returns a class and all its supertypes, each type before its own supertypes. */
     private static List<Class<?>> supertypes(Class<?> type) {
         // Breadth first, so that among unrelated types the nearer come first, and the superclass before interfaces.
-        var found = new LinkedHashSet<Class<?>>();
-        var toVisit = new ArrayDeque<Class<?>>();
-        toVisit.add(type);
-        while (!toVisit.isEmpty()) {
-            var next = toVisit.remove();
-            if (found.add(next)) {
-                var superclass = next.getSuperclass();
-                if (superclass != null) {
-                    toVisit.add(superclass);
-                }
-                toVisit.addAll(List.of(next.getInterfaces()));
-            }
-        }
+        var remaining = Traversals.<Class<?>>breadthFirst(List.of(type), EventBus::directSupertypes)
+                .map(Traversals.Reached::node)
+                .collect(Collectors.toCollection(ArrayList::new));
         // Then each type is moved after its subtypes: an interface reached early can be a supertype of one reached
         // later, and Object, reached through the superclasses, is a supertype of the interfaces.
-        var remaining = new ArrayList<>(found);
         var ordered = new ArrayList<Class<?>>(remaining.size());
         while (!remaining.isEmpty()) {
             var next = remaining.stream()
@@ -323,6 +313,17 @@ public final class EventBus {
             remaining.remove(next);
         }
         return List.copyOf(ordered);
+    }
+
+    /** Returns the superclass of a type, if it has one, then its interfaces, in the order they are declared. */
+    private static List<Class<?>> directSupertypes(Class<?> type) {
+        var supertypes = new ArrayList<Class<?>>();
+        var superclass = type.getSuperclass();
+        if (superclass != null) {
+            supertypes.add(superclass);
+        }
+        supertypes.addAll(List.of(type.getInterfaces()));
+        return supertypes;
     }
 
     /** Returns the generated index of a class, if it has one. */
