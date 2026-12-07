@@ -112,6 +112,18 @@ scores.stream().gather(MoreGatherers.max(3, Comparator.naturalOrder()));        
 They accept `null` elements, as streams do. In a parallel stream, `instanceOf`, `takeWhileInclusive`, `takeLast`,
 `max` and `min` run in parallel; the others depend on the elements before each one, so they run sequentially.
 
+[`Traversals`](api:be.imgn.gaia.core.collect.Traversals)`.breadthFirst(starts, successors)` streams the nodes that can
+be reached from some starting nodes, nearest first, each once, with its depth: the fewest steps it takes to reach it.
+There is no graph type: a function gives the successors of each node, such as a method of your own types or
+`multimap::get`. The stream is lazy, so it can walk an infinite graph, and `takeWhile` limits the depth:
+
+```java
+Set<String> withinTwoSteps = Traversals.breadthFirst(List.of("app"), requires::get)
+        .takeWhile(reached -> reached.depth() <= 2)
+        .map(Traversals.Reached::node)
+        .collect(Collectors.toSet());
+```
+
 ## Files and streams
 
 [`AtomicFiles`](api:be.imgn.gaia.core.io.AtomicFiles) writes a file so that readers, or the next run after a crash,
