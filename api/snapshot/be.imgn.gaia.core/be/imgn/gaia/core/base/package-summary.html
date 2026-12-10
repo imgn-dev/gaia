@@ -128,54 +128,59 @@ them, trim them from the ends, or collapse runs of them.</div>
 <div class="block">Reads values out of text that follows a template, such as <code>"Sensor at x=%d, y=%d"</code>: literal text with holes
 where the values are.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Scanner.Choice.html" title="class in be.imgn.gaia.core.base">Scanner.Choice</a>&lt;T&gt;</div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">A choice between templates, for text that comes in several shapes: each template has the mapper that turns its
+values into the common type of the results.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Scanner.Values.html" title="class in be.imgn.gaia.core.base">Scanner.Values</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The values of one match of a template, in the order of its holes.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Splitter.html" title="class in be.imgn.gaia.core.base">Splitter</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Splits text into parts around a separator: a character, a kind of code point, a literal string or a regular
 expression.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Stopwatch.html" title="class in be.imgn.gaia.core.base">Stopwatch</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Stopwatch.html" title="class in be.imgn.gaia.core.base">Stopwatch</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Measures elapsed time, on a <a href="Ticker.html" title="interface in be.imgn.gaia.core.base"><code>Ticker</code></a> rather than on the wall clock.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Substring.html" title="class in be.imgn.gaia.core.base">Substring</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Substring.html" title="class in be.imgn.gaia.core.base">Substring</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Finds a substring in a text, to extract it, remove it or replace it, and adds a prefix or a suffix to a text.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Substring.Affix.html" title="class in be.imgn.gaia.core.base">Substring.Affix</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Substring.Affix.html" title="class in be.imgn.gaia.core.base">Substring.Affix</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">A literal string that a text starts or ends with: a prefix or a suffix.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Substring.Match.html" title="class in be.imgn.gaia.core.base">Substring.Match</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Substring.Match.html" title="class in be.imgn.gaia.core.base">Substring.Match</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">An occurrence in a text, with its position.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Substring.Pattern.html" title="interface in be.imgn.gaia.core.base">Substring.Pattern</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Substring.Pattern.html" title="interface in be.imgn.gaia.core.base">Substring.Pattern</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Selects at most one occurrence in a text, to extract, remove or replace it.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Substring.Repeating.html" title="class in be.imgn.gaia.core.base">Substring.Repeating</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Substring.Repeating.html" title="class in be.imgn.gaia.core.base">Substring.Repeating</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Selects every occurrence of a <a href="Substring.Pattern.html" title="interface in be.imgn.gaia.core.base"><code>Substring.Pattern</code></a> in a text: the pattern's occurrence in the text, then its
 occurrence in what follows that one, and so on.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="SystemProperties.html" title="interface in be.imgn.gaia.core.base">SystemProperties</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="SystemProperties.html" title="interface in be.imgn.gaia.core.base">SystemProperties</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A source of system properties: the running JVM's, or fixed ones for tests.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Throwables.html" title="class in be.imgn.gaia.core.base">Throwables</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Throwables.html" title="class in be.imgn.gaia.core.base">Throwables</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Creates exceptions from the exception that caused them.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Ticker.html" title="interface in be.imgn.gaia.core.base">Ticker</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Ticker.html" title="interface in be.imgn.gaia.core.base">Ticker</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A source of nanosecond time, for measuring elapsed time: only the difference between two readings is meaningful.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab4"><a href="Version.html" title="class in be.imgn.gaia.core.base">Version</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="col-first odd-row-color class-summary class-summary-tab4"><a href="Version.html" title="class in be.imgn.gaia.core.base">Version</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab4">
 <div class="block">A version number as <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0</a> defines it, such as
 <code>1.4.0-rc.1+build.5</code>: a major, minor and patch version, then optional pre-release identifiers after <code>-</code>,
 then optional build metadata identifiers after <code>+</code>.</div>
