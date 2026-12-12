@@ -57,6 +57,12 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
+<li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#method-detail" tabindex="0">Method Details</a>
+<ol class="toc-list">
+<li><a href="#map(java.util.function.Function)" tabindex="0">map(Function)</a></li>
+</ol>
+</li>
 </ol>
 <button class="hide-sidebar"><span>Hide sidebar&nbsp;</span><img src="../../../../../../resource-files/left.svg" alt="Hide sidebar"></button><button class="show-sidebar"><img src="../../../../../../resource-files/right.svg" alt="Show sidebar"><span>&nbsp;Show sidebar</span></button></nav>
 <main role="main">
@@ -120,6 +126,73 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <div class="block">The absence of a bound: the range extends forever on that side.</div>
 </div>
 </div>
+</section>
+</li>
+<!-- ========== METHOD SUMMARY =========== -->
+<li>
+<section class="method-summary" id="method-summary">
+<h2>Method Summary</h2>
+<div id="method-summary-table">
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;D&gt;&nbsp;<a href="Range.Bound.html" title="interface in be.imgn.gaia.core.collect">Range.Bound</a><wbr>&lt;D&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#map(java.util.function.Function)" class="member-name-link">map</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-C" title="type parameter in Range.Bound">C</a>, ? extends D&gt;&nbsp;mapper)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Returns a bound of the same kind as this one, whose endpoint is the result of a function applied to the
+endpoint of this bound.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+<section class="details">
+<ul class="details-list">
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<section class="method-details" id="method-detail">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="map(java.util.function.Function)">
+<h3>map</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;D&gt;</span>&nbsp;<span class="return-type"><a href="Range.Bound.html" title="interface in be.imgn.gaia.core.collect">Range.Bound</a>&lt;D&gt;</span>&nbsp;<span class="element-name">map</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-C" title="type parameter in Range.Bound">C</a>, ? extends D&gt;&nbsp;mapper)</span></div>
+<div class="block">Returns a bound of the same kind as this one, whose endpoint is the result of a function applied to the
+endpoint of this bound. An unbounded bound stays unbounded, and the function is not called.
+
+<p>It converts or moves a range, bound by bound. A function that keeps the order of the values maps the lower
+bound to the lower bound; one that reverses it, such as a negation, maps the lower bound to the upper bound:
+
+<pre><code>Range&lt;Integer&gt; range = Range.closedOpen(2, 5);                                      // [2, 5)
+new Range&lt;Integer&gt;(range.lower().map(n -&gt; n + 10), range.upper().map(n -&gt; n + 10)); // [12, 15)
+new Range&lt;Integer&gt;(range.upper().map(n -&gt; -n), range.lower().map(n -&gt; -n));         // (-5, -2]
+</code></pre>
+
+<p>The range is given its type, as in <code>new Range&lt;Integer&gt;(...)</code>: the compiler cannot infer it from
+mapped bounds with <code>new Range&lt;&gt;(...)</code>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="map(java.util.function.Function)-type-param-D"><code>D</code> - the type of the mapped endpoint</span></dd>
+<dt>Parameters:</dt>
+<dd><code>mapper</code> - the function to apply to the endpoint</dd>
+<dt>Returns:</dt>
+<dd>a closed bound if this bound is closed, an open bound if it is open, or an unbounded one</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if <code>mapper</code> is <code>null</code> or returns <code>null</code></dd>
+<dt>Since:</dt>
+<dd>0.3.0</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
 </section>
 </li>
 </ul>

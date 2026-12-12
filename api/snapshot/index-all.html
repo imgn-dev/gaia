@@ -106,6 +106,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Adds exact values for calls to <code>nextLong</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#add(be.imgn.gaia.core.collect.Range)" class="member-name-link">add(Range)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Adds the values of a range to this range set.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#add(be.imgn.gaia.core.collect.Range)" class="member-name-link">add(Range)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/ServiceFiles.html#add(be.imgn.gaia.processing.source.ClassName,be.imgn.gaia.processing.source.ClassName,javax.lang.model.element.Element...)" class="member-name-link">add(ClassName, ClassName, Element...)</a> - Method in class be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/ServiceFiles.html" title="class in be.imgn.gaia.processing">ServiceFiles</a></dt>
 <dd>
 <div class="block">Registers an implementation of a service, to list in the service's file when the files are written.</div>
@@ -138,6 +144,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Addition: <code>+</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#addAll(be.imgn.gaia.core.collect.RangeSet)" class="member-name-link">addAll(RangeSet)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Adds the values of another range set to this one.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#addAll(be.imgn.gaia.core.collect.RangeSet)" class="member-name-link">addAll(RangeSet)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html#addAll(java.util.Collection)" class="member-name-link">addAll(Collection)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#addAll(java.util.Collection)" class="member-name-link">addAll(Collection)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
@@ -987,10 +999,16 @@ this network connects them.</div>
 <dd>
 <div class="block">Returns a live view of this multimap as a map from each key to its values.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#asMap()" class="member-name-link">asMap()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns the ranges of this range map with their values, from the lowest range to the highest.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SetMultimap.html#asMap()" class="member-name-link">asMap()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SetMultimap.html" title="interface in be.imgn.gaia.core.collect">SetMultimap</a></dt>
 <dd>
 <div class="block">Returns a live view of this multimap as a map from each key to its values.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#asMap()" class="member-name-link">asMap()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/ProcessingContext.html#asMemberOf(javax.lang.model.type.DeclaredType,javax.lang.model.element.VariableElement)" class="member-name-link">asMemberOf(DeclaredType, VariableElement)</a> - Method in class be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/ProcessingContext.html" title="class in be.imgn.gaia.processing">ProcessingContext</a></dt>
 <dd>
 <div class="block">Returns the type of a field or of a parameter as a member of a type: the parameter of <code>add(E)</code> has the type
@@ -1697,6 +1715,18 @@ of its vendor, or of its vendor's qualifier.</div>
 <dd>
 <div class="block">Removes all entries.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#clear()" class="member-name-link">clear()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Removes all the mappings from this range map.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#clear()" class="member-name-link">clear()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Removes all the values from this range set.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#clear()" class="member-name-link">clear()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#clear()" class="member-name-link">clear()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/MutableRandomSelector.html#clear()" class="member-name-link">clear()</a> - Method in class be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/MutableRandomSelector.html" title="class in be.imgn.gaia.core.random">MutableRandomSelector</a></dt>
 <dd>
 <div class="block">Removes every element.</div>
@@ -1851,6 +1881,12 @@ them, trim them from the ends, or collapse runs of them.</div>
 <dd>
 <div class="block">Compiles <code>sources</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#complement()" class="member-name-link">complement()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns the values that this range set does not contain.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#complement()" class="member-name-link">complement()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/Components.html" class="type-name-link" title="class in be.imgn.gaia.core.graph">Components</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/package-summary.html">be.imgn.gaia.core.graph</a></dt>
 <dd>
 <div class="block">Splits a graph into the groups of nodes that are connected to each other.</div>
@@ -1950,6 +1986,12 @@ through other nodes.</div>
 <dd>
 <div class="block">Returns whether this range contains a value.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#contains(C)" class="member-name-link">contains(C)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns whether this range set contains a value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#contains(C)" class="member-name-link">contains(C)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RangeAssert.html#contains(C...)" class="member-name-link">contains(C...)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RangeAssert.html" title="class in be.imgn.gaia.core.testing">RangeAssert</a></dt>
 <dd>
 <div class="block">Verifies that the range contains all the given values.</div>
@@ -2114,6 +2156,14 @@ not known to this one.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#create()" class="member-name-link">create()</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
 <dd>
 <div class="block">Returns a new, empty multiset sorted by the natural ordering of its elements.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#create()" class="member-name-link">create()</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>
+<div class="block">Creates an empty range map.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#create()" class="member-name-link">create()</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>
+<div class="block">Creates an empty range set.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/event/EventBus.html#create()" class="member-name-link">create()</a> - Static method in class be.imgn.gaia.core.event.<a href="be.imgn.gaia.core/be/imgn/gaia/core/event/EventBus.html" title="class in be.imgn.gaia.core.event">EventBus</a></dt>
 <dd>
@@ -2749,6 +2799,12 @@ to its package.</div>
 <dd>
 <div class="block">Returns whether this range contains all the values of another range, possibly an empty one within its bounds.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#encloses(be.imgn.gaia.core.collect.Range)" class="member-name-link">encloses(Range)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns whether a range of this range set <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html#encloses(be.imgn.gaia.core.collect.Range)">encloses</a> a range.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#encloses(be.imgn.gaia.core.collect.Range)" class="member-name-link">encloses(Range)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RangeAssert.html#encloses(be.imgn.gaia.core.collect.Range)" class="member-name-link">encloses(Range)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RangeAssert.html" title="class in be.imgn.gaia.core.testing">RangeAssert</a></dt>
 <dd>
 <div class="block">Verifies that the range encloses another one.</div>
@@ -2836,6 +2892,12 @@ to its package.</div>
 <dd>
 <div class="block">Returns a live view of the entries, grouped by key.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#entry(C)" class="member-name-link">entry(C)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns the range that contains a key, with its value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#entry(C)" class="member-name-link">entry(C)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html#entrySet()" class="member-name-link">entrySet()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#entrySet()" class="member-name-link">entrySet()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
@@ -2913,6 +2975,18 @@ of <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Multiset.html#elementSet
 <dd>
 <div class="block">Compares this multiset with an object.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns whether an object is a range map with the same mappings as this one.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns whether an object is a range set with the same ranges as this one.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashGraph.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.graph.<a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashGraph.html" title="class in be.imgn.gaia.core.graph">HashGraph</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashNetwork.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class be.imgn.gaia.core.graph.<a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashNetwork.html" title="class in be.imgn.gaia.core.graph">HashNetwork</a></dt>
@@ -3691,6 +3765,12 @@ and the kind of the generated type.</div>
 <dd>
 <div class="block">Returns the number at a position.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#get(C)" class="member-name-link">get(C)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns the value that a key is mapped to.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#get(C)" class="member-name-link">get(C)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/NameAllocator.html#get(java.lang.Object)" class="member-name-link">get(Object)</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/NameAllocator.html" title="class in be.imgn.gaia.processing.source">NameAllocator</a></dt>
 <dd>
 <div class="block">Returns the name handed out for a tag.</div>
@@ -3872,6 +3952,18 @@ its entries.</div>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#hashCode()" class="member-name-link">hashCode()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns the hash code of the <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#asMap()">map</a> of this range map.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#hashCode()" class="member-name-link">hashCode()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns the hash code of the <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#ranges()">ranges</a> of this range set.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashGraph.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class be.imgn.gaia.core.graph.<a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashGraph.html" title="class in be.imgn.gaia.core.graph">HashGraph</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashNetwork.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class be.imgn.gaia.core.graph.<a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashNetwork.html" title="class in be.imgn.gaia.core.graph">HashNetwork</a></dt>
@@ -4425,6 +4517,12 @@ annotation type is <code>@Inherited</code>, the nearest superclass that declares
 <dd>
 <div class="block">Returns the values that this range and another one have in common.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#intersects(be.imgn.gaia.core.collect.Range)" class="member-name-link">intersects(Range)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns whether a range has values in this range set.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#intersects(be.imgn.gaia.core.collect.Range)" class="member-name-link">intersects(Range)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/IntFraction.html" class="type-name-link" title="class in be.imgn.gaia.core.math">IntFraction</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/math/package-summary.html">be.imgn.gaia.core.math</a></dt>
 <dd>
 <div class="block">An exact fraction of two <code>int</code> values, always in lowest terms and with a positive denominator.</div>
@@ -4592,6 +4690,18 @@ that javac warns about it.</div>
 <dd>
 <div class="block">Returns whether this range contains no value, as <code>[3, 3)</code> does.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#isEmpty()" class="member-name-link">isEmpty()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns whether this range map maps no value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#isEmpty()" class="member-name-link">isEmpty()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns whether this range set contains no value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#isEmpty()" class="member-name-link">isEmpty()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#isEmpty()" class="member-name-link">isEmpty()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html#isEmpty()" class="member-name-link">isEmpty()</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/Bytes.html" title="class in be.imgn.gaia.core.io">Bytes</a></dt>
 <dd>
 <div class="block">Tells whether there are no bytes.</div>
@@ -5294,6 +5404,11 @@ read as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/
 <div class="block">Reads the values of a buffer that the template matches entirely, as <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.lang.CharSequence,java.util.function.Function)"><code>Scanner.map(CharSequence, Function)</code></a> does:
 the buffer is read as a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link"><code>CharSequence</code></a>, without being consumed.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.Bound.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.Bound.html" title="interface in be.imgn.gaia.core.collect">Range.Bound</a></dt>
+<dd>
+<div class="block">Returns a bound of the same kind as this one, whose endpoint is the result of a function applied to the
+endpoint of this bound.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in class be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html" title="class in be.imgn.gaia.core.random">Chances</a></dt>
 <dd>
 <div class="block">Returns the chances of what a function returns for the outcomes.</div>
@@ -5548,6 +5663,14 @@ are fewer.</div>
 <dd>
 <div class="block">Creates file systems in memory.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#merge(be.imgn.gaia.core.collect.Range,V,java.util.function.BiFunction)" class="member-name-link">merge(Range, V, BiFunction)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Maps the values of a range to a value, combined with what they were mapped to: the parts of the range that were
+mapped to a value are mapped to the result of a function applied to that value and the given one, and the other
+parts to the given value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#merge(be.imgn.gaia.core.collect.Range,V,java.util.function.BiFunction)" class="member-name-link">merge(Range, V, BiFunction)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Step.html#metaAnnotations()" class="member-name-link">metaAnnotations()</a> - Method in interface be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Step.html" title="interface in be.imgn.gaia.processing">Step</a></dt>
 <dd>
 <div class="block">Returns the meta-annotations this step processes: the step also gets the elements annotated with any annotation
@@ -7122,6 +7245,12 @@ implementations of a service before its file is written.</div>
 <dd>
 <div class="block">Sets the value of a key.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#put(be.imgn.gaia.core.collect.Range,V)" class="member-name-link">put(Range, V)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Maps the values of a range to a value, in place of what they were mapped to.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#put(be.imgn.gaia.core.collect.Range,V)" class="member-name-link">put(Range, V)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashListMultimap.html#put(K,V)" class="member-name-link">put(K, V)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashListMultimap.html" title="class in be.imgn.gaia.core.collect">HashListMultimap</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashSetMultimap.html#put(K,V)" class="member-name-link">put(K, V)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashSetMultimap.html" title="class in be.imgn.gaia.core.collect">HashSetMultimap</a></dt>
@@ -7245,6 +7374,28 @@ of entries selected by weight, each of which is an element in some quantity, ano
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/RangeAssert.html" class="type-name-link" title="class in be.imgn.gaia.core.testing">RangeAssert&lt;C&gt;</a> - Class in <a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/package-summary.html">be.imgn.gaia.core.testing</a></dt>
 <dd>
 <div class="block">AssertJ assertions on a <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html" title="class in be.imgn.gaia.core.collect"><code>Range</code></a>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#rangeContaining(C)" class="member-name-link">rangeContaining(C)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns the range of this range set that contains a value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#rangeContaining(C)" class="member-name-link">rangeContaining(C)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" class="type-name-link" title="interface in be.imgn.gaia.core.collect">RangeMap&lt;C,<wbr>V&gt;</a> - Interface in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
+<dd>
+<div class="block">A map from ranges of comparable values to values: each value of a range is mapped to the value of that range.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#ranges()" class="member-name-link">ranges()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns the ranges of this range set, from the lowest to the highest: they are not empty, and no two of them
+overlap or are adjacent.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#ranges()" class="member-name-link">ranges()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" class="type-name-link" title="interface in be.imgn.gaia.core.collect">RangeSet&lt;C&gt;</a> - Interface in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
+<dd>
+<div class="block">A set of comparable values, kept as ranges: the values it contains are those of the ranges added to it, without those
+of the ranges removed from it.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/AnnotationReader.html#raw(java.lang.String)" class="member-name-link">raw(String)</a> - Method in class be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/AnnotationReader.html" title="class in be.imgn.gaia.processing">AnnotationReader</a></dt>
 <dd>
@@ -7516,6 +7667,18 @@ extends, through the code <code>gaia-processor</code> generated for each of thes
 <dd>
 <div class="block">Removes the entry of a key.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#remove(be.imgn.gaia.core.collect.Range)" class="member-name-link">remove(Range)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Removes the mappings of the values of a range.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#remove(be.imgn.gaia.core.collect.Range)" class="member-name-link">remove(Range)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Removes the values of a range from this range set.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#remove(be.imgn.gaia.core.collect.Range)" class="member-name-link">remove(Range)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#remove(be.imgn.gaia.core.collect.Range)" class="member-name-link">remove(Range)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html#remove(java.lang.Object)" class="member-name-link">remove(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#remove(java.lang.Object)" class="member-name-link">remove(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
@@ -7540,6 +7703,12 @@ extends, through the code <code>gaia-processor</code> generated for each of thes
 <dd>
 <div class="block">Removes an entry.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#removeAll(be.imgn.gaia.core.collect.RangeSet)" class="member-name-link">removeAll(RangeSet)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Removes the values of another range set from this one.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#removeAll(be.imgn.gaia.core.collect.RangeSet)" class="member-name-link">removeAll(RangeSet)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashListMultimap.html#removeAll(java.lang.Object)" class="member-name-link">removeAll(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashListMultimap.html" title="class in be.imgn.gaia.core.collect">HashListMultimap</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashSetMultimap.html#removeAll(java.lang.Object)" class="member-name-link">removeAll(Object)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashSetMultimap.html" title="class in be.imgn.gaia.core.collect">HashSetMultimap</a></dt>
@@ -8292,6 +8461,18 @@ Dijkstra's algorithm.</div>
 <div class="block">The names a generated source file uses, and the imports they need: a <a href="be.imgn.gaia.processing/be/imgn/gaia/processing/GeneratedSources.html#write(be.imgn.gaia.processing.source.JavaFile,javax.lang.model.element.Element...)"><code>GeneratedSources.write(JavaFile, Element...)</code></a> body gets one to
 name the types it refers to.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html#span()" class="member-name-link">span()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeMap.html" title="interface in be.imgn.gaia.core.collect">RangeMap</a></dt>
+<dd>
+<div class="block">Returns the smallest range that encloses all the ranges of this range map.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html#span()" class="member-name-link">span()</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/RangeSet.html" title="interface in be.imgn.gaia.core.collect">RangeSet</a></dt>
+<dd>
+<div class="block">Returns the smallest range that encloses all the ranges of this range set.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#span()" class="member-name-link">span()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#span()" class="member-name-link">span()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html#span(be.imgn.gaia.core.collect.Range)" class="member-name-link">span(Range)</a> - Method in record class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html" title="class in be.imgn.gaia.core.collect">Range</a></dt>
 <dd>
 <div class="block">Returns the smallest range that encloses this range and another one, with the values between them if they are not
@@ -9105,6 +9286,15 @@ abbreviation: <code>ns</code>, <code>μs</code>, <code>ms</code>, <code>s</code>
 <dd>
 <div class="block">Returns this range in interval notation, such as <code>[0, 10)</code> or <code>(-∞, 5]</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
+<dd>
+<div class="block">Returns the ranges of this range map with their values, from the lowest range to the highest, such as <code>{[1,
+3)=foo, [5, +∞)=bar}</code>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" title="class in be.imgn.gaia.core.collect">TreeRangeSet</a></dt>
+<dd>
+<div class="block">Returns the ranges of this range set, from the lowest to the highest, such as <code>[[1, 3), [5, +∞)]</code>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashGraph.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.core.graph.<a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/HashGraph.html" title="class in be.imgn.gaia.core.graph">HashGraph</a></dt>
 <dd>
 <div class="block">Returns the nodes and edges of this graph, as <code>{nodes=[a, b], edges=[&lt;a -&gt; b&gt;]}</code>.</div>
@@ -9419,6 +9609,14 @@ comes before its successors.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" class="type-name-link" title="class in be.imgn.gaia.core.collect">TreeMultiset&lt;E&gt;</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
 <dd>
 <div class="block">A modifiable sorted multiset backed by a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link"><code>TreeMap</code></a>, the multiset counterpart of <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeSet.html" title="class or interface in java.util" class="external-link"><code>TreeSet</code></a>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" class="type-name-link" title="class in be.imgn.gaia.core.collect">TreeRangeMap&lt;C,<wbr>V&gt;</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
+<dd>
+<div class="block">A modifiable range map backed by a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link"><code>TreeMap</code></a>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeSet.html" class="type-name-link" title="class in be.imgn.gaia.core.collect">TreeRangeSet&lt;C&gt;</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
+<dd>
+<div class="block">A modifiable range set backed by a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link"><code>TreeMap</code></a>.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#trimAndCollapseFrom(java.lang.CharSequence,int)" class="member-name-link">trimAndCollapseFrom(CharSequence, int)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
