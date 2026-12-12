@@ -76,3 +76,37 @@ for them is a design of its own, such as Google's Tink, not a list of names. It 
 in what it outputs, so it owns a format for ciphertexts and keys, and gaia doesn't own formats.
 
 Instead, use the JDK directly, or a library built for it, such as Tink.
+
+## Transforming the values of a map
+
+`Maps.transformValues(map, function)`: a map with the same keys, whose values are the results of a function.
+
+A stream does it in one statement with what exists, and keeps the iteration order of the map:
+
+```java
+Map<K, W> transformed = map.entrySet().stream()
+        .collect(Maps.toMap(Map.Entry::getKey, entry -> function.apply(entry.getValue())));
+```
+
+It would have to copy the map, as the statement above does: a live view that calls the function again on every read
+is rarely what the caller wants. It was asked for twice, both times for puzzle solutions, where it would have saved a
+three-line helper.
+
+To reopen it: a use in a project that isn't a puzzle, where the statement above is not enough.
+
+## 2D positions and directions
+
+A type for a position in a grid, or an enum of the four directions with their steps and opposites, and `CharGrid`
+methods that take them, such as `CharGrid.neighbor(row, column, direction)`.
+
+A direction doesn't stay alone: turning left and right, diagonals and moving a position by a direction follow, and
+that is a 2D geometry package. It has to choose which way rows grow, what a turn to the left is, and whether
+coordinates are `int`, `long` or `double`, and every caller then lives with those choices. The only uses so far are
+puzzle solutions, which is not enough to make them. `CharGrid` is text in rows and columns, and takes a row and a
+column as two `int`.
+
+Instead, declare the steps where they are needed. The cells that `CharGrid.adjacent` and `surrounding` return carry
+their row and column, so the side a cell is on is the difference with the row and column that were asked for.
+
+To reopen it: grid positions needed by a project that isn't a puzzle. The question is then the position type as a
+whole, not a direction enum on its own.
