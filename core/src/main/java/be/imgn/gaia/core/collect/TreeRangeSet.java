@@ -198,13 +198,13 @@ public final class TreeRangeSet<C extends Comparable<? super C>> implements Rang
     }
 
     /** Returns whether two ranges, neither of them empty, have values in common. */
-    private static <C extends Comparable<? super C>> boolean overlap(Range<C> first, Range<C> second) {
+    static <C extends Comparable<? super C>> boolean overlap(Range<C> first, Range<C> second) {
         return Range.compare(first.lower(), true, second.upper(), false) < 0
                 && Range.compare(second.lower(), true, first.upper(), false) < 0;
     }
 
     /** Returns the bound that ends a range where a range with the given bound starts, or the other way round. */
-    private static <C> Bound<C> opposite(Bound<C> bound) {
+    static <C> Bound<C> opposite(Bound<C> bound) {
         return switch (bound) {
             case Bound.Closed<C>(var endpoint) -> new Bound.Open<>(endpoint);
             case Bound.Open<C>(var endpoint) -> new Bound.Closed<>(endpoint);

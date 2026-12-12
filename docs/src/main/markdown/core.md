@@ -110,6 +110,22 @@ free.complement().ranges(); // [(-∞, 9), [13, 14), [17, +∞)]
 are closed below and open above throughout: `[1, 4)` and `[4, 7)` become `[1, 7)`, where `[1, 3]` and `[4, 6]` stay
 two ranges.
 
+A [`RangeMap`](api:be.imgn.gaia.core.collect.RangeMap) maps ranges that don't overlap to values, and
+[`TreeRangeMap`](api:be.imgn.gaia.core.collect.TreeRangeMap)`.create()` makes one. `put` replaces what a range
+overlaps, `merge` combines the new value with the values it overlaps, and `remove` shortens or splits ranges:
+
+```java
+RangeMap<Integer, Integer> load = TreeRangeMap.create();
+load.merge(Range.closedOpen(9, 12), 2, Integer::sum);
+load.merge(Range.closedOpen(11, 14), 3, Integer::sum);
+load.asMap();   // {[9, 11)=2, [11, 12)=5, [12, 14)=3}
+load.get(11);   // Optional[5]
+load.entry(13); // Optional[[12, 14)=3]
+```
+
+Adjacent ranges with equal values become one range. `asMap()` is an unmodifiable view of the ranges and their values,
+in order, and `span()` goes from the lowest to the highest bound.
+
 [`MoreCollectors`](api:be.imgn.gaia.core.collect.MoreCollectors) has `onlyElement()`, which collects the only element
 of a stream, and `toOptional()`, which collects zero or one element.
 
