@@ -267,7 +267,7 @@ public record Range<C extends Comparable<? super C>>(Bound<C> lower, Bound<C> up
      */
 
     /** Compares two bounds as cuts, each being a lower bound if its flag is {@code true}. */
-    private static <C extends Comparable<? super C>> int compare(
+    static <C extends Comparable<? super C>> int compare(
             Bound<C> first, boolean firstIsLower, Bound<C> second, boolean secondIsLower) {
         var firstInfinity = infinity(first, firstIsLower);
         var secondInfinity = infinity(second, secondIsLower);

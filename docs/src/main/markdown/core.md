@@ -91,6 +91,25 @@ new Range<Integer>(digits.lower().map(n -> n + 10), digits.upper().map(n -> n + 
 new Range<Integer>(digits.upper().map(n -> -n), digits.lower().map(n -> -n));           // (-10, 0]
 ```
 
+A [`RangeSet`](api:be.imgn.gaia.core.collect.RangeSet) is a set of values kept as ranges, and
+[`TreeRangeSet`](api:be.imgn.gaia.core.collect.TreeRangeSet)`.create()` makes one. `add` joins a range with those it
+overlaps or is adjacent to, and `remove` shortens or splits the ranges it overlaps:
+
+```java
+RangeSet<Integer> free = TreeRangeSet.create();
+free.add(Range.closedOpen(9, 12));
+free.add(Range.closedOpen(12, 17));
+free.remove(Range.closedOpen(13, 14));
+free.ranges();              // [[9, 13), [14, 17)]
+free.rangeContaining(10);   // Optional[[9, 13)]
+free.complement().ranges(); // [(-∞, 9), [13, 14), [17, +∞)]
+```
+
+`contains`, `encloses` and `intersects` query it, `span()` goes from its lowest to its highest bound, and `addAll` and
+`removeAll` take another range set. Ranges with values between them stay apart, so with whole numbers use ranges that
+are closed below and open above throughout: `[1, 4)` and `[4, 7)` become `[1, 7)`, where `[1, 3]` and `[4, 6]` stay
+two ranges.
+
 [`MoreCollectors`](api:be.imgn.gaia.core.collect.MoreCollectors) has `onlyElement()`, which collects the only element
 of a stream, and `toOptional()`, which collects zero or one element.
 
