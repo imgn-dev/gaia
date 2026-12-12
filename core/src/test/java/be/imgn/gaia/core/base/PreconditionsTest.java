@@ -8,7 +8,10 @@ import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.Isolated;
 
+// A test changes the default locale, which the tests of other classes read.
+@Isolated
 class PreconditionsTest {
 
     @Test

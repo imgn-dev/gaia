@@ -5,7 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.util.Locale;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.Isolated;
 
+// A test changes the default locale, which the tests of other classes read.
+@Isolated
 class ThrowablesTest {
 
     // Not a String, and not formatted: its % stays as it is.
