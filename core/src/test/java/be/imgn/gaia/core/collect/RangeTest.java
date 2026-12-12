@@ -68,6 +68,41 @@ class RangeTest {
     }
 
     @Test
+    void mapsTheEndpointOfABoundAndKeepsItsKind() {
+        assertThat(new Bound.Closed<>(2).map(value -> value * 10L)).isEqualTo(new Bound.Closed<>(20L));
+        assertThat(new Bound.Open<>(2).map(String::valueOf)).isEqualTo(new Bound.Open<>("2"));
+        assertThat(new Bound.Unbounded<Integer>().map(value -> {
+                    throw new AssertionError("called for " + value);
+                }))
+                .isEqualTo(new Bound.Unbounded<>());
+    }
+
+    @Test
+    void mapsARangeBoundByBound() {
+        var range = Range.closedOpen(2, 5);
+
+        assertThat(new Range<Integer>(
+                        range.lower().map(value -> value + 10), range.upper().map(value -> value + 10)))
+                .isEqualTo(Range.closedOpen(12, 15));
+        assertThat(new Range<Integer>(
+                        range.upper().map(value -> -value), range.lower().map(value -> -value)))
+                .isEqualTo(Range.openClosed(-5, -2));
+        assertThat(new Range<Integer>(
+                        Range.atLeast(2).upper().map(value -> -value),
+                        range.lower().map(value -> -value)))
+                .isEqualTo(Range.atMost(-2));
+    }
+
+    // Passing null is the point.
+    @Test
+    @SuppressWarnings("NullAway")
+    void rejectsANullMapperAndANullMappedEndpoint() {
+        assertThatNullPointerException().isThrownBy(() -> new Bound.Unbounded<Integer>().map(null));
+        assertThatNullPointerException().isThrownBy(() -> new Bound.Closed<>(2).map(value -> null));
+        assertThatNullPointerException().isThrownBy(() -> new Bound.Open<>(2).map(value -> null));
+    }
+
+    @Test
     void rejectsALowerBoundAboveTheUpperBound() {
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> Range.closed(5, 2))

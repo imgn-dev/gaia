@@ -83,7 +83,13 @@ digits.span(Range.closed(20, 30));        // [0, 30]
 ```
 
 Its `lower()` and `upper()` bounds are a sealed [`Range.Bound`](api:be.imgn.gaia.core.collect.Range.Bound): `Closed`,
-`Open` or `Unbounded`, which a `switch` can match.
+`Open` or `Unbounded`, which a `switch` can match. `Bound.map` applies a function to the endpoint and keeps the kind of
+bound, to convert or move a range:
+
+```java
+new Range<Integer>(digits.lower().map(n -> n + 10), digits.upper().map(n -> n + 10));   // [10, 20)
+new Range<Integer>(digits.upper().map(n -> -n), digits.lower().map(n -> -n));           // (-10, 0]
+```
 
 [`MoreCollectors`](api:be.imgn.gaia.core.collect.MoreCollectors) has `onlyElement()`, which collects the only element
 of a stream, and `toOptional()`, which collects zero or one element.

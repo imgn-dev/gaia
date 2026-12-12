@@ -4,6 +4,7 @@ import static java.util.Objects.requireNonNull;
 
 import java.io.Serializable;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * An interval of comparable values: all the values between a lower and an upper bound. Each bound is either
@@ -315,6 +316,37 @@ public record Range<C extends Comparable<? super C>>(Bound<C> lower, Bound<C> up
      * @since 0.1.2
      */
     public sealed interface Bound<C> extends Serializable {
+
+        /**
+         * Returns a bound of the same kind as this one, whose endpoint is the result of a function applied to the
+         * endpoint of this bound. An unbounded bound stays unbounded, and the function is not called.
+         *
+         * <p>It converts or moves a range, bound by bound. A function that keeps the order of the values maps the lower
+         * bound to the lower bound; one that reverses it, such as a negation, maps the lower bound to the upper bound:
+         *
+         * <pre>{@code
+         * Range<Integer> range = Range.closedOpen(2, 5);                                      // [2, 5)
+         * new Range<Integer>(range.lower().map(n -> n + 10), range.upper().map(n -> n + 10)); // [12, 15)
+         * new Range<Integer>(range.upper().map(n -> -n), range.lower().map(n -> -n));         // (-5, -2]
+         * }</pre>
+         *
+         * <p>The range is given its type, as in {@code new Range<Integer>(...)}: the compiler cannot infer it from
+         * mapped bounds with {@code new Range<>(...)}.
+         *
+         * @param <D> the type of the mapped endpoint
+         * @param mapper the function to apply to the endpoint
+         * @return a closed bound if this bound is closed, an open bound if it is open, or an unbounded one
+         * @throws NullPointerException if {@code mapper} is {@code null} or returns {@code null}
+         * @since 0.3.0
+         */
+        default <D> Bound<D> map(Function<? super C, ? extends D> mapper) {
+            requireNonNull(mapper, "mapper");
+            return switch (this) {
+                case Closed<C>(var endpoint) -> new Closed<>(mapper.apply(endpoint));
+                case Open<C>(var endpoint) -> new Open<>(mapper.apply(endpoint));
+                case Unbounded<C>() -> new Unbounded<>();
+            };
+        }
 
         /**
          * A bound that includes its endpoint.
