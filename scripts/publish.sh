@@ -2,18 +2,19 @@
 #
 # Walks through publishing be.imgn.gaia to Maven Central.
 #
-# One reactor build publishes ten artifacts as ONE deployment:
+# One reactor build publishes eleven artifacts as ONE deployment:
 #
 #   be.imgn.gaia:gaia-parent               the parent POM the libraries inherit
 #   be.imgn.gaia:gaia-bom                  the bill of materials
 #   be.imgn.gaia:gaia-core                 and gaia-core-testing
 #   be.imgn.gaia:gaia-fast                 fast collections of primitives
+#   be.imgn.gaia:gaia-i18n                 messages in several languages
 #   be.imgn.gaia:gaia-maven-plugin         the Maven plugin
 #   be.imgn.gaia:gaia-memfs                the in-memory file system
 #   be.imgn.gaia:gaia-processing           and gaia-processing-testing
-#   be.imgn.gaia:gaia-processor            the annotation processor of gaia-core
+#   be.imgn.gaia:gaia-processor            the annotation processors of gaia-core and gaia-i18n
 #
-# The two *-tests modules, the benchmarks and the docs module, the guide, are
+# The three *-tests modules, the benchmarks and the docs module, the guide, are
 # built, but neither installed nor deployed.
 #
 # Safe to re-run: every step detects what is already done and skips it. Nothing
@@ -122,13 +123,13 @@ version_is_after() {
 
 # What the deployment in the Central portal must hold. Shared with release.sh.
 portal_contents() {
-    info "Expect ONE deployment, be.imgn.gaia:$RELEASE_VERSION, holding ten components:"
+    info "Expect ONE deployment, be.imgn.gaia:$RELEASE_VERSION, holding eleven components:"
     info '  gaia-parent, gaia-bom               pom only'
     info '  gaia-core, gaia-core-testing, gaia-fast,'
-    info '  gaia-maven-plugin, gaia-memfs,'
+    info '  gaia-i18n, gaia-maven-plugin, gaia-memfs,'
     info '  gaia-processing, gaia-processing-testing,'
     info '  gaia-processor                      jar, sources, javadoc'
-    info 'No gaia-core-tests, gaia-processing-tests, gaia-benchmarks or gaia-docs: they are never deployed.'
+    info 'No gaia-core-tests, gaia-i18n-tests, gaia-processing-tests, gaia-benchmarks or gaia-docs: they are never deployed.'
 }
 
 # --- steps --------------------------------------------------------------------
@@ -332,7 +333,7 @@ run_release() {
     info "Next version    : $NEXT_VERSION-SNAPSHOT"
     info "Artifacts       : be.imgn.gaia:gaia-parent, gaia-bom, gaia-core,"
     info "                  gaia-core-testing, gaia-fast,"
-    info "                  gaia-maven-plugin, gaia-memfs,"
+    info "                  gaia-i18n, gaia-maven-plugin, gaia-memfs,"
     info "                  gaia-processing, gaia-processing-testing,"
     info "                  gaia-processor"
     info 'This publishes signed artifacts to Central, tags the commit and pushes.'

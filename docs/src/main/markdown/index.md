@@ -1,7 +1,7 @@
 # Gaia
 
 Gaia is a family of Java libraries: utilities the JDK doesn't provide, including a cross-platform API, an in-memory
-file system, and helpers for writing annotation processors. `gaia-core` and `gaia-processing` each have a matching
+file system, messages in several languages, and helpers for writing annotation processors. `gaia-core` and `gaia-processing` each have a matching
 testing library, for testing the code that uses them.
 
 The libraries require Java 25 or later, and are released together under one version. Every class is documented in
@@ -13,9 +13,10 @@ the [API documentation](https://imgn.dev/gaia/api/latest/).
 |---------------------------|-----------------------------------|--------------------------------------------------------|
 | `gaia-core`               | `be.imgn.gaia.core`               | [Extensions to the JDK](core.md), including [the platform the JVM runs on](core.md#platform) and [an event bus](event-bus.md) |
 | `gaia-fast`               | `be.imgn.gaia.fast`               | [Fast collections of primitives](fast.md)              |
+| `gaia-i18n`               | `be.imgn.gaia.i18n`               | [Messages in several languages](i18n.md)               |
 | `gaia-memfs`              | `be.imgn.gaia.memfs`              | [An in-memory file system](memfs.md)                   |
 | `gaia-processing`         | `be.imgn.gaia.processing`         | [Helpers for writing annotation processors](processing.md) |
-| `gaia-processor`          | `be.imgn.gaia.processor`          | [The annotation processor of the event bus](event-bus.md) |
+| `gaia-processor`          | `be.imgn.gaia.processor`          | The annotation processors of [the event bus](event-bus.md) and of [the messages](i18n.md) |
 | `gaia-core-testing`       | `be.imgn.gaia.core.testing`       | [Test helpers for `gaia-core`](testing.md#gaia-core-testing) |
 | `gaia-processing-testing` | `be.imgn.gaia.processing.testing` | [Compiling through annotation processors in tests](testing.md#gaia-processing-testing) |
 

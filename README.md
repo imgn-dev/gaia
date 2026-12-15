@@ -1,7 +1,7 @@
 # gaia
 
-A family of Java libraries: utilities the JDK doesn't provide, a cross-platform API, and helpers for writing
-annotation processors. `gaia-core` and `gaia-processing` each have a matching testing library, for testing the code
+A family of Java libraries: utilities the JDK doesn't provide, a cross-platform API, messages in several languages,
+and helpers for writing annotation processors. `gaia-core` and `gaia-processing` each have a matching testing library, for testing the code
 that uses them.
 
 The libraries require Java 25 or later and are released together under one version.
@@ -14,7 +14,7 @@ The libraries require Java 25 or later and are released together under one versi
 
 ## Maven coordinates
 
-The artifacts have the group `be.imgn.gaia`: `gaia-core`, `gaia-core-testing`, `gaia-fast`, `gaia-memfs`,
+The artifacts have the group `be.imgn.gaia`: `gaia-core`, `gaia-core-testing`, `gaia-fast`, `gaia-i18n`, `gaia-memfs`,
 `gaia-processing`, `gaia-processing-testing`, `gaia-processor`, the `gaia-maven-plugin` and the `gaia-bom`.
 
 Import the BOM, then declare the libraries you use without versions:

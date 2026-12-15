@@ -14,9 +14,19 @@
   <artifactId>gaia-processor</artifactId>
 
   <name>Gaia Processor</name>
-  <description>The annotation processor that generates the code the event bus of gaia-core delivers events to @Subscribe methods with. Belongs on the annotation processor path, never on the runtime classpath.</description>
+  <description>The annotation processors that generate the code the event bus of gaia-core delivers events to @Subscribe methods with, and the implementations of the @Messages interfaces of gaia-i18n. Belongs on the annotation processor path, never on the runtime classpath.</description>
 
   <dependencies>
+    <dependency>
+      <groupId>be.imgn.gaia</groupId>
+      <artifactId>gaia-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>be.imgn.gaia</groupId>
+      <artifactId>gaia-i18n</artifactId>
+      <version>${project.version}</version>
+    </dependency>
     <dependency>
       <groupId>be.imgn.gaia</groupId>
       <artifactId>gaia-processing</artifactId>

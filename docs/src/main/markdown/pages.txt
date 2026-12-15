@@ -4,6 +4,7 @@ index.md
 core.md
 event-bus.md
 fast.md
+i18n.md
 memfs.md
 processing.md
 testing.md

@@ -42,14 +42,17 @@
     <module>core</module>
     <module>core-testing</module>
     <module>fast</module>
+    <module>i18n</module>
     <module>memfs</module>
     <module>processing</module>
     <module>processing-testing</module>
     <module>processor</module>
     <!-- Published, but not in the BOM: a build plugin is not a dependency. -->
     <module>maven-plugin</module>
-    <!-- Not published: tests that exercise X through X-testing. -->
+    <!-- Not published: tests that exercise X through X-testing, or through
+         gaia-processor. -->
     <module>core-tests</module>
+    <module>i18n-tests</module>
     <module>processing-tests</module>
     <!-- Not published: the JMH benchmarks, and the guide, which goes to GitHub Pages. -->
     <module>benchmarks</module>
