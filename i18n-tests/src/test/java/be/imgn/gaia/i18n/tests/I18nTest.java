@@ -136,6 +136,18 @@ class I18nTest {
     }
 
     @Test
+    void theFilesCanHaveANameOfTheirOwn() {
+        var i18n = I18n.create(Locale.ENGLISH);
+        var messages = i18n.get(SettingsMessages.class);
+
+        assertThat(messages.volume(7)).isEqualTo("Volume: 7");
+
+        i18n.setLocale(BELGIAN_FRENCH);
+
+        assertThat(messages.volume(7)).isEqualTo("Volume : 7");
+    }
+
+    @Test
     void argumentsOfSeveralKinds() {
         var messages = I18n.create(Locale.ENGLISH).get(ArgumentMessages.class);
 

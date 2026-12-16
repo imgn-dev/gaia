@@ -49,8 +49,7 @@ final class MessageSource {
                         + MessagesIndex.class.getName() + ", which gaia-maven-plugin adds to its descriptor"));
         this.parameters = index.messages();
         this.rootLanguage = Locale.forLanguageTag(index.rootLocale());
-        var name = type.getName();
-        this.baseName = name.substring(name.lastIndexOf('.') + 1);
+        this.baseName = index.baseName();
         var all = new ArrayList<MessageFileFormat>();
         all.add(MessageFileFormat.properties());
         all.addAll(find(MessageFileFormat.class, type));

@@ -86,6 +86,11 @@ class MessagesProcessorTest {
                     }
 
                     @Override
+                    public String baseName() {
+                        return "CartMessages";
+                    }
+
+                    @Override
                     public Map<String, List<String>> messages() {
                         return MESSAGES;
                     }
@@ -180,6 +185,52 @@ class MessagesProcessorTest {
                 .hadErrorContaining("CartMessages.lines has no message all")
                 .inFile("example/CartMessages.java")
                 .onLine(11);
+        assertThat(compilation).hadErrorCount(1);
+    }
+
+    @Test
+    void theFilesCanHaveANameOfTheirOwn() {
+        var source = TestCompiler.source("example.CartMessages", """
+                package example;
+
+                import be.imgn.gaia.i18n.Messages;
+
+                @Messages(baseName = "cart")
+                interface CartMessages {
+                    String title();
+                }
+                """);
+        var found = TestCompiler.javac()
+                .withProcessors(processor())
+                .withOptions("-Xlint:all,-processing", "-Werror")
+                .withResource(StandardLocation.CLASS_OUTPUT, "example/cart.properties", "title=Cart")
+                .compile(source);
+        // With the file the name of the interface gives, and not the one the annotation names.
+        var missing = compile("title=Cart", source);
+
+        assertThat(found).succeeded().hadNoWarnings();
+        assertThat(found).generatedSourceFile("example.$CartMessages$$Messages").contains("return \"cart\";");
+        assertError(missing, "Cannot find the root file of the messages, cart.properties or cart.lines,", 6);
+    }
+
+    @Test
+    void theNameOfTheFilesHasNoPath() {
+        var compilation = compile("title=Cart", TestCompiler.source("example.CartMessages", """
+                package example;
+
+                import be.imgn.gaia.i18n.Messages;
+
+                @Messages(baseName = "i18n/cart")
+                interface CartMessages {
+                    String title();
+                }
+                """));
+
+        assertError(
+                compilation,
+                "Not the name of a file in the package of the interface, without a path, a locale or an extension:"
+                        + " \"i18n/cart\"",
+                5);
         assertThat(compilation).hadErrorCount(1);
     }
 

@@ -34,6 +34,13 @@ public interface MessagesIndex {
     String rootLocale();
 
     /**
+     * Returns the name of the files of the interface, without a locale or an extension.
+     *
+     * @return the name of the root file, without its extension, such as {@code CartMessages}
+     */
+    String baseName();
+
+    /**
      * Returns the messages of the interface.
      *
      * @return for the key of each message, the names of its arguments in the order of the parameters of its method

@@ -104,9 +104,10 @@ final class MessagesStep implements Step {
                     + " generated");
         }
         var rootLocale = rootLocale(type);
+        var baseName = baseName(type);
         var methods = methods(type);
         if (context.diagnostics().errorCount() == errors) {
-            checkRootFile(type, packageName, methods, rootLocale.orElseThrow());
+            checkRootFile(type, packageName, baseName, methods, rootLocale.orElseThrow());
         }
         if (context.diagnostics().errorCount() == errors) {
             write(type, packageName, methods);
@@ -170,10 +171,33 @@ final class MessagesStep implements Step {
         return type.equals(method.getEnclosingElement()) ? method : type;
     }
 
+    /**
+     * Returns the name of the files of an interface, without a locale or an extension: the one its annotation gives,
+     * after reporting it if it cannot be a file name, or else the name of the class file of the interface.
+     */
+    private String baseName(TypeElement type) {
+        var baseName = context.annotation(type, MESSAGES).orElseThrow().string("baseName");
+        if (baseName.isEmpty()) {
+            var binaryName = context.elements().getBinaryName(type).toString();
+            return binaryName.substring(binaryName.lastIndexOf('.') + 1);
+        }
+        if (baseName.isBlank() || baseName.contains("/") || baseName.contains("\\")) {
+            context.diagnostics()
+                    .on(type)
+                    .annotation(MESSAGES)
+                    .attribute("baseName")
+                    .error("Not the name of a file in the package of the interface, without a path, a locale or an"
+                            + " extension: \"" + baseName + "\"");
+        }
+        return baseName;
+    }
+
     private void checkRootFile(
-            TypeElement type, String packageName, Map<String, ExecutableElement> methods, String rootLocale) {
-        var binaryName = context.elements().getBinaryName(type).toString();
-        var baseName = binaryName.substring(packageName.isEmpty() ? 0 : packageName.length() + 1);
+            TypeElement type,
+            String packageName,
+            String baseName,
+            Map<String, ExecutableElement> methods,
+            String rootLocale) {
         var report = context.diagnostics().on(type);
         for (var format : formats) {
             var fileName = baseName + "." + format.extension();
@@ -278,6 +302,16 @@ final class MessagesStep implements Step {
                 .build();
     }
 
+    /** Returns a method of the index that returns a text. */
+    private static Method constant(String name, String value) {
+        return Method.newBuilder(name)
+                .addAnnotation(Override.class)
+                .addModifiers(Modifier.PUBLIC)
+                .returns(STRING)
+                .addStatement("return $S", value)
+                .build();
+    }
+
     private Type index(ClassName name, TypeElement type, Map<String, ExecutableElement> methods) {
         return Type.newClassBuilder(name)
                 // Deprecating an interface of messages or its methods is its author's choice: the generated code
@@ -298,12 +332,8 @@ final class MessagesStep implements Step {
                         .returns(ParameterizedTypeName.of(ClassName.of(Class.class), WildcardTypeName.unbounded()))
                         .addStatement("return $T.class", type)
                         .build())
-                .addMethod(Method.newBuilder("rootLocale")
-                        .addAnnotation(Override.class)
-                        .addModifiers(Modifier.PUBLIC)
-                        .returns(STRING)
-                        .addStatement("return $S", rootLocale(type).orElseThrow())
-                        .build())
+                .addMethod(constant("rootLocale", rootLocale(type).orElseThrow()))
+                .addMethod(constant("baseName", baseName(type)))
                 .addMethod(Method.newBuilder("messages")
                         .addAnnotation(Override.class)
                         .addModifiers(Modifier.PUBLIC)

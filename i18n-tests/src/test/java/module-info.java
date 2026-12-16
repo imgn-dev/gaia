@@ -6,6 +6,7 @@ import be.imgn.gaia.i18n.tests.$CartMessages$$Messages;
 import be.imgn.gaia.i18n.tests.$MenuMessages$$Messages;
 import be.imgn.gaia.i18n.tests.$NotesMessages$$Messages;
 import be.imgn.gaia.i18n.tests.$Screens$Login$$Messages;
+import be.imgn.gaia.i18n.tests.$SettingsMessages$$Messages;
 import be.imgn.gaia.i18n.tests.LinesFormat;
 import javax.annotation.processing.Processor;
 
@@ -40,5 +41,6 @@ open module be.imgn.gaia.i18n.tests {
             $CartMessages$$Messages,
             $MenuMessages$$Messages,
             $NotesMessages$$Messages,
-            $Screens$Login$$Messages;
+            $Screens$Login$$Messages,
+            $SettingsMessages$$Messages;
 }

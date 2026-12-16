@@ -24,7 +24,7 @@ import java.lang.annotation.Target;
  * <p>The patterns are in files in the package of the interface, named after it as resource bundles are: for
  * {@code com.example.CartMessages}, the root file {@code com/example/CartMessages.properties}, then
  * {@code CartMessages_fr.properties}, {@code CartMessages_fr_BE.properties} and so on. A nested interface has the name
- * of its class file, such as {@code Outer$Inner.properties}.
+ * of its class file, such as {@code Outer$Inner.properties}. {@link #baseName()} gives the files another name.
  *
  * <p>The root file is required, and the processor checks it when it compiles the interface: every method must have its
  * message there, every message its method, and every pattern must use the parameters of its method, all of them and by
@@ -46,4 +46,13 @@ public @interface Messages {
      * @return the language tag of the root file
      */
     String rootLocale() default "en";
+
+    /**
+     * The name of the files, without a locale or an extension, in place of the name of the interface: with
+     * {@code cart}, the root file is {@code cart.properties} and the French one {@code cart_fr.properties}. The files
+     * stay in the package of the interface: the name has no path.
+     *
+     * @return the name of the root file without its extension, or an empty text for the name of the interface
+     */
+    String baseName() default "";
 }
