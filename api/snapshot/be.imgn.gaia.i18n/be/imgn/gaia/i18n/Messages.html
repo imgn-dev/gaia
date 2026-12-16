@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#annotation-interface-element-detail" tabindex="0">Element Details</a>
 <ol class="toc-list">
 <li><a href="#rootLocale()" tabindex="0">rootLocale</a></li>
+<li><a href="#baseName()" tabindex="0">baseName</a></li>
 </ol>
 </li>
 </ol>
@@ -91,7 +92,7 @@ left alone.
 <p>The patterns are in files in the package of the interface, named after it as resource bundles are: for
 <code>com.example.CartMessages</code>, the root file <code>com/example/CartMessages.properties</code>, then
 <code>CartMessages_fr.properties</code>, <code>CartMessages_fr_BE.properties</code> and so on. A nested interface has the name
-of its class file, such as <code>Outer$Inner.properties</code>.
+of its class file, such as <code>Outer$Inner.properties</code>. <a href="#baseName()"><code>baseName()</code></a> gives the files another name.
 
 <p>The root file is required, and the processor checks it when it compiles the interface: every method must have its
 message there, every message its method, and every pattern must use the parameters of its method, all of them and by
@@ -121,8 +122,14 @@ one.</div>
 <div class="table-header col-second">Optional Element</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#rootLocale()" class="member-name-link">rootLocale</a></code></div>
+<div class="col-second even-row-color"><code><a href="#baseName()" class="member-name-link">baseName</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The name of the files, without a locale or an extension, in place of the name of the interface: with
+<code>cart</code>, the root file is <code>cart.properties</code> and the French one <code>cart_fr.properties</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#rootLocale()" class="member-name-link">rootLocale</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The language the root file is written in, as a language tag such as <code>en</code> or <code>fr-BE</code>.</div>
 </div>
 </div>
@@ -151,6 +158,25 @@ of its messages are those of that language, whatever the locale they are asked i
 <dl class="notes">
 <dt>Default:</dt>
 <dd><code>"en"</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="baseName()">
+<h3>baseName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">baseName</span></div>
+<div class="block">The name of the files, without a locale or an extension, in place of the name of the interface: with
+<code>cart</code>, the root file is <code>cart.properties</code> and the French one <code>cart_fr.properties</code>. The files
+stay in the package of the interface: the name has no path.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the name of the root file without its extension, or an empty text for the name of the interface</dd>
+</dl>
+<dl class="notes">
+<dt>Default:</dt>
+<dd><code>""</code></dd>
 </dl>
 </div>
 </section>
