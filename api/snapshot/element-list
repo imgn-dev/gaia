@@ -15,6 +15,9 @@ module:be.imgn.gaia.core.testing
 be.imgn.gaia.core.testing
 module:be.imgn.gaia.fast
 be.imgn.gaia.fast.collect
+module:be.imgn.gaia.i18n
+be.imgn.gaia.i18n
+be.imgn.gaia.i18n.spi
 module:be.imgn.gaia.memfs
 be.imgn.gaia.memfs
 module:be.imgn.gaia.processing

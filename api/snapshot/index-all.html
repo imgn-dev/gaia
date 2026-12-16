@@ -332,6 +332,10 @@ with faces numbered from one is rolled.</div>
 <dd>
 <div class="block">Adds Javadoc text.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#addLocaleChangeListener(be.imgn.gaia.i18n.LocaleChangeListener)" class="member-name-link">addLocaleChangeListener(LocaleChangeListener)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n">I18n</a></dt>
+<dd>
+<div class="block">Adds a listener of the changes of the locale.</div>
+</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Annotation.Builder.html#addMember(java.lang.String,be.imgn.gaia.processing.source.CodeBlock)" class="member-name-link">addMember(String, CodeBlock)</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Annotation.Builder.html" title="class in be.imgn.gaia.processing.source">Annotation.Builder</a></dt>
 <dd>
 <div class="block">Adds a value to a member.</div>
@@ -817,6 +821,8 @@ meta-annotated with <code>@Component</code>.</div>
 <dd>
 <div class="block">Returns a matcher of the code points of a text.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#apostrophes-heading" class="search-tag-link">Apostrophes</a> - Section in class be.imgn.gaia.i18n.MessagePattern</dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharWriter.html#append(char)" class="member-name-link">append(char)</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/CharWriter.html" title="class in be.imgn.gaia.core.io">CharWriter</a></dt>
 <dd>
 <div class="block">Writes a <code>char</code>, as <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Appendable.html#append(char)" title="class or interface in java.lang" class="external-link"><code>Appendable.append(char)</code></a> specifies.</div>
@@ -884,6 +890,12 @@ one for each kind of file, never shared with another kind.</div>
 <dd>
 <div class="block">Applies this function.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#argumentNames()" class="member-name-link">argumentNames()</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">MessagePattern</a></dt>
+<dd>
+<div class="block">Returns the names of the arguments of the pattern.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#arguments-heading" class="search-tag-link">Arguments</a> - Section in class be.imgn.gaia.i18n.MessagePattern</dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceNode.Arithmetic.html#%3Cinit%3E(be.imgn.gaia.core.random.dice.DiceNode.Operator,T,T)" class="member-name-link">Arithmetic(DiceNode.Operator, T, T)</a> - Constructor for record class be.imgn.gaia.core.random.dice.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/dice/DiceNode.Arithmetic.html" title="class in be.imgn.gaia.core.random.dice">DiceNode.Arithmetic</a></dt>
 <dd>
 <div class="block">Creates an arithmetic operation.</div>
@@ -1251,6 +1263,20 @@ assertions on its types.</div>
 <div class="block">Collections of primitives, which store them without boxing and are walked with cursors rather than iterators:
 <a href="be.imgn.gaia.fast/be/imgn/gaia/fast/collect/IntIntMap.html" title="class in be.imgn.gaia.fast.collect"><code>IntIntMap</code></a>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/module-summary.html">be.imgn.gaia.i18n</a> - module be.imgn.gaia.i18n</dt>
+<dd>
+<div class="block">Messages declared as the methods of an interface and written in properties files, one per language.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a> - package be.imgn.gaia.i18n</dt>
+<dd>
+<div class="block">Messages in several languages: <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n"><code>I18n</code></a> gives the implementation of an interface annotated
+with <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/Messages.html" title="annotation interface in be.imgn.gaia.i18n"><code>@Messages</code></a>, whose methods return the messages in its locale.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/package-summary.html">be.imgn.gaia.i18n.spi</a> - package be.imgn.gaia.i18n.spi</dt>
+<dd>
+<div class="block">What <code>be.imgn.gaia.i18n</code> is extended with: <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html" title="interface in be.imgn.gaia.i18n.spi"><code>MessageFileFormat</code></a> adds a file format
+for messages.</div>
+</dd>
 <dt><a href="be.imgn.gaia.memfs/module-summary.html">be.imgn.gaia.memfs</a> - module be.imgn.gaia.memfs</dt>
 <dd>
 <div class="block">An in-memory file system, for the <code>mem:</code> URI scheme.</div>
@@ -1285,8 +1311,9 @@ JUnit extension that gives tests the <a href="https://docs.oracle.com/en/java/ja
 </dd>
 <dt><a href="be.imgn.gaia.processor/module-summary.html">be.imgn.gaia.processor</a> - module be.imgn.gaia.processor</dt>
 <dd>
-<div class="block">The annotation processor of <code>gaia-core</code>, which generates the code that subscribes the
-<code>@Subscribe</code> methods of each class.</div>
+<div class="block">The annotation processors of gaia: the one of <code>gaia-core</code>, which generates the code that subscribes the
+<code>@Subscribe</code> methods of each class, and the one of <code>gaia-i18n</code>, which generates the implementation of
+each <code>@Messages</code> interface.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Match.html#before()" class="member-name-link">before()</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Match.html" title="class in be.imgn.gaia.core.base">Substring.Match</a></dt>
 <dd>
@@ -1511,6 +1538,14 @@ ordered by their bytes.</div>
 <dd>
 <div class="block">Returns the canonical name of this type.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html#cardinal(java.util.Locale)" class="member-name-link">cardinal(Locale)</a> - Static method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html" title="class in be.imgn.gaia.i18n">PluralRules</a></dt>
+<dd>
+<div class="block">Returns the rules that count things in the language of a locale.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html#categories()" class="member-name-link">categories()</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html" title="class in be.imgn.gaia.i18n">PluralRules</a></dt>
+<dd>
+<div class="block">Returns the plural forms the language has, in the order of <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n"><code>PluralCategory</code></a>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SortedMultiset.html#ceilingEntry(E)" class="member-name-link">ceilingEntry(E)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SortedMultiset.html" title="interface in be.imgn.gaia.core.collect">SortedMultiset</a></dt>
 <dd>
 <div class="block">Returns the entry of the lowest element higher than or equal to an element.</div>
@@ -1616,6 +1651,10 @@ each multiset that a <a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomT
 <dd>
 <div class="block">Checks a name as the overloads of <a href="be.imgn.gaia.core/be/imgn/gaia/core/platform/Platform.html#applicationDirectories(java.lang.String)"><code>Platform.applicationDirectories(String)</code></a> do: the name of an application,
 of its vendor, or of its vendor's qualifier.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#checkPluralForms(java.util.Locale)" class="member-name-link">checkPluralForms(Locale)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">MessagePattern</a></dt>
+<dd>
+<div class="block">Checks that the pattern names only plural forms that a language has: <code>few</code> has no use in English.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Preconditions.html#checkState(boolean)" class="member-name-link">checkState(boolean)</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Preconditions.html" title="class in be.imgn.gaia.core.base">Preconditions</a></dt>
 <dd>
@@ -2177,6 +2216,10 @@ not known to this one.</div>
 <dd>
 <div class="block">Returns a new multimap containing the entries of another multimap.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html#create(be.imgn.gaia.i18n.spi.MessageBundle)" class="member-name-link">create(MessageBundle)</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html" title="interface in be.imgn.gaia.i18n.spi">MessagesIndex</a></dt>
+<dd>
+<div class="block">Creates the implementation of the interface.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html#create(java.util.Collection)" class="member-name-link">create(Collection)</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/HashMultiset.html" title="class in be.imgn.gaia.core.collect">HashMultiset</a></dt>
 <dd>
 <div class="block">Returns a new multiset containing the elements of a collection, each as many times as it occurs there.</div>
@@ -2189,6 +2232,10 @@ each as many times as it occurs there.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#create(java.util.Comparator)" class="member-name-link">create(Comparator)</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
 <dd>
 <div class="block">Returns a new, empty multiset sorted by a comparator.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#create(java.util.Locale)" class="member-name-link">create(Locale)</a> - Static method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n">I18n</a></dt>
+<dd>
+<div class="block">Creates an <code>I18n</code>.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeDirectories.Builder.html#createDirectories(boolean)" class="member-name-link">createDirectories(boolean)</a> - Method in class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/FakeDirectories.Builder.html" title="class in be.imgn.gaia.core.testing">FakeDirectories.Builder</a></dt>
 <dd>
@@ -3339,6 +3386,10 @@ creates: to deliver them right away in tests, for instance.</div>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/random/dice/RolledNode.Die.html#param-exploded"><code>exploded</code></a> record component.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html#extension()" class="member-name-link">extension()</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html" title="interface in be.imgn.gaia.i18n.spi">MessageFileFormat</a></dt>
+<dd>
+<div class="block">Returns the extension of the files in this format.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Repeating.html#extractAllFrom(java.lang.CharSequence)" class="member-name-link">extractAllFrom(CharSequence)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Substring.Repeating.html" title="class in be.imgn.gaia.core.base">Substring.Repeating</a></dt>
 <dd>
 <div class="block">Returns the occurrences in <code>text</code>.</div>
@@ -3442,6 +3493,10 @@ randomness are exact.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/hash/Feistel.html" class="type-name-link" title="class in be.imgn.gaia.core.hash">Feistel</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/hash/package-summary.html">be.imgn.gaia.core.hash</a></dt>
 <dd>
 <div class="block">A Feistel network: a way to scramble the numbers of a given number of bits among themselves, that can be undone.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#FEW" class="member-name-link">FEW</a> - Enum constant in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">The form for small numbers, in the languages that have one, such as 2 to 4 in Ukrainian.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Field.html" class="type-name-link" title="class in be.imgn.gaia.processing.source">Field</a> - Class in <a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/package-summary.html">be.imgn.gaia.processing.source</a></dt>
 <dd>
@@ -3650,6 +3705,14 @@ item.</div>
 <dd>
 <div class="block">Reads the lines of this source one at a time, without keeping them.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageBundle.html#format(java.lang.String,java.lang.Object...)" class="member-name-link">format(String, Object...)</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageBundle.html" title="interface in be.imgn.gaia.i18n.spi">MessageBundle</a></dt>
+<dd>
+<div class="block">Formats a message.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#format(java.util.Locale,java.util.Map)" class="member-name-link">format(Locale, Map)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">MessagePattern</a></dt>
+<dd>
+<div class="block">Formats the message.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/Fraction.html" class="type-name-link" title="class in be.imgn.gaia.core.math">Fraction</a> - Class in <a href="be.imgn.gaia.core/be/imgn/gaia/core/math/package-summary.html">be.imgn.gaia.core.math</a></dt>
 <dd>
 <div class="block">An exact fraction, always in lowest terms and with a positive denominator: an <a href="be.imgn.gaia.core/be/imgn/gaia/core/math/IntFraction.html" title="class in be.imgn.gaia.core.math"><code>IntFraction</code></a>, a
@@ -3771,6 +3834,10 @@ and the kind of the generated type.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#get(C)" class="member-name-link">get(C)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#get(java.lang.Class)" class="member-name-link">get(Class)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n">I18n</a></dt>
+<dd>
+<div class="block">Returns the messages of an interface, in the locale this <code>I18n</code> has when each of them is asked for.</div>
+</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/NameAllocator.html#get(java.lang.Object)" class="member-name-link">get(Object)</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/NameAllocator.html" title="class in be.imgn.gaia.processing.source">NameAllocator</a></dt>
 <dd>
 <div class="block">Returns the name handed out for a tag.</div>
@@ -4334,6 +4401,10 @@ Windows, are under.</div>
 </dl>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" class="type-name-link" title="class in be.imgn.gaia.i18n">I18n</a> - Class in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">Messages in a locale that can change: the objects it gives keep answering in its current locale.</div>
+</dd>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/NameMatching.html#IGNORE_CASE_ASCII" class="member-name-link">IGNORE_CASE_ASCII</a> - Enum constant in enum class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/NameMatching.html" title="enum class in be.imgn.gaia.memfs">NameMatching</a></dt>
 <dd>
 <div class="block">Names match ignoring the case of ASCII letters: <code>A</code> and <code>a</code>, but not <code>É</code> and <code>é</code>.</div>
@@ -4406,6 +4477,10 @@ to it and not from it.</div>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/JavaFile.Builder.html#indent(java.lang.String)" class="member-name-link">indent(String)</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/JavaFile.Builder.html" title="class in be.imgn.gaia.processing.source">JavaFile.Builder</a></dt>
 <dd>
 <div class="block">Sets the indentation of one level.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePatternException.html#index()" class="member-name-link">index()</a> - Method in exception class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePatternException.html" title="class in be.imgn.gaia.i18n">MessagePatternException</a></dt>
+<dd>
+<div class="block">Returns where the pattern is wrong.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#indexIn(java.lang.CharSequence)" class="member-name-link">indexIn(CharSequence)</a> - Method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
@@ -5138,6 +5213,11 @@ and <code>")"</code>.</div>
 <dd>
 <div class="block">Returns a live view of the distinct keys.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#keyword()" class="member-name-link">keyword()</a> - Method in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">Returns the keyword of this category in message patterns and in CLDR: its name in lower case, such as
+<code>few</code>.</div>
+</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/PrimitiveTypeName.html#keyword()" class="member-name-link">keyword()</a> - Method in record class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/PrimitiveTypeName.html" title="class in be.imgn.gaia.processing.source">PrimitiveTypeName</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.processing/be/imgn/gaia/processing/source/PrimitiveTypeName.html#param-keyword"><code>keyword</code></a> record component.</div>
@@ -5271,6 +5351,19 @@ separators included.</div>
 <dd>
 <div class="block">Returns an unmodifiable list multimap containing the entries of another multimap, in its iteration order.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#locale()" class="member-name-link">locale()</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n">I18n</a></dt>
+<dd>
+<div class="block">Returns the locale the messages are in.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/LocaleChangeListener.html#localeChanged(java.util.Locale,java.util.Locale)" class="member-name-link">localeChanged(Locale, Locale)</a> - Method in interface be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/LocaleChangeListener.html" title="interface in be.imgn.gaia.i18n">LocaleChangeListener</a></dt>
+<dd>
+<div class="block">Called after the locale changed, by the thread that changed it.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/LocaleChangeListener.html" class="type-name-link" title="interface in be.imgn.gaia.i18n">LocaleChangeListener</a> - Interface in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">Told when the locale of an <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n"><code>I18n</code></a> changes, for what must follow it: text already displayed, which does not
+change on its own.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/IntMath.html#log10(int,java.math.RoundingMode)" class="member-name-link">log10(int, RoundingMode)</a> - Static method in class be.imgn.gaia.core.math.<a href="be.imgn.gaia.core/be/imgn/gaia/core/math/IntMath.html" title="class in be.imgn.gaia.core.math">IntMath</a></dt>
 <dd>
 <div class="block">Returns the base-10 logarithm of a value, rounded to an integer.</div>
@@ -5372,6 +5465,10 @@ already initialized with their key, without the checked <a href="https://docs.or
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#major()" class="member-name-link">major()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#param-major"><code>major</code></a> record component.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#MANY" class="member-name-link">MANY</a> - Enum constant in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">The form for large numbers, in the languages that have one, such as 5 to 20 in Ukrainian.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Maps.html#map()" class="member-name-link">map()</a> - Static method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Maps.html" title="class in be.imgn.gaia.core.collect">Maps</a></dt>
 <dd>
@@ -5671,6 +5768,43 @@ parts to the given value.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html#merge(be.imgn.gaia.core.collect.Range,V,java.util.function.BiFunction)" class="member-name-link">merge(Range, V, BiFunction)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeRangeMap.html" title="class in be.imgn.gaia.core.collect">TreeRangeMap</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageBundle.html" class="type-name-link" title="interface in be.imgn.gaia.i18n.spi">MessageBundle</a> - Interface in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/package-summary.html">be.imgn.gaia.i18n.spi</a></dt>
+<dd>
+<div class="block">The messages of an interface, in the locale its <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n"><code>I18n</code></a> has at each call: what the
+implementation that <code>gaia-processor</code> generates for the interface asks its messages to.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html" class="type-name-link" title="interface in be.imgn.gaia.i18n.spi">MessageFileFormat</a> - Interface in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/package-summary.html">be.imgn.gaia.i18n.spi</a></dt>
+<dd>
+<div class="block">A format of the files the messages are read from.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" class="type-name-link" title="class in be.imgn.gaia.i18n">MessagePattern</a> - Class in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">The text of a message, with named arguments in braces: <code>Hello {name}, you have {count, number, integer} new
+messages.</code> The messages of an <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n"><code>I18n</code></a> are written this way.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePatternException.html" class="type-name-link" title="class in be.imgn.gaia.i18n">MessagePatternException</a> - Exception Class in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">Thrown when a text is not a <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">message pattern</a>, or does not suit what it is used for.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html#messages()" class="member-name-link">messages()</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html" title="interface in be.imgn.gaia.i18n.spi">MessagesIndex</a></dt>
+<dd>
+<div class="block">Returns the messages of the interface.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/Messages.html" class="type-name-link" title="annotation interface in be.imgn.gaia.i18n">Messages</a> - Annotation Interface in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">Marks an interface whose methods are messages: <code>gaia-processor</code> generates its implementation, which
+<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#get(java.lang.Class)"><code>I18n.get(Class)</code></a> returns.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html" class="type-name-link" title="interface in be.imgn.gaia.i18n.spi">MessagesIndex</a> - Interface in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/package-summary.html">be.imgn.gaia.i18n.spi</a></dt>
+<dd>
+<div class="block">Describes an interface annotated with <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/Messages.html" title="annotation interface in be.imgn.gaia.i18n"><code>@Messages</code></a> and creates its implementation:
+implemented by the code <code>gaia-processor</code> generates for that interface, and found by
+<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#get(java.lang.Class)"><code>I18n.get(Class)</code></a> with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ServiceLoader.html" title="class or interface in java.util" class="external-link"><code>ServiceLoader</code></a>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html#messagesType()" class="member-name-link">messagesType()</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html" title="interface in be.imgn.gaia.i18n.spi">MessagesIndex</a></dt>
+<dd>
+<div class="block">Returns the interface this index is for.</div>
+</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Step.html#metaAnnotations()" class="member-name-link">metaAnnotations()</a> - Method in interface be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Step.html" title="interface in be.imgn.gaia.processing">Step</a></dt>
 <dd>
 <div class="block">Returns the meta-annotations this step processes: the step also gets the elements annotated with any annotation
@@ -6755,6 +6889,10 @@ defaults of the others, in the order the annotation type declares its members.</
 <dd>
 <div class="block">Rerolls a die once, and keeps its new face whatever it is: <code>r</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#ONE" class="member-name-link">ONE</a> - Enum constant in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">The singular form, in most languages.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html#ONE" class="member-name-link">ONE</a> - Static variable in class be.imgn.gaia.core.math.<a href="be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html" title="class in be.imgn.gaia.core.math">BigFraction</a></dt>
 <dd>
 <div class="block">The fraction 1/1.</div>
@@ -6787,6 +6925,11 @@ thread, with <a href="be.imgn.gaia.core/be/imgn/gaia/core/event/VirtualThreadExe
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html#open(C,C)" class="member-name-link">open(C, C)</a> - Static method in record class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.html" title="class in be.imgn.gaia.core.collect">Range</a></dt>
 <dd>
 <div class="block">Returns the range of the values between two endpoints, both excluded: <code>(lower, upper)</code>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html#open(java.lang.String)" class="member-name-link">open(String)</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html" title="interface in be.imgn.gaia.i18n.spi">MessagesIndex</a></dt>
+<dd>
+<div class="block">Opens a file of the package of the interface, from the module of the interface, which can read every one of its
+own resources.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.Bound.Open.html#%3Cinit%3E(C)" class="member-name-link">Open(C)</a> - Constructor for record class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Range.Bound.Open.html" title="class in be.imgn.gaia.core.collect">Range.Bound.Open</a></dt>
 <dd>
@@ -6874,6 +7017,10 @@ three are <code>false</code>.</div>
 <dd>
 <div class="block">Creates an ordered pair.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html#ordinal(java.util.Locale)" class="member-name-link">ordinal(Locale)</a> - Static method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html" title="class in be.imgn.gaia.i18n">PluralRules</a></dt>
+<dd>
+<div class="block">Returns the rules that rank things in the language of a locale.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/SystemProperties.html#osArch()" class="member-name-link">osArch()</a> - Method in interface be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/SystemProperties.html" title="interface in be.imgn.gaia.core.base">SystemProperties</a></dt>
 <dd>
 <div class="block">Returns the architecture of the operating system: the <code>os.arch</code> property.</div>
@@ -6885,6 +7032,10 @@ three are <code>false</code>.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/SystemProperties.html#osVersion()" class="member-name-link">osVersion()</a> - Method in interface be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/SystemProperties.html" title="interface in be.imgn.gaia.core.base">SystemProperties</a></dt>
 <dd>
 <div class="block">Returns the version of the operating system: the <code>os.version</code> property.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#OTHER" class="member-name-link">OTHER</a> - Enum constant in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">The form for every number that has no other: every language has it.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/OperatingSystem.html#OTHER_UNIX" class="member-name-link">OTHER_UNIX</a> - Enum constant in enum class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/OperatingSystem.html" title="enum class in be.imgn.gaia.core.testing">OperatingSystem</a></dt>
 <dd>
@@ -6997,6 +7148,10 @@ type has type arguments or annotations, such as <code>Outer&lt;String&gt;.Inner<
 <dd>
 <div class="block">Parses a dice expression.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#parse(java.lang.String)" class="member-name-link">parse(String)</a> - Static method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">MessagePattern</a></dt>
+<dd>
+<div class="block">Parses a pattern.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#patch()" class="member-name-link">patch()</a> - Method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
 <dd>
 <div class="block">Returns the value of the <a href="./be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#param-patch"><code>patch</code></a> record component.</div>
@@ -7054,6 +7209,19 @@ separator (<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/PlatformPreset.Builder.html" class="type-name-link" title="class in be.imgn.gaia.core.testing">PlatformPreset.Builder</a> - Class in <a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/package-summary.html">be.imgn.gaia.core.testing</a></dt>
 <dd>
 <div class="block">Builds a <a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/PlatformPreset.html" title="class in be.imgn.gaia.core.testing"><code>PlatformPreset</code></a>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#pluralArgumentNames()" class="member-name-link">pluralArgumentNames()</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">MessagePattern</a></dt>
+<dd>
+<div class="block">Returns the names of the arguments that choose a message by a plural form, which must be numbers.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" class="type-name-link" title="enum class in be.imgn.gaia.i18n">PluralCategory</a> - Enum Class in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">The plural forms a language can tell apart, as Unicode CLDR names them.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html" class="type-name-link" title="class in be.imgn.gaia.i18n">PluralRules</a> - Class in <a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/package-summary.html">be.imgn.gaia.i18n</a></dt>
+<dd>
+<div class="block">The rules that give the plural form of a number in a language, from Unicode CLDR: 1 book, 2 books in English; 1
+книга, 2 книги, 5 книг in Ukrainian.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html#plus(be.imgn.gaia.core.math.BigFraction)" class="member-name-link">plus(BigFraction)</a> - Method in class be.imgn.gaia.core.math.<a href="be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html" title="class in be.imgn.gaia.core.math">BigFraction</a></dt>
 <dd>
@@ -7228,6 +7396,11 @@ implementations of a service before its file is written.</div>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/ProcessorOption.html" class="type-name-link" title="class in be.imgn.gaia.processing">ProcessorOption&lt;T&gt;</a> - Class in <a href="be.imgn.gaia.processing/be/imgn/gaia/processing/package-summary.html">be.imgn.gaia.processing</a></dt>
 <dd>
 <div class="block">An option of an annotation processor, given to javac as <code>-Aname=value</code>, with its type and default value.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html#properties()" class="member-name-link">properties()</a> - Static method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html" title="interface in be.imgn.gaia.i18n.spi">MessageFileFormat</a></dt>
+<dd>
+<div class="block">Returns the format of properties files, which needs no provider: files read as
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PropertyResourceBundle.html" title="class or interface in java.util" class="external-link"><code>PropertyResourceBundle</code></a> reads them, in UTF-8, or in ISO-8859-1 if they are not valid UTF-8.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Visibility.html#PROTECTED" class="member-name-link">PROTECTED</a> - Enum constant in enum class be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Visibility.html" title="enum class in be.imgn.gaia.processing">Visibility</a></dt>
 <dd>
@@ -7436,6 +7609,10 @@ of the ranges removed from it.</div>
 <dd>
 <div class="block">Reads the values of this source, which the template of a scanner matches entirely, as
 <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Scanner.html#map(java.lang.Readable,java.util.function.Function)"><code>Scanner.map(Readable, Function)</code></a> does.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html#read(be.imgn.gaia.core.io.ByteSource)" class="member-name-link">read(ByteSource)</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessageFileFormat.html" title="interface in be.imgn.gaia.i18n.spi">MessageFileFormat</a></dt>
+<dd>
+<div class="block">Reads a file.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html#readAll()" class="member-name-link">readAll()</a> - Method in class be.imgn.gaia.core.io.<a href="be.imgn.gaia.core/be/imgn/gaia/core/io/ByteReader.html" title="class in be.imgn.gaia.core.io">ByteReader</a></dt>
 <dd>
@@ -7774,6 +7951,10 @@ set.</div>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html#removeIf(java.util.function.Predicate)" class="member-name-link">removeIf(Predicate)</a> - Method in class be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/TreeMultiset.html" title="class in be.imgn.gaia.core.collect">TreeMultiset</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#removeLocaleChangeListener(be.imgn.gaia.i18n.LocaleChangeListener)" class="member-name-link">removeLocaleChangeListener(LocaleChangeListener)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n">I18n</a></dt>
+<dd>
+<div class="block">Removes a listener of the changes of the locale.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/Graph.html#removeNode(N)" class="member-name-link">removeNode(N)</a> - Method in interface be.imgn.gaia.core.graph.<a href="be.imgn.gaia.core/be/imgn/gaia/core/graph/Graph.html" title="interface in be.imgn.gaia.core.graph">Graph</a></dt>
 <dd>
 <div class="block">Removes a node and its edges.</div>
@@ -8012,6 +8193,14 @@ it evaluated to.</div>
 <div class="block">Returns the root elements of the round, annotated or not, if the step <a href="be.imgn.gaia.processing/be/imgn/gaia/processing/Step.html#processesRootElements()">processes them</a>: its top-level types, and the packages and modules its <code>package-info</code> and
 <code>module-info</code> files declare.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/Messages.html#rootLocale()" class="member-name-link">rootLocale()</a> - Element in annotation interface be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/Messages.html" title="annotation interface in be.imgn.gaia.i18n">Messages</a></dt>
+<dd>
+<div class="block">The language the root file is written in, as a language tag such as <code>en</code> or <code>fr-BE</code>.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html#rootLocale()" class="member-name-link">rootLocale()</a> - Method in interface be.imgn.gaia.i18n.spi.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/spi/MessagesIndex.html" title="interface in be.imgn.gaia.i18n.spi">MessagesIndex</a></dt>
+<dd>
+<div class="block">Returns the language the root file of the interface is written in.</div>
+</dd>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.html#roots()" class="member-name-link">roots()</a> - Method in class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.html" title="class in be.imgn.gaia.memfs">Configuration</a></dt>
 <dd>
 <div class="block">Returns the root directories, as paths write them.</div>
@@ -8127,6 +8316,15 @@ of its own that only depends on the seed and on what the part is, not on what wa
 <dd>
 <div class="block">Creates an instance of a <code>Seed</code> record class.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html#select(long)" class="member-name-link">select(long)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html" title="class in be.imgn.gaia.i18n">PluralRules</a></dt>
+<dd>
+<div class="block">Returns the plural form of an integer.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html#select(java.math.BigDecimal)" class="member-name-link">select(BigDecimal)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralRules.html" title="class in be.imgn.gaia.i18n">PluralRules</a></dt>
+<dd>
+<div class="block">Returns the plural form of a decimal number displayed with as many fraction digits as its scale: <code>new
+BigDecimal("1.0")</code> is 1.0, not 1.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html#selector()" class="member-name-link">selector()</a> - Method in class be.imgn.gaia.core.random.<a href="be.imgn.gaia.core/be/imgn/gaia/core/random/Chances.html" title="class in be.imgn.gaia.core.random">Chances</a></dt>
 <dd>
 <div class="block">Returns a selector that selects each outcome with its chance, and whose <a href="be.imgn.gaia.core/be/imgn/gaia/core/random/RandomSelector.html#chances()"><code>RandomSelector.chances()</code></a> are
@@ -8230,6 +8428,10 @@ iteration order.</div>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Multiset.html#setCount(E,int)" class="member-name-link">setCount(E, int)</a> - Method in interface be.imgn.gaia.core.collect.<a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/Multiset.html" title="interface in be.imgn.gaia.core.collect">Multiset</a></dt>
 <dd>
 <div class="block">Sets the number of occurrences of an element, adding or removing occurrences as needed.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#setLocale(java.util.Locale)" class="member-name-link">setLocale(Locale)</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html" title="class in be.imgn.gaia.i18n">I18n</a></dt>
+<dd>
+<div class="block">Changes the locale the messages are in, then tells the listeners, in the order they were added.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/SetMultimap.html" class="type-name-link" title="interface in be.imgn.gaia.core.collect">SetMultimap&lt;K,<wbr>V&gt;</a> - Interface in <a href="be.imgn.gaia.core/be/imgn/gaia/core/collect/package-summary.html">be.imgn.gaia.core.collect</a></dt>
 <dd>
@@ -9493,6 +9695,10 @@ rerolled.</div>
 <dd>
 <div class="block">Returns the entries, as <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/AbstractMap.html#toString()" title="class or interface in java.util" class="external-link"><code>AbstractMap.toString()</code></a> does: <code>{1=10, 2=20}</code>.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/MessagePattern.html" title="class in be.imgn.gaia.i18n">MessagePattern</a></dt>
+<dd>
+<div class="block">Returns the text the pattern was parsed from.</div>
+</dd>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Configuration.html" title="class in be.imgn.gaia.memfs">Configuration</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/AnnotatedElements.html#toString()" class="member-name-link">toString()</a> - Method in class be.imgn.gaia.processing.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/AnnotatedElements.html" title="class in be.imgn.gaia.processing">AnnotatedElements</a></dt>
@@ -9656,6 +9862,10 @@ a test, such as a <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMat
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#tryParse(java.lang.String)" class="member-name-link">tryParse(String)</a> - Static method in record class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html" title="class in be.imgn.gaia.core.base">Version</a></dt>
 <dd>
 <div class="block">Parses a version as <a href="be.imgn.gaia.core/be/imgn/gaia/core/base/Version.html#parse(java.lang.String)"><code>Version.parse(String)</code></a> does, unless the text is not one.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#TWO" class="member-name-link">TWO</a> - Enum constant in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">The dual form, in the languages that have one, such as Arabic and Slovenian.</div>
 </dd>
 <dt><a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Annotation.html#type()" class="member-name-link">type()</a> - Method in class be.imgn.gaia.processing.source.<a href="be.imgn.gaia.processing/be/imgn/gaia/processing/source/Annotation.html" title="class in be.imgn.gaia.processing.source">Annotation</a></dt>
 <dd>
@@ -10008,6 +10218,10 @@ names matched exactly, and the <code>basic</code>, <code>owner</code>, <code>pos
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Feature.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class be.imgn.gaia.memfs.<a href="be.imgn.gaia.memfs/be/imgn/gaia/memfs/Feature.html" title="enum class in be.imgn.gaia.memfs">Feature</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -10081,6 +10295,11 @@ the order they are declared.</div>
 the order they are declared.</div>
 </dd>
 <dt><a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/OperatingSystem.html#values()" class="member-name-link">values()</a> - Static method in enum class be.imgn.gaia.core.testing.<a href="be.imgn.gaia.core.testing/be/imgn/gaia/core/testing/OperatingSystem.html" title="enum class in be.imgn.gaia.core.testing">OperatingSystem</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#values()" class="member-name-link">values()</a> - Static method in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
@@ -10225,6 +10444,8 @@ elements that are left.</div>
 <dd>
 <div class="block">Returns the chance of the outcomes that satisfy a predicate.</div>
 </dd>
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/I18n.html#which-file-a-message-is-read-from-heading" class="search-tag-link">Which file a message is read from</a> - Section in class be.imgn.gaia.i18n.I18n</dt>
+<dd>&nbsp;</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html#whitespace()" class="member-name-link">whitespace()</a> - Static method in class be.imgn.gaia.core.base.<a href="be.imgn.gaia.core/be/imgn/gaia/core/base/CodePointMatcher.html" title="class in be.imgn.gaia.core.base">CodePointMatcher</a></dt>
 <dd>
 <div class="block">Returns a matcher of whitespace, as <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Character.html#isWhitespace(int)" title="class or interface in java.lang" class="external-link"><code>Character.isWhitespace(int)</code></a> defines it.</div>
@@ -10532,6 +10753,10 @@ from the specification's default: <code>XDG_DATA_HOME=/xdg/data-home</code>,
 </dl>
 <h2 class="title" id="I:Z">Z</h2>
 <dl class="index">
+<dt><a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html#ZERO" class="member-name-link">ZERO</a> - Enum constant in enum class be.imgn.gaia.i18n.<a href="be.imgn.gaia.i18n/be/imgn/gaia/i18n/PluralCategory.html" title="enum class in be.imgn.gaia.i18n">PluralCategory</a></dt>
+<dd>
+<div class="block">The form for zero, in the languages that have one, such as Arabic and Welsh.</div>
+</dd>
 <dt><a href="be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html#ZERO" class="member-name-link">ZERO</a> - Static variable in class be.imgn.gaia.core.math.<a href="be.imgn.gaia.core/be/imgn/gaia/core/math/BigFraction.html" title="class in be.imgn.gaia.core.math">BigFraction</a></dt>
 <dd>
 <div class="block">The fraction 0/1.</div>

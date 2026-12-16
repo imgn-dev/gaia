@@ -64,9 +64,10 @@ loadScripts(document, 'script');</script>
 <div class="module-signature">module <span class="element-name">be.imgn.gaia.processor</span></div>
 <section class="module-description" id="module-description">
 <!-- ============ MODULE DESCRIPTION =========== -->
-<div class="block">The annotation processor of <code>gaia-core</code>, which generates the code that subscribes the
-<code>@Subscribe</code> methods of each class. It belongs on the annotation processor path of the code that declares
-such methods, and exports nothing: javac finds the processor as a service.</div>
+<div class="block">The annotation processors of gaia: the one of <code>gaia-core</code>, which generates the code that subscribes the
+<code>@Subscribe</code> methods of each class, and the one of <code>gaia-i18n</code>, which generates the implementation of
+each <code>@Messages</code> interface. It belongs on the annotation processor path of the code that declares such
+methods and interfaces, and exports nothing: javac finds the processors as services.</div>
 </section>
 </div>
 </main>
