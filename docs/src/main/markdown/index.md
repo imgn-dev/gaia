@@ -21,7 +21,7 @@ the [API documentation](https://imgn.dev/gaia/api/latest/).
 | `gaia-processing-testing` | `be.imgn.gaia.processing.testing` | [Compiling through annotation processors in tests](testing.md#gaia-processing-testing) |
 
 The [Maven plugin](maven-plugin.md), `gaia-maven-plugin`, registers the service providers an annotation processor
-generates in the compiled `module-info.class`.
+generates in the compiled `module-info.class`, and checks the translations of the messages of `gaia-i18n`.
 
 ## Setting up
 
